@@ -1,14 +1,14 @@
 # Irakurri — decisiones, pendientes y fases
 
 > Documento de referencia del proyecto. Si algo aquí contradice `.clinerules`, manda `.clinerules`.
-> Última actualización: 27 de noviembre de 2026.
+> Última actualización: 28 de noviembre de 2026.
 
 ## 1. Estado actual
 
 - **Modo invitado**: letra `m` completa (lección de 9 pasos + `Segida` + `Hitzak`).
 - **Vocales**: audio de `a, e, i, o, u` listo; sección `Bokalek` en curso, con selector de formato de letra. Pendientes las grabaciones completas de las 20 palabras (ver `docs/AUDIO-VOCALES.md`); la cuarta de `i` es `ilargia`.
 - **Modo Gela**: no implementado. El esquema SQL (`supabase/migrations/0001_initial_schema.sql`) y las políticas RLS existen, pero **Supabase no está conectado** y `/login` todavía no existe.
-- **Tests**: 85 unitarios (Vitest) y 22 e2e (Playwright).
+- **Tests**: 81 unitarios (Vitest) y 22 e2e (Playwright).
 
 ## 2. Decisiones cerradas
 
@@ -90,16 +90,15 @@ Estructura elegida (**opción C, por dificultad**), con todos los botones visibl
 
 Sección `Bokalek`, antes de la `m`, con cuatro actividades:
 
-1. **Letra eta trazoa**: la vocal se dibuja con el glifo real de **Edelfontmed**, en **minúscula o mayúscula**; un **diagrama estático con pasos numerados y flechas** muestra el orden y el sentido. Los **rabitos de entrada/salida** se ven en gris; después se repasa en una pizarra libre. No hay corrección automática del trazo.
+1. **Letra eta trazoa**: se muestra la vocal con el glifo real de **Edelfontmed**, en **minúscula o mayúscula**, con su sonido; después se repasa libremente en una pizarra. **No se muestra un orden de trazo automático**: el orden lo enseña un adulto. No hay corrección automática del trazo.
 2. **Errepikatu: letra + hitza**: suena la letra y la palabra ancla de esa vocal; el niño repite en voz alta. Usa el reproductor de práctica (play/pausa, stop, repetir, saltar, velocidad).
 3. **Entzun letra eta aukeratu**: suena una vocal y se elige su grafía entre las cinco.
 4. **Entzun hitza eta aukeratu bokala**: suenan las palabras y se elige la vocal inicial; 20 rondas, una por palabra.
 
 - Las actividades 2 y 4 se habilitan cuando existen las **20 grabaciones completas** de palabras en `public/audio/v1/vocales/palabras/`. Hasta entonces aparecen deshabilitadas con `Grabazioak falta dira`.
-- Los glifos (`lib/glifos-edelfontmed.ts`) se extraen de la fuente con fontTools. Los pasos pedagógicos viven en `lib/pasos-trazo-vocales.ts`; el diagrama estático (`DiagramaTrazo`) dibuja el glifo en gris, los pasos en color, un punto verde de inicio, números de orden y flechas de dirección.
-- La `o` sigue la estructura real de Edelfontmed: **primero el círculo exterior completo y después el óvalo interior**, con el rabito de salida como conector gris. La `e` se divide en bucle superior y bucle inferior. La `i` separa el palo y el punto.
-- La animación continua ya **no es el método principal**; el diagrama estático es el que se muestra. El código de animación queda como recurso interno, sin botón en la interfaz.
-- **Formato de lectura** en `Bokalek`: `Minuskula`, `Maiuskula` y `Nahasia`, persistido en `localStorage` con la clave `irakurri:formato:v1`. En `Nahasia` se alternan mayúsculas y minúsculas **por letra** (la primera letra en minúscula), sin contar espacios ni signos; en listas de opciones se puede desplazar la alternancia con una semilla. La actividad 1 conserva su selector propio `Minuskula`/`Maiuskula` porque el trazo no admite `Nahasia`.
+- En la pizarra se ve el glifo en gris para repasar; no se muestran flechas, números ni animación. La nota `Heldu batek lagundu dezake trazoa egiten` recuerda que el orden lo puede enseñar un adulto.
+- **La visualización automática del orden de trazo queda pospuesta.** Edelfontmed es una fuente de lectura con rabitos y espirales; extraer el orden del esqueleto no da un orden pedagógico fiable. Cuando se retome, habrá que usar tarjetas revisadas por un docente, un vídeo real o una fuente de trazo específica, no el esqueleto del glifo.
+- **Formato de lectura** en `Bokalek`: `Minuskula`, `Maiuskula` y `Nahasia`, persistido en `localStorage` con la clave `irakurri:formato:v1`. En `Nahasia` se alternan mayúsculas y minúsculas **por letra** (la primera letra en minúscula), sin contar espacios ni signos; en listas de opciones se puede desplazar la alternancia con una semilla. La actividad 1 conserva su selector propio `Minuskula`/`Maiuskula`.
 - Ninguna palabra de vocales se genera ni se monta con sílabas.
 - Palabras: `atea, arraina, armiarma, astoa`; `elefantea, erlea, etxea, eskua`; `igela, iglu, izarra, ilargia`; `oilarra, otsoa, ogia, oina`; `untxia, urdina, ura, usoa`.
 - Anclas de la actividad 2: `atea`, `elefantea`, `igela`, `oilarra`, `untxia`.
@@ -169,7 +168,7 @@ Sección `Bokalek`, antes de la `m`, con cuatro actividades:
 | 6 | Deuda | `/login` no existe (el botón de la landing da 404) | Dev |
 | 7 | Deuda | Conectar Supabase, auth adulto, alumnos sin email y progreso en base de datos (Gela) | Dev |
 | 8 | Deuda | e2e del flujo Gela completo (requisito del proyecto) | Dev |
-| 9 | Futuro | Extender el trazo interactivo (pizarra) a las consonantes | Equipo |
+| 9 | Futuro | Método de trazo validado por un docente (tarjetas, vídeo real o fuente de trazo), no generado desde el esqueleto de Edelfontmed | Equipo |
 | 10 | Contenido | Grabaciones completas de las 20 palabras de vocales en `public/audio/v1/vocales/palabras/` (incluida `ilargia.mp3`) | Equipo |
 | 11 | Futuro | Kinestemas (gestos asociados a fonemas), después de cerrar las vocales | Equipo |
 

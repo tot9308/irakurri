@@ -107,7 +107,7 @@ export function PizarraTrazo({ vocal, caso = "minuscula" }: PizarraTrazoProps) {
         <TrazoVocal
           vocal={vocal}
           caso={caso}
-          modo="guia"
+          atenuado
           className="pointer-events-none absolute inset-0 h-full w-full"
         />
         <canvas

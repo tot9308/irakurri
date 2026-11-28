@@ -39,7 +39,7 @@ export function SelectorVocales({ onAbrir }: SelectorVocalesProps) {
     {
       id: "letras",
       titulo: "Letra eta trazoa",
-      descripcion: "Minuskula eta maiuskula: animazioa + trazatzea",
+      descripcion: "Ikusi letra eta traza ezazu pizarran",
       habilitada: letrasDisponibles,
     },
     {

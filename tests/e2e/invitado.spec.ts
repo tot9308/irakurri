@@ -447,22 +447,19 @@ test("la fuente Edelfontmed carga en el navegador", async ({ page }) => {
   expect(estado.cargadas).toBeGreaterThan(0);
 });
 
-test("bokalek: urratsak, pizarra eta hurrengo bokala", async ({ page }) => {
+test("bokalek: letra eta pizarra", async ({ page }) => {
   await page.goto("/invitado");
   await page.getByRole("button", { name: "Hasi bokalekin" }).click();
   await page.getByRole("button", { name: /Letra eta trazoa/ }).click();
 
   await expect(
-    page.getByRole("img", { name: "a letraren trazo urratsak" })
+    page.getByRole("img", { name: "a letra", exact: true })
   ).toBeVisible();
-  await expect(page.getByTestId("diagrama-trazo")).toBeVisible();
-  await expect(page.getByTestId("trazo-paso-1")).toBeVisible();
 
   await page.getByRole("button", { name: "Maiuskula" }).click();
   await expect(
-    page.getByRole("img", { name: "A letraren trazo urratsak" })
+    page.getByRole("img", { name: "A letra", exact: true })
   ).toBeVisible();
-  await page.getByRole("button", { name: "2. urratsa" }).click();
 
   await page.getByRole("button", { name: "Traza ezazu" }).click();
 
@@ -482,7 +479,7 @@ test("bokalek: urratsak, pizarra eta hurrengo bokala", async ({ page }) => {
 
   await page.getByRole("button", { name: "Hurrengo bokala" }).click();
   await expect(
-    page.getByRole("img", { name: "e letraren trazo urratsak" })
+    page.getByRole("img", { name: "E letra", exact: true })
   ).toBeVisible();
 });
 
