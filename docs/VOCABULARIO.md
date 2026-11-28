@@ -17,8 +17,8 @@
 
 ## Resumen
 
-- Entradas: **114**.
-- Palabras únicas: **111**.
+- Entradas: **109**.
+- Palabras únicas: **106**.
 - Duplicadas entre lecciones: **arraina, atea, ura**.
 - Letras con contenido: **a, e, i, o, u, t, k, l, b, p, d, n, f, g, r, rr, j**.
 - `h`: sin palabras por ahora.
@@ -79,10 +79,9 @@
 | `telefonoa` | base | si | si | `palabras/telefonoa` | `palabras/telefonoa` |
 | `tirita` | base | si | si | `palabras/tirita` | `palabras/tirita` |
 | `tomatea` | base | si | si | `palabras/tomatea` | `palabras/tomatea` |
-| `tutua` | base | si | si | `palabras/tutua` | `palabras/tutua` |
+| `tunela` | base | si | si | `palabras/tunela` | `palabras/tunela` |
 | `autoa` | repaso | no | no | `palabras/autoa` | `palabras/autoa` |
 | `aita` | repaso | no | no | `palabras/aita` | `palabras/aita` |
-| `mateo` | repaso | no | no | `palabras/mateo` | `palabras/mateo` |
 | `atea` | repaso | no | no | `palabras/atea` | `palabras/atea` |
 
 ### K
@@ -94,10 +93,6 @@
 | `kirola` | base | si | si | `palabras/kirola` | `palabras/kirola` |
 | `komikia` | base | si | si | `palabras/komikia` | `palabras/komikia` |
 | `kuadernoa` | base | si | si | `palabras/kuadernoa` | `palabras/kuadernoa` |
-| `kometa` | base | si | si | `palabras/kometa` | `palabras/kometa` |
-| `katua` | base | si | si | `palabras/katua` | `palabras/katua` |
-| `katea` | base | si | si | `palabras/katea` | `palabras/katea` |
-| `kotoia` | base | si | si | `palabras/kotoia` | `palabras/kotoia` |
 
 ### L
 

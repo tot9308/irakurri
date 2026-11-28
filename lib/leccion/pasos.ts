@@ -177,12 +177,12 @@ export function silabasDePseudopalabra(pseudopalabra: string): string[] {
   return silabas;
 }
 
-/** Primera palabra disponible que empieza por esa silaba (palabra-ancla). */
+/** Primera palabra disponible cuyo texto empieza por esa silaba (palabra-ancla). */
 export function anclaDeSilaba(
   silaba: string,
   palabras: readonly Palabra[]
 ): Palabra | undefined {
-  return palabras.find((palabra) => palabra.silabas[0] === silaba);
+  return palabras.find((palabra) => textoPalabra(palabra).startsWith(silaba));
 }
 
 /**

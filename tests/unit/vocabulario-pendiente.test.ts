@@ -26,7 +26,7 @@ const LETRAS = [
 
 describe("vocabulario pendiente", () => {
   it("contiene todas las entradas normalizadas y una sola ilargia", () => {
-    expect(VOCABULARIO_PENDIENTE).toHaveLength(114);
+    expect(VOCABULARIO_PENDIENTE).toHaveLength(109);
     expect(VOCABULARIO_PENDIENTE.filter((p) => p.id === "ilargia")).toHaveLength(1);
     expect(VOCABULARIO_PENDIENTE.some((p) => p.id === "i")).toBe(false);
     expect(LETRAS).toEqual([...new Set(VOCABULARIO_PENDIENTE.map((p) => p.letra))]);

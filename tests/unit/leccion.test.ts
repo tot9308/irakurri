@@ -12,7 +12,7 @@ import {
   rondasDeSilabas,
   silabasDePseudopalabra,
 } from "@/lib/leccion/pasos";
-import { palabrasConAudio, palabrasDeFonema } from "@/lib/palabras";
+import { palabrasConAudio, palabrasDeFonema, textoPalabra } from "@/lib/palabras";
 
 const SILABAS = ["ma", "me", "mi", "mo", "mu"];
 const PALABRAS = palabrasDeFonema("m");
@@ -80,14 +80,36 @@ describe("leccion de la letra", () => {
     });
   });
 
-  it("encuentra la palabra-ancla por su primera silaba", () => {
+  it("encuentra la palabra-ancla por el inicio del texto", () => {
     const ancla = anclaDeSilaba("ma", PALABRAS);
     expect(ancla?.silabas[0]).toBe("ma");
     // Si hay ancla, empieza por esa silaba; si no, no se inventa.
     SILABAS.forEach((silaba) => {
       const encontrada = anclaDeSilaba(silaba, PALABRAS);
-      if (encontrada) expect(encontrada.silabas[0]).toBe(silaba);
+      if (encontrada) expect(textoPalabra(encontrada).startsWith(silaba)).toBe(true);
     });
+  });
+
+  it("encuentra anclas de t y k aunque la silaba ortografica sea mas larga", () => {
+    expect(anclaDeSilaba("ta", palabrasDeFonema("t"))?.id).toBe("tarta");
+    expect(anclaDeSilaba("ku", palabrasDeFonema("k"))?.id).toBe("kuadernoa");
+
+    const anclasT = ["ta", "te", "ti", "to", "tu"];
+    const anclasK = ["ka", "ke", "ki", "ko", "ku"];
+    expect(anclasT.map((silaba) => anclaDeSilaba(silaba, palabrasDeFonema("t"))?.id)).toEqual([
+      "tarta",
+      "telefonoa",
+      "tirita",
+      "tomatea",
+      "tunela",
+    ]);
+    expect(anclasK.map((silaba) => anclaDeSilaba(silaba, palabrasDeFonema("k"))?.id)).toEqual([
+      "kamioia",
+      "kea",
+      "kirola",
+      "komikia",
+      "kuadernoa",
+    ]);
   });
 
   it("encuentra el ancla en cualquier posicion para r y rr", () => {

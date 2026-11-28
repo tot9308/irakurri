@@ -8,7 +8,7 @@
 - **Modo invitado**: letra `m` completa (lección de 9 pasos + `Segida` + `Hitzak`).
 - **Vocales**: audio de `a, e, i, o, u` listo; sección `Bokalek` en curso, con selector de formato de letra. Pendientes las grabaciones completas de las 20 palabras (ver `docs/AUDIO-VOCALES.md`); la cuarta de `i` es `ilargia`.
 - **Modo Gela**: no implementado. El esquema SQL (`supabase/migrations/0001_initial_schema.sql`) y las políticas RLS existen, pero **Supabase no está conectado** y `/login` todavía no existe.
-- **Tests**: 90 unitarios (Vitest) y 23 e2e (Playwright).
+- **Tests**: 93 unitarios (Vitest) y 23 e2e (Playwright).
 
 ## 2. Decisiones cerradas
 
@@ -129,11 +129,12 @@ Sección `Bokalek`, antes de la `m`, con cuatro actividades:
 - **Ninguna palabra se construye uniendo sílabas**. Si falta la grabación completa, la palabra no se ofrece; se pide la grabación al equipo. El runtime tampoco hace fallback a sílabas y el generador solo crea pseudopalabras.
 - Las **pseudopalabras nuevas** son TTS (20:51), divididas y normalizadas. El TTS venía en este orden: `memi, memu, mumo, mimu, moma, mume` + un séptimo `mume` duplicado que se descarta (guardado en `pruebas/pseudohitzak/extra-7-mume.mp3`). Cada archivo se ha validado con reconocimiento limitado a las 6 palabras.
 - Las **vocales nuevas** se obtuvieron de un TTS de 5 segmentos (`a, e, i, o, u`), se dividieron y normalizaron; la fuente y los recortes crudos están en `vocales/originales/`. Pendiente: sustituirlas por grabaciones humanas si se graban.
-- **Contenido de las consonantes**: las listas normalizadas están en `docs/VOCABULARIO.md` (114 entradas, 111 palabras únicas). No se cargan en el runtime hasta que existan audio e imagen.
+- **Contenido de las consonantes**: las listas normalizadas están en `docs/VOCABULARIO.md` (109 entradas, 106 palabras únicas). No se cargan en la UI hasta que existan audio e imagen.
 - La cuarta palabra de la `i` es **`ilargia`**.
 - Las palabras nuevas compartidas entre lecciones (`atea`, `arraina`, `ura`) usan **una sola grabación** `palabras/{id}.mp3` y una sola imagen.
 - En `r` y `rr` **no se salta** el paso `Hitza`: se buscará la sílaba en cualquier posición de la palabra, no solo al inicio.
 - Los grupos de repaso `mtk`, `lbp` y `dnf` están pendientes de concretar; `h` no tiene palabras por ahora.
+- **Imágenes de `t` y `k`**: ya están subidas las cinco palabras base de cada letra (`tarta, telefonoa, tirita, tomatea, tunela` y `kamioia, kea, kirola, komikia, kuadernoa`), pero **faltan todos los audios** (letra, sílabas, palabras y pseudopalabras). Por eso `t` y `k` todavía no aparecen en el selector de fonemas.
 
 #### Requisitos de una sílaba para concatenar
 

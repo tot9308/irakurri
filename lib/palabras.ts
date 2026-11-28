@@ -21,6 +21,31 @@ export const PALABRAS: readonly Palabra[] = [
   { id: "momia", fonema: "m", silabas: ["mo", "mi", "a"] },
   { id: "meloi", fonema: "m", silabas: ["me", "loi"] },
   { id: "musu", fonema: "m", silabas: ["mu", "su"] },
+  // T: palabras con imagen ya subida. Las de repaso no son ancla.
+  { id: "tarta", fonema: "t", silabas: ["tar", "ta"], audioKey: "palabras/tarta" },
+  {
+    id: "telefonoa",
+    fonema: "t",
+    silabas: ["te", "le", "fo", "no", "a"],
+    audioKey: "palabras/telefonoa",
+  },
+  { id: "tirita", fonema: "t", silabas: ["ti", "ri", "ta"], audioKey: "palabras/tirita" },
+  { id: "tomatea", fonema: "t", silabas: ["to", "ma", "te", "a"], audioKey: "palabras/tomatea" },
+  { id: "tunela", fonema: "t", silabas: ["tu", "ne", "la"], audioKey: "palabras/tunela" },
+  { id: "autoa", fonema: "t", silabas: ["au", "to", "a"], audioKey: "palabras/autoa" },
+  { id: "aita", fonema: "t", silabas: ["ai", "ta"], audioKey: "palabras/aita" },
+  { id: "atea", fonema: "t", silabas: ["a", "te", "a"], audioKey: "palabras/atea" },
+  // K: palabras con imagen ya subida.
+  { id: "kamioia", fonema: "k", silabas: ["ka", "mi", "oi", "a"], audioKey: "palabras/kamioia" },
+  { id: "kea", fonema: "k", silabas: ["ke", "a"], audioKey: "palabras/kea" },
+  { id: "kirola", fonema: "k", silabas: ["ki", "ro", "la"], audioKey: "palabras/kirola" },
+  { id: "komikia", fonema: "k", silabas: ["ko", "mi", "ki", "a"], audioKey: "palabras/komikia" },
+  {
+    id: "kuadernoa",
+    fonema: "k",
+    silabas: ["kua", "der", "no", "a"],
+    audioKey: "palabras/kuadernoa",
+  },
 ];
 
 /** Extensiones aceptadas para las fotos, en orden de preferencia (hoy son png). */

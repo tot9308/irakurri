@@ -25,6 +25,33 @@ describe("palabras", () => {
     ]);
   });
 
+  it("incluye las palabras de t y k con imagen ya subida", () => {
+    expect(palabrasDeFonema("t").map((p) => p.id)).toEqual([
+      "tarta",
+      "telefonoa",
+      "tirita",
+      "tomatea",
+      "tunela",
+      "autoa",
+      "aita",
+      "atea",
+    ]);
+    expect(palabrasDeFonema("k").map((p) => p.id)).toEqual([
+      "kamioia",
+      "kea",
+      "kirola",
+      "komikia",
+      "kuadernoa",
+    ]);
+  });
+
+  it("no ofrece t ni k hasta que exista su audio", () => {
+    expect(palabrasConAudio("t")).toEqual([]);
+    expect(palabrasConAudio("k")).toEqual([]);
+    expect(palabrasParaConstruir("t")).toEqual([]);
+    expect(palabrasParaConstruir("k")).toEqual([]);
+  });
+
   it("descompone en silabas que reconstruyen la palabra", () => {
     PALABRAS.forEach((palabra) => {
       expect(textoPalabra(palabra)).toBe(palabra.id);
