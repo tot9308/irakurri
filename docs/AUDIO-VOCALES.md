@@ -7,10 +7,11 @@
 ## Carpeta
 
 ```
-public/audio/v1/vocales/palabras/
+public/audio/v1/palabras/
 ```
 
-Un `.mp3` por palabra, con el nombre exacto en minúsculas. Sin espacios ni sufijos.
+Carpeta compartida por todas las palabras, también las de vocales. Un `.mp3` por palabra,
+con el nombre exacto en minúsculas. Sin espacios ni sufijos.
 
 ## Palabras confirmadas
 
@@ -43,6 +44,6 @@ actualizan las duraciones del manifest.
 
 1. Se mide cada archivo con `ffprobe` (solo lectura, sin tocarlo).
 2. Se añaden las duraciones a `lib/audio-provider/manifest.ts` con la clave
-   `vocales/palabras/{palabra}`.
+   `palabras/{palabra}`.
 3. `npm run audio:check` comprueba claves, archivos, duración y formato.
 4. No se usa `npm run audio:generar` para palabras: ese script solo crea pseudopalabras.

@@ -8,7 +8,7 @@
 - **Modo invitado**: letra `m` completa (lección de 9 pasos + `Segida` + `Hitzak`).
 - **Vocales**: audio de `a, e, i, o, u` listo; sección `Bokalek` en curso, con selector de formato de letra. Pendientes las grabaciones completas de las 20 palabras (ver `docs/AUDIO-VOCALES.md`); la cuarta de `i` es `ilargia`.
 - **Modo Gela**: no implementado. El esquema SQL (`supabase/migrations/0001_initial_schema.sql`) y las políticas RLS existen, pero **Supabase no está conectado** y `/login` todavía no existe.
-- **Tests**: 81 unitarios (Vitest) y 22 e2e (Playwright).
+- **Tests**: 87 unitarios (Vitest) y 22 e2e (Playwright).
 
 ## 2. Decisiones cerradas
 
@@ -95,7 +95,7 @@ Sección `Bokalek`, antes de la `m`, con cuatro actividades:
 3. **Entzun letra eta aukeratu**: suena una vocal y se elige su grafía entre las cinco.
 4. **Entzun hitza eta aukeratu bokala**: suenan las palabras y se elige la vocal inicial; 20 rondas, una por palabra.
 
-- Las actividades 2 y 4 se habilitan cuando existen las **20 grabaciones completas** de palabras en `public/audio/v1/vocales/palabras/`. Hasta entonces aparecen deshabilitadas con `Grabazioak falta dira`.
+- Las actividades 2 y 4 se habilitan cuando existen las **20 grabaciones completas** de palabras en `public/audio/v1/palabras/`. Hasta entonces aparecen deshabilitadas con `Grabazioak falta dira`.
 - En la pizarra se ve el glifo en gris para repasar; no se muestran flechas, números ni animación. La nota `Heldu batek lagundu dezake trazoa egiten` recuerda que el orden lo puede enseñar un adulto.
 - **La visualización automática del orden de trazo queda pospuesta.** Edelfontmed es una fuente de lectura con rabitos y espirales; extraer el orden del esqueleto no da un orden pedagógico fiable. Cuando se retome, habrá que usar tarjetas revisadas por un docente, un vídeo real o una fuente de trazo específica, no el esqueleto del glifo.
 - **Formato de lectura** en `Bokalek`: `Minuskula`, `Maiuskula` y `Nahasia`, persistido en `localStorage` con la clave `irakurri:formato:v1`. En `Nahasia` se alternan mayúsculas y minúsculas **por letra** (la primera letra en minúscula), sin contar espacios ni signos; en listas de opciones se puede desplazar la alternancia con una semilla. La actividad 1 conserva su selector propio `Minuskula`/`Maiuskula`.
@@ -111,7 +111,7 @@ Sección `Bokalek`, antes de la `m`, con cuatro actividades:
 | Fonema aislado | `public/audio/v1/{fonema}/{fonema}.mp3` | `m/m.mp3` |
 | Vocales | `public/audio/v1/vocales/{vocal}.mp3` | compartidas entre fonemas |
 | Palabras | `public/audio/v1/{fonema}/{palabra}.mp3` | grabación completa; **nunca** concatenada |
-| Palabras nuevas | misma ruta | las graba el equipo y se colocan a mano; el generador no las crea |
+| Palabras nuevas | `public/audio/v1/palabras/{palabra}.mp3` | **una sola grabación compartida** por palabra, aunque aparezca en varias lecciones |
 | Pseudopalabras | `public/audio/v1/pseudohitzak/{pseudopalabra}.mp3` | TTS pregenerado, dividido y normalizado |
 | Fotos | `public/img/v1/palabras/{palabra}.png` | también se aceptan webp/jpg/jpeg/svg |
 | Manifest | `lib/audio-provider/manifest.ts` | duraciones reales medidas con `ffprobe` |
@@ -127,6 +127,11 @@ Sección `Bokalek`, antes de la `m`, con cuatro actividades:
 - **Ninguna palabra se construye uniendo sílabas**. Si falta la grabación completa, la palabra no se ofrece; se pide la grabación al equipo. El runtime tampoco hace fallback a sílabas y el generador solo crea pseudopalabras.
 - Las **pseudopalabras nuevas** son TTS (20:51), divididas y normalizadas. El TTS venía en este orden: `memi, memu, mumo, mimu, moma, mume` + un séptimo `mume` duplicado que se descarta (guardado en `pruebas/pseudohitzak/extra-7-mume.mp3`). Cada archivo se ha validado con reconocimiento limitado a las 6 palabras.
 - Las **vocales nuevas** se obtuvieron de un TTS de 5 segmentos (`a, e, i, o, u`), se dividieron y normalizaron; la fuente y los recortes crudos están en `vocales/originales/`. Pendiente: sustituirlas por grabaciones humanas si se graban.
+- **Contenido de las consonantes**: las listas normalizadas están en `docs/VOCABULARIO.md` (114 entradas, 111 palabras únicas). No se cargan en el runtime hasta que existan audio e imagen.
+- La cuarta palabra de la `i` es **`ilargia`**.
+- Las palabras nuevas compartidas entre lecciones (`atea`, `arraina`, `ura`) usan **una sola grabación** `palabras/{id}.mp3` y una sola imagen.
+- En `r` y `rr` **no se salta** el paso `Hitza`: se buscará la sílaba en cualquier posición de la palabra, no solo al inicio.
+- Los grupos de repaso `mtk`, `lbp` y `dnf` están pendientes de concretar; `h` no tiene palabras por ahora.
 
 #### Requisitos de una sílaba para concatenar
 
@@ -169,8 +174,10 @@ Sección `Bokalek`, antes de la `m`, con cuatro actividades:
 | 7 | Deuda | Conectar Supabase, auth adulto, alumnos sin email y progreso en base de datos (Gela) | Dev |
 | 8 | Deuda | e2e del flujo Gela completo (requisito del proyecto) | Dev |
 | 9 | Futuro | Método de trazo validado por un docente (tarjetas, vídeo real o fuente de trazo), no generado desde el esqueleto de Edelfontmed | Equipo |
-| 10 | Contenido | Grabaciones completas de las 20 palabras de vocales en `public/audio/v1/vocales/palabras/` (incluida `ilargia.mp3`) | Equipo |
+| 10 | Contenido | Grabaciones completas de las 20 palabras de vocales en `public/audio/v1/palabras/` (incluida `ilargia.mp3`) | Equipo |
 | 11 | Futuro | Kinestemas (gestos asociados a fonemas), después de cerrar las vocales | Equipo |
+| 12 | Contenido | Grabar una vez cada palabra de `docs/VOCABULARIO.md` en `public/audio/v1/palabras/{id}.mp3` y crear su imagen `public/img/v1/palabras/{id}.png` | Equipo |
+| 13 | Contenido | Concretar los grupos de repaso `mtk`, `lbp` y `dnf`, y decidir qué palabras van al constructor | Equipo |
 
 ## 5. Fases
 

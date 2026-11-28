@@ -58,6 +58,11 @@ describe("palabras", () => {
     expect(rutaImagenPalabra("mimo", "png")).toBe("/img/v1/palabras/mimo.png");
   });
 
+  it("permite una clave de audio compartida para palabras repetidas", () => {
+    const compartida = { ...PALABRAS[0], audioKey: "palabras/mamua" };
+    expect(claveAudioPalabra(compartida)).toBe("palabras/mamua");
+  });
+
   it("el banco no duplica y limita los distractores", () => {
     const banco = bancoDeSilabas(["a", "ma", "ma"], ["ma", "me", "mi", "mo"], 2);
     expect(banco).toEqual(["a", "ma", "me", "mi"]);

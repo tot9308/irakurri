@@ -3,6 +3,7 @@ import {
   PASOS,
   PSEUDOPALABRAS,
   anclaDeSilaba,
+  anclaDeSilabaEnCualquierPosicion,
   barajar,
   combinacionSilaba,
   opcionesDeSilaba,
@@ -87,6 +88,18 @@ describe("leccion de la letra", () => {
       const encontrada = anclaDeSilaba(silaba, PALABRAS);
       if (encontrada) expect(encontrada.silabas[0]).toBe(silaba);
     });
+  });
+
+  it("encuentra el ancla en cualquier posicion para r y rr", () => {
+    const palabrasR = [
+      { id: "ura", fonema: "r", silabas: ["u", "ra"] },
+      { id: "arraina", fonema: "rr", silabas: ["a", "rrai", "na"] },
+    ];
+    expect(anclaDeSilaba("ra", palabrasR)?.id).not.toBe("ura");
+    expect(anclaDeSilabaEnCualquierPosicion("ra", palabrasR)?.id).toBe("ura");
+    expect(anclaDeSilabaEnCualquierPosicion("rra", palabrasR)?.id).toBe(
+      "arraina"
+    );
   });
 
   it("toda silaba de la m tiene palabra-ancla", () => {

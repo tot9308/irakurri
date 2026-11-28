@@ -1,4 +1,4 @@
-import type { Palabra } from "@/lib/palabras";
+import { textoPalabra, type Palabra } from "@/lib/palabras";
 
 /**
  * Progresion didactica de la letra (8 pasos), en el orden acordado:
@@ -183,6 +183,17 @@ export function anclaDeSilaba(
   palabras: readonly Palabra[]
 ): Palabra | undefined {
   return palabras.find((palabra) => palabra.silabas[0] === silaba);
+}
+
+/**
+ * Palabra-ancla para fonemas como r/rr, donde la letra puede ir en medio.
+ * Busca la silaba en cualquier posicion de la palabra.
+ */
+export function anclaDeSilabaEnCualquierPosicion(
+  silaba: string,
+  palabras: readonly Palabra[]
+): Palabra | undefined {
+  return palabras.find((palabra) => textoPalabra(palabra).includes(silaba));
 }
 
 /** "ma" -> { consonante: "m", vocal: "a" } */

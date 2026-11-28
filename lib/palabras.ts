@@ -8,6 +8,8 @@ export interface Palabra {
   id: string;
   fonema: string;
   silabas: string[];
+  /** Clave de audio propia (p. ej. una grabacion compartida `palabras/atea`). */
+  audioKey?: string;
 }
 
 export const PALABRAS: readonly Palabra[] = [
@@ -37,7 +39,7 @@ export function rutaImagenPalabra(id: string, extension: string): string {
 }
 
 export function claveAudioPalabra(palabra: Palabra): string {
-  return claveAudio(palabra.fonema, textoPalabra(palabra));
+  return palabra.audioKey ?? claveAudio(palabra.fonema, textoPalabra(palabra));
 }
 
 /**

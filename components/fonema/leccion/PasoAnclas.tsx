@@ -8,7 +8,7 @@ import {
   reproducirSilaba,
 } from "@/lib/audio-provider/reproduccion";
 import { useProveedorAudio } from "@/lib/audio-provider/useProveedorAudio";
-import { anclaDeSilaba } from "@/lib/leccion/pasos";
+import { anclaDeSilaba, anclaDeSilabaEnCualquierPosicion } from "@/lib/leccion/pasos";
 import { indiceGlobal } from "@/lib/leccion/etapas";
 import { claveAudioPalabra, textoPalabra, type Palabra } from "@/lib/palabras";
 import { useReproductorPractica } from "@/lib/leccion/useReproductorPractica";
@@ -29,10 +29,14 @@ export function PasoAnclas({ fonema, silabas, palabras, onSiguiente }: PasoAncla
   const anclas = useMemo(
     () =>
       silabas.flatMap((silaba) => {
-        const palabra = anclaDeSilaba(silaba, palabras);
+        const buscar =
+          fonema === "r" || fonema === "rr"
+            ? anclaDeSilabaEnCualquierPosicion
+            : anclaDeSilaba;
+        const palabra = buscar(silaba, palabras);
         return palabra ? [{ silaba, palabra }] : [];
       }),
-    [silabas, palabras]
+    [fonema, silabas, palabras]
   );
 
   useEffect(() => {

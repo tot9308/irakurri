@@ -51,9 +51,9 @@ export function claveAudioVocal(vocal: Vocal): string {
   return claveAudio("vocales", vocal);
 }
 
-/** Clave de la grabacion completa de una palabra de vocal. */
+/** Clave de la grabacion completa y compartida de una palabra. */
 export function claveAudioPalabraVocal(id: string): string {
-  return `vocales/palabras/${id}`;
+  return `palabras/${id}`;
 }
 
 /** Primera palabra de cada vocal, para la practica letra + palabra. */

@@ -34,7 +34,7 @@ describe("palabras de las vocales", () => {
 
   it("usa claves de audio separadas para letras y palabras", () => {
     expect(claveAudioVocal("a")).toBe("vocales/a");
-    expect(claveAudioPalabraVocal("atea")).toBe("vocales/palabras/atea");
+    expect(claveAudioPalabraVocal("atea")).toBe("palabras/atea");
   });
 
   it("las anclas son la primera palabra de cada vocal", () => {
