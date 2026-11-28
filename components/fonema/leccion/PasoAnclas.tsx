@@ -10,6 +10,7 @@ import {
 import { useProveedorAudio } from "@/lib/audio-provider/useProveedorAudio";
 import { anclaDeSilaba, anclaDeSilabaEnCualquierPosicion } from "@/lib/leccion/pasos";
 import { indiceGlobal } from "@/lib/leccion/etapas";
+import { pausaBaseCalibrada } from "@/lib/leccion/reproductor";
 import { claveAudioPalabra, textoPalabra, type Palabra } from "@/lib/palabras";
 import { useReproductorPractica } from "@/lib/leccion/useReproductorPractica";
 import { MarcoPractica } from "./MarcoPractica";
@@ -49,7 +50,7 @@ export function PasoAnclas({ fonema, silabas, palabras, onSiguiente }: PasoAncla
       await reproducirPalabra(proveedor, palabra);
     },
     proveedor,
-    pausaBaseMs: 1200,
+    pausaBaseMs: pausaBaseCalibrada(1200),
   });
 
   const actual =

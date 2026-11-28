@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { claveSilaba } from "@/lib/audio-provider/manifest";
 import { ProveedorEstatico } from "@/lib/audio-provider/proveedorEstatico";
+import type { Velocidad } from "@/lib/fonema/secuencia";
 import {
   bancoDeSilabas,
   claveAudioPalabra,
@@ -15,11 +16,11 @@ import {
   estadoInicial,
   limpiarError,
   quitar,
+  ritmoConstructor,
   vaciar,
   type EstadoConstructor,
 } from "./constructor";
 
-const PAUSA_ENTRE_SILABAS_MS = 180;
 const LIMPIEZA_ERROR_MS = 800;
 const SILABAS_EXTRA = ["ma", "me", "mi", "mo", "mu", "a", "e", "i", "o", "u"];
 
@@ -27,13 +28,21 @@ function esperar(ms: number): Promise<void> {
   return new Promise((resolver) => setTimeout(resolver, ms));
 }
 
+interface OpcionesConstructor {
+  velocidad?: Velocidad;
+}
+
 /**
  * Orquesta el constructor de palabras: estado, audio del objetivo y correccion.
  * El objetivo nunca se muestra escrito; se escucha (grabacion de la palabra o
  * secuencia de sus silabas).
  */
-export function useConstructor(fonema: string) {
+export function useConstructor(
+  fonema: string,
+  { velocidad = 1 }: OpcionesConstructor = {}
+) {
   const disponibles = useMemo(() => palabrasParaConstruir(fonema), [fonema]);
+  const { pausaSilabasMs, esperaInicioMs, esperaAciertoMs } = ritmoConstructor(velocidad);
   const [indice, setIndice] = useState(0);
   const [estado, setEstado] = useState<EstadoConstructor>(estadoInicial);
   const estadoRef = useRef(estado);
@@ -110,9 +119,9 @@ export function useConstructor(fonema: string) {
       if (token !== tokenRef.current) return;
       await proveedor.play(claveSilaba(palabra.fonema, silaba));
       if (token !== tokenRef.current) return;
-      await esperar(PAUSA_ENTRE_SILABAS_MS);
+      await esperar(pausaSilabasMs);
     }
-  }, [palabra, proveedor]);
+  }, [palabra, proveedor, pausaSilabasMs]);
 
   const colocarSilaba = useCallback(
     (silaba: string) => {
@@ -129,10 +138,10 @@ export function useConstructor(fonema: string) {
         marcarPalabraCompletada(fonema, palabra.id);
         setTimeout(() => {
           void reproducirPalabra();
-        }, 450);
+        }, esperaAciertoMs);
       }
     },
-    [fonema, palabra, proveedor, reproducirPalabra]
+    [fonema, palabra, proveedor, reproducirPalabra, esperaAciertoMs]
   );
 
   const quitarSilaba = useCallback((posicion: number) => {
@@ -164,9 +173,9 @@ export function useConstructor(fonema: string) {
     if (!palabra) return;
     const temporizador = setTimeout(() => {
       if (!interactuoRef.current) void reproducirPalabra();
-    }, 1500);
+    }, esperaInicioMs);
     return () => clearTimeout(temporizador);
-  }, [palabra, reproducirPalabra]);
+  }, [palabra, reproducirPalabra, esperaInicioMs]);
 
   return {
     palabra,

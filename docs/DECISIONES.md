@@ -8,7 +8,7 @@
 - **Modo invitado**: letra `m` completa (lección de 9 pasos + `Segida` + `Hitzak`).
 - **Vocales**: audio de `a, e, i, o, u` listo; sección `Bokalek` en curso, con selector de formato de letra. Pendientes las grabaciones completas de las 20 palabras (ver `docs/AUDIO-VOCALES.md`); la cuarta de `i` es `ilargia`.
 - **Modo Gela**: no implementado. El esquema SQL (`supabase/migrations/0001_initial_schema.sql`) y las políticas RLS existen, pero **Supabase no está conectado** y `/login` todavía no existe.
-- **Tests**: 87 unitarios (Vitest) y 22 e2e (Playwright).
+- **Tests**: 90 unitarios (Vitest) y 23 e2e (Playwright).
 
 ## 2. Decisiones cerradas
 
@@ -28,7 +28,7 @@
 
 Orden de la lección (9 pasos), con `Segida` como práctica tras las sílabas:
 
-1. **Grafema**: letra + sonido aislado.
+1. **Grafema**: letra + sonido aislado + pizarra libre, como en `Bokalek`; el orden del trazo lo enseña un adulto.
 2. **Silabak**: `m + a = ma` explícito, vocal a vocal.
 3. **Errepikatu**: primero las 5 sílabas en orden (`ma…mu`) y después las mismas desordenadas; el niño repite en voz alta.
 4. **Hitza**: palabra-ancla que empieza por la sílaba (imagen + palabra escrita + audio de palabra; la sílaba se puede escuchar con un toque).
@@ -52,8 +52,10 @@ Reglas:
 - Al terminar `Segida`, `Hurrengo ariketa` continúa en el paso 3 (`Errepikatu`).
 - En el constructor `Hitzak`, la palabra objetivo **suena sola al entrar y al cambiar de palabra** (1,5 s de margen), siempre con la **grabación real**; si el niño ya ha tocado una sílaba, no se pisa su audio.
 - Los pasos **Errepikatu**, **Hitza** y **Entzun pseudohitzak** usan el reproductor de `Segida`: play/pausa, stop, repetir, saltar y velocidad (la velocidad solo cambia la pausa entre audios). El avance es **automático**; `Hurrengo ariketa` se habilita al completar la secuencia.
-- En `Errepikatu` no hay cajas azules: la sílaba activa **crece** y se colorea; las demás quedan neutras. La fase 2 usa una mezcla determinista de las mismas 5 sílabas.
+- En `Errepikatu` no hay cajas azules: la sílaba activa **crece** y se colorea; las demás quedan neutras. La fase 2 usa una mezcla determinista de las mismas 5 sílabas. Entre la fase ordenada y la desordenada **se detiene** y espera a que el adulto pulse `Jarraitu`; no encadena sola.
 - En `Hitza` y `Entzun pseudohitzak` solo se muestra el elemento que suena; al terminar, aparece el siguiente.
+- En `Errepikatu`, `Hitza` y `Entzun pseudohitzak`, la velocidad **1x** se ha calibrado para que suene como antes sonaba **0,75x**. La velocidad sigue cambiando solo la pausa, nunca el audio.
+- En el constructor `Hitzak` hay selector de velocidad con **0,75x por defecto**; ajusta la espera de entrada, la pausa entre sílabas cuando no hay grabación completa y la espera tras acertar. Tampoco ralentiza el audio.
 - Al terminar: pantalla de cierre sin notas (`Berriz hasi` / `Menua`).
 
 ### Menú de ejercicios (por etapas)

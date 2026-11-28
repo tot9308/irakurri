@@ -3,24 +3,26 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type * as React from "react";
 import { Button } from "@/components/ui/Button";
-import type { Vocal } from "@/lib/vocales";
-import { TrazoVocal, type CasoLetra } from "./TrazoVocal";
+import type { CasoLetra } from "./TrazoVocal";
 
 const COLOR_TRAZO = "#0369a1";
 
 interface PizarraTrazoProps {
-  vocal: Vocal;
+  letra: string;
   caso?: CasoLetra;
+  /** Glifo tenue que se ve debajo del trazo. */
+  guia: React.ReactNode;
 }
 
 /**
  * Pizarra libre para repasar la letra con el dedo o el raton.
  * No corrige ni puntua: solo permite borrar y empezar de nuevo.
  */
-export function PizarraTrazo({ vocal, caso = "minuscula" }: PizarraTrazoProps) {
+export function PizarraTrazo({ letra, caso = "minuscula", guia }: PizarraTrazoProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const dibujando = useRef(false);
   const [hayTrazo, setHayTrazo] = useState(false);
+  const texto = caso === "mayuscula" ? letra.toUpperCase() : letra;
 
   const contexto = () => canvasRef.current?.getContext("2d") ?? null;
 
@@ -104,15 +106,10 @@ export function PizarraTrazo({ vocal, caso = "minuscula" }: PizarraTrazoProps) {
   return (
     <div className="flex flex-col items-center gap-3">
       <div className="relative aspect-square w-[min(58vw,320px)] overflow-hidden rounded-2xl border-4 border-white bg-white shadow-inner">
-        <TrazoVocal
-          vocal={vocal}
-          caso={caso}
-          atenuado
-          className="pointer-events-none absolute inset-0 h-full w-full"
-        />
+        {guia}
         <canvas
           ref={canvasRef}
-          aria-label={`${caso === "mayuscula" ? vocal.toUpperCase() : vocal} letra trazatzea`}
+          aria-label={`${texto} letra trazatzea`}
           className="absolute inset-0 h-full w-full touch-none"
           onPointerDown={empezar}
           onPointerMove={mover}

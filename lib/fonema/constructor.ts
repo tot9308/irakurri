@@ -5,6 +5,22 @@
 
 export type FaseConstructor = "construyendo" | "correcto" | "error";
 
+/** Ritmo del constructor: la velocidad solo ajusta esperas y pausas, no el audio. */
+export interface RitmoConstructor {
+  pausaSilabasMs: number;
+  esperaInicioMs: number;
+  esperaAciertoMs: number;
+}
+
+export function ritmoConstructor(velocidad: number): RitmoConstructor {
+  const v = velocidad > 0 ? velocidad : 1;
+  return {
+    pausaSilabasMs: Math.max(90, Math.round(180 / v)),
+    esperaInicioMs: Math.round(1500 / v),
+    esperaAciertoMs: Math.round(450 / v),
+  };
+}
+
 export interface EstadoConstructor {
   colocadas: string[];
   fase: FaseConstructor;

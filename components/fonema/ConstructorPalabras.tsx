@@ -1,11 +1,14 @@
 "use client";
 
+import { useState } from "react";
 import { Button } from "@/components/ui/Button";
+import type { Velocidad } from "@/lib/fonema/secuencia";
 import { useConstructor } from "@/lib/fonema/useConstructor";
 import { textoPalabra } from "@/lib/palabras";
 import { BancoSilabas } from "./BancoSilabas";
 import { Escenario } from "./Escenario";
 import { ObjetivoPalabra } from "./ObjetivoPalabra";
+import { SelectorVelocidad } from "./SelectorVelocidad";
 import { ZonaEnsamblaje } from "./ZonaEnsamblaje";
 
 interface ConstructorPalabrasProps {
@@ -18,7 +21,8 @@ interface ConstructorPalabrasProps {
  * Solo se escribe la palabra al resolverla, para no convertir el ejercicio en copia.
  */
 export function ConstructorPalabras({ fonema, onAtras }: ConstructorPalabrasProps) {
-  const juego = useConstructor(fonema);
+  const [velocidad, setVelocidad] = useState<Velocidad>(0.75);
+  const juego = useConstructor(fonema, { velocidad });
 
   if (juego.sinPalabras) {
     return (
@@ -59,6 +63,14 @@ export function ConstructorPalabras({ fonema, onAtras }: ConstructorPalabrasProp
       </header>
 
       <main className="flex flex-1 flex-col gap-4">
+        <div className="flex justify-center">
+          <SelectorVelocidad
+            velocidad={velocidad}
+            onVelocidad={setVelocidad}
+            etiquetaTartea="Hitzak hasteko tartea"
+            className="w-full max-w-md rounded-2xl border-2 border-neutral-200 bg-white p-3"
+          />
+        </div>
         <Escenario>
           <div className="grid w-full items-center gap-5 sm:grid-cols-[minmax(150px,210px)_1fr]">
             {palabra && (

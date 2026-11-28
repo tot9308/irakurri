@@ -1,10 +1,12 @@
 "use client";
 
 import { useEffect, useMemo } from "react";
+import { Button } from "@/components/ui/Button";
 import { claveSilaba } from "@/lib/audio-provider/manifest";
 import { useProveedorAudio } from "@/lib/audio-provider/useProveedorAudio";
 import { indiceGlobal } from "@/lib/leccion/etapas";
 import { barajar } from "@/lib/leccion/pasos";
+import { pausaBaseCalibrada } from "@/lib/leccion/reproductor";
 import { useReproductorPractica } from "@/lib/leccion/useReproductorPractica";
 import { MarcoPractica } from "./MarcoPractica";
 
@@ -36,7 +38,8 @@ export function PasoRepetir({ fonema, silabas, onSiguiente }: PasoRepetirProps) 
       await new Promise((resolver) => setTimeout(resolver, 500));
     },
     proveedor,
-    pausaBaseMs: 800,
+    pausaBaseMs: pausaBaseCalibrada(800),
+    pausaEn: silabas.length,
   });
 
   const enSegunda = reproductor.indice >= silabas.length;
@@ -89,6 +92,16 @@ export function PasoRepetir({ fonema, silabas, onSiguiente }: PasoRepetirProps) 
             </div>
           ))}
         </div>
+        {reproductor.enCorte && (
+          <div className="flex flex-col items-center gap-2 text-center">
+            <p className="text-sm font-semibold text-primary-700">
+              Lehen zatia amaitu da. Sakatu Jarraitu nahastutako silabekin hasteko.
+            </p>
+            <Button variant="secondary" onClick={reproductor.reanudar}>
+              Jarraitu nahastuta
+            </Button>
+          </div>
+        )}
       </div>
       <p className="sr-only" role="status" aria-live="polite">
         {activa ?? ""}

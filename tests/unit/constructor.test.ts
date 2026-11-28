@@ -5,6 +5,7 @@ import {
   estadoInicial,
   limpiarError,
   quitar,
+  ritmoConstructor,
   vaciar,
 } from "@/lib/fonema/constructor";
 
@@ -66,5 +67,19 @@ describe("constructor de palabras", () => {
   it("vaciar deja el estado inicial", () => {
     const estado = colocar(estadoInicial(), "ma", OBJETIVO);
     expect(vaciar(estado)).toEqual(estadoInicial());
+  });
+
+  it("calibra las esperas del constructor con la velocidad elegida", () => {
+    expect(ritmoConstructor(0.75)).toEqual({
+      pausaSilabasMs: 240,
+      esperaInicioMs: 2000,
+      esperaAciertoMs: 600,
+    });
+    expect(ritmoConstructor(1)).toEqual({
+      pausaSilabasMs: 180,
+      esperaInicioMs: 1500,
+      esperaAciertoMs: 450,
+    });
+    expect(ritmoConstructor(0)).toEqual(ritmoConstructor(1));
   });
 });

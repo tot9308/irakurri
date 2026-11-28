@@ -160,6 +160,15 @@ test("construye mimo sin verla escrita y la revela al acertar", async ({ page })
   await entrarEnPalabras(page, "mimo");
 
   await expect(page.getByRole("heading", { name: /hitzak/i })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Abiadura 0,75×" })).toHaveAttribute(
+    "aria-pressed",
+    "true"
+  );
+  await page.getByRole("button", { name: "Abiadura 1,5×" }).click();
+  await expect(page.getByRole("button", { name: "Abiadura 1,5×" })).toHaveAttribute(
+    "aria-pressed",
+    "true"
+  );
   await expect(page.getByRole("paragraph").filter({ hasText: "mimo" })).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Entzun hitza" })).toBeVisible();
 
@@ -244,6 +253,7 @@ test("la leccion empieza por el grafema y sigue con la sintesis m + a = ma", asy
   await entrarEnLeccion(page);
   await expect(page.getByText("1 · Grafema")).toBeVisible();
 
+  await page.getByRole("button", { name: "Traza ezazu" }).click();
   await page.getByRole("button", { name: "Jarraitu" }).click();
   await expect(page.getByText("2 · Silabak")).toBeVisible();
   await expect(page.getByRole("button", { name: "Silaba ma" })).toBeVisible();
@@ -261,6 +271,22 @@ test("la leccion empieza por el grafema y sigue con la sintesis m + a = ma", asy
 
   await expect(page.getByText("3 · Errepikatu")).toBeVisible();
   await expect(page.locator('main button[aria-label^="Silaba "]').first()).toBeVisible();
+});
+
+test("Errepikatu hace una pausa antes de las silabas desordenadas", async ({ page }) => {
+  await sembrarPasos(page, ["grafema", "silabak"]);
+  await entrarEnLeccion(page, "3. Errepikatu");
+
+  await page.getByRole("button", { name: "Hasi sekuentzia" }).click();
+  await expect(page.getByRole("button", { name: "Jarraitu nahastuta" })).toBeVisible({
+    timeout: 15000,
+  });
+
+  await page.getByRole("button", { name: "Jarraitu nahastuta" }).click();
+  await expect(page.getByText("2 · Nahastuta")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Hurrengo ariketa" })).toBeEnabled({
+    timeout: 15000,
+  });
 });
 
 test("la discriminacion auditiva acepta la silaba correcta", async ({ page }) => {
@@ -417,7 +443,7 @@ test("el constructor reproduce la palabra sola al entrar", async ({ page }) => {
   });
 
   await entrarEnPalabras(page, "mimo");
-  await page.waitForTimeout(1800);
+  await page.waitForTimeout(2300);
 
   const reproducciones = await page.evaluate(
     () => (window as unknown as { __plays: number }).__plays

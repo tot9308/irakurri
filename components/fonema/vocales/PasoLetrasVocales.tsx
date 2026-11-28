@@ -122,7 +122,18 @@ export function PasoLetrasVocales({ onSiguiente }: PasoLetrasVocalesProps) {
             </p>
           </div>
         ) : (
-          <PizarraTrazo vocal={vocal} caso={caso} />
+          <PizarraTrazo
+            letra={vocal}
+            caso={caso}
+            guia={
+              <TrazoVocal
+                vocal={vocal}
+                caso={caso}
+                atenuado
+                className="pointer-events-none absolute inset-0 h-full w-full"
+              />
+            }
+          />
         )}
       </Escenario>
 

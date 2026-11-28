@@ -9,7 +9,8 @@ import {
   IconoPlay,
   IconoRepetir,
 } from "@/components/ui/Iconos";
-import { VELOCIDADES, type Fase, type Velocidad } from "@/lib/fonema/secuencia";
+import { type Fase, type Velocidad } from "@/lib/fonema/secuencia";
+import { SelectorVelocidad } from "./SelectorVelocidad";
 
 interface MenuControlesProps {
   fase: Fase;
@@ -29,10 +30,6 @@ interface MenuControlesProps {
   etiquetaTartea?: string;
   /** Texto del boton de avance (por defecto, "Hurrengo ariketa"). */
   textoSiguiente?: string;
-}
-
-function textoVelocidad(v: number): string {
-  return `${v.toString().replace(".", ",")}×`;
 }
 
 interface AccionBotonProps {
@@ -97,35 +94,11 @@ export function MenuControles({
 
   return (
     <aside className="flex w-full shrink-0 flex-col gap-4 lg:w-[200px] lg:border-l lg:border-neutral-200 lg:pl-4">
-      <section>
-        <h2 className="text-[11px] font-semibold uppercase tracking-wide text-neutral-500">
-          Abiadura
-        </h2>
-        <div className="mt-2 grid grid-cols-5 gap-1.5 lg:grid-cols-3">
-          {VELOCIDADES.map((v) => {
-            const activa = v === velocidad;
-            return (
-              <button
-                key={v}
-                type="button"
-                onClick={() => onVelocidad(v)}
-                aria-pressed={activa}
-                aria-label={`Abiadura ${textoVelocidad(v)}`}
-                className={`min-h-[48px] rounded-xl border-2 text-sm font-semibold transition-colors active:scale-95 ${
-                  activa
-                    ? "border-primary-700 bg-primary-700 text-white"
-                    : "border-neutral-200 bg-white text-neutral-700"
-                }`}
-              >
-                {textoVelocidad(v)}
-              </button>
-            );
-          })}
-        </div>
-        <p className="mt-1.5 text-[11px] leading-tight text-neutral-500">
-          {etiquetaTartea}
-        </p>
-      </section>
+      <SelectorVelocidad
+        velocidad={velocidad}
+        onVelocidad={onVelocidad}
+        etiquetaTartea={etiquetaTartea}
+      />
 
       <section className="grid grid-cols-4 gap-2 lg:grid-cols-2">
         {enMarcha || pausado ? (

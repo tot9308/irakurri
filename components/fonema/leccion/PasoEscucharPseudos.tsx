@@ -6,6 +6,7 @@ import { reproducirSilabas } from "@/lib/audio-provider/reproduccion";
 import { useProveedorAudio } from "@/lib/audio-provider/useProveedorAudio";
 import { PSEUDOPALABRAS, silabasDePseudopalabra } from "@/lib/leccion/pasos";
 import { indiceGlobal } from "@/lib/leccion/etapas";
+import { pausaBaseCalibrada } from "@/lib/leccion/reproductor";
 import { useReproductorPractica } from "@/lib/leccion/useReproductorPractica";
 import { MarcoPractica } from "./MarcoPractica";
 
@@ -33,7 +34,7 @@ export function PasoEscucharPseudos({ fonema, onSiguiente }: PasoEscucharPseudos
       await reproducirSilabas(proveedor, fonema, silabasDePseudopalabra(p));
     },
     proveedor,
-    pausaBaseMs: 1000,
+    pausaBaseMs: pausaBaseCalibrada(1000),
   });
 
   const actual =

@@ -3,13 +3,16 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { ProveedorEstatico } from "@/lib/audio-provider/proveedorEstatico";
 import type { Fase, Velocidad } from "@/lib/fonema/secuencia";
-import { pausaPractica } from "./reproductor";
+import { esCorteDeFase, pausaPractica } from "./reproductor";
 
 interface Opciones<T> {
   elementos: readonly T[];
   reproducir: (elemento: T) => Promise<void> | void;
   proveedor: ProveedorEstatico;
   pausaBaseMs?: number;
+  velocidadInicial?: Velocidad;
+  /** Se detiene antes de este indice y espera a que el adulto pulse Jarraitu. */
+  pausaEn?: number;
 }
 
 /**
@@ -22,11 +25,15 @@ export function useReproductorPractica<T>({
   reproducir,
   proveedor,
   pausaBaseMs = 900,
+  velocidadInicial = 1,
+  pausaEn,
 }: Opciones<T>) {
   const [fase, setFase] = useState<Fase>("inactivo");
   const [indice, setIndice] = useState(0);
   const [intento, setIntento] = useState(0);
-  const [velocidad, setVelocidad] = useState<Velocidad>(1);
+  const [velocidad, setVelocidad] = useState<Velocidad>(velocidadInicial);
+  const [enCorte, setEnCorte] = useState(false);
+  const corteRef = useRef(false);
 
   const velocidadRef = useRef(velocidad);
   const elementosRef = useRef(elementos);
@@ -53,6 +60,13 @@ export function useReproductorPractica<T>({
     let temporizador: ReturnType<typeof setTimeout> | null = null;
 
     const programarAvance = () => {
+      // Corte de fase: no se pasa a la parte siguiente sin una accion adulta.
+      if (esCorteDeFase(indice, pausaEn)) {
+        corteRef.current = true;
+        setEnCorte(true);
+        setFase("pausado");
+        return;
+      }
       const siguiente = indice + 1;
       if (siguiente >= elementosRef.current.length) setFase("completado");
       else setIndice(siguiente);
@@ -86,12 +100,14 @@ export function useReproductorPractica<T>({
       if (temporizador) clearTimeout(temporizador);
       proveedor.stop();
     };
-  }, [fase, indice, intento, pausaBaseMs, proveedor]);
+  }, [fase, indice, intento, pausaBaseMs, pausaEn, proveedor]);
 
   useEffect(() => () => proveedor.stop(), [proveedor]);
 
   const iniciar = useCallback(() => {
     if (elementosRef.current.length === 0) return;
+    corteRef.current = false;
+    setEnCorte(false);
     setIndice(0);
     setIntento(0);
     setFase("presentando");
@@ -102,10 +118,18 @@ export function useReproductorPractica<T>({
   }, []);
 
   const reanudar = useCallback(() => {
-    setFase((actual) => (actual === "pausado" ? "presentando" : actual));
-  }, []);
+    if (fase !== "pausado") return;
+    if (corteRef.current) {
+      corteRef.current = false;
+      setEnCorte(false);
+      setIndice((actual) => actual + 1);
+    }
+    setFase("presentando");
+  }, [fase]);
 
   const repetir = useCallback(() => {
+    corteRef.current = false;
+    setEnCorte(false);
     if (fase === "inactivo") {
       setIndice(0);
       setIntento(0);
@@ -118,6 +142,8 @@ export function useReproductorPractica<T>({
 
   const saltar = useCallback(() => {
     if (fase === "inactivo" || fase === "completado") return;
+    corteRef.current = false;
+    setEnCorte(false);
     const siguiente = indice + 1;
     if (siguiente >= elementosRef.current.length) setFase("completado");
     else setIndice(siguiente);
@@ -125,6 +151,8 @@ export function useReproductorPractica<T>({
 
   const detener = useCallback(() => {
     proveedor.stop();
+    corteRef.current = false;
+    setEnCorte(false);
     setIndice(0);
     setIntento(0);
     setFase("inactivo");
@@ -137,6 +165,7 @@ export function useReproductorPractica<T>({
     indice,
     velocidad,
     cambiarVelocidad,
+    enCorte,
     iniciar,
     pausar,
     reanudar,
