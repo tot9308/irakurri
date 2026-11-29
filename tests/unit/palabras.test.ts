@@ -45,6 +45,35 @@ describe("palabras", () => {
     ]);
   });
 
+  it("incluye las palabras de b y p con imagen ya subida", () => {
+    expect(palabrasDeFonema("b").map((p) => p.id)).toEqual([
+      "baloia",
+      "begia",
+      "bi",
+      "bota",
+      "burua",
+      "balea",
+      "bibotea",
+      "botika",
+      "botoia",
+    ]);
+    expect(palabrasDeFonema("p").map((p) => p.id)).toEqual([
+      "patata",
+      "pelikula",
+      "pilota",
+      "pozik",
+      "puxika",
+      "lapikoa",
+    ]);
+  });
+
+  it("no ofrece b ni p hasta que exista su audio", () => {
+    expect(palabrasConAudio("b")).toEqual([]);
+    expect(palabrasConAudio("p")).toEqual([]);
+    expect(palabrasParaConstruir("b")).toEqual([]);
+    expect(palabrasParaConstruir("p")).toEqual([]);
+  });
+
   it("no ofrece t ni k hasta que exista su audio", () => {
     expect(palabrasConAudio("t")).toEqual([]);
     expect(palabrasConAudio("k")).toEqual([]);

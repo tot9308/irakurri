@@ -90,6 +90,25 @@ describe("leccion de la letra", () => {
     });
   });
 
+  it("encuentra anclas de b y p por el inicio del texto", () => {
+    const anclasB = ["ba", "be", "bi", "bo", "bu"];
+    const anclasP = ["pa", "pe", "pi", "po", "pu"];
+    expect(anclasB.map((silaba) => anclaDeSilaba(silaba, palabrasDeFonema("b"))?.id)).toEqual([
+      "baloia",
+      "begia",
+      "bi",
+      "bota",
+      "burua",
+    ]);
+    expect(anclasP.map((silaba) => anclaDeSilaba(silaba, palabrasDeFonema("p"))?.id)).toEqual([
+      "patata",
+      "pelikula",
+      "pilota",
+      "pozik",
+      "puxika",
+    ]);
+  });
+
   it("encuentra anclas de t y k aunque la silaba ortografica sea mas larga", () => {
     expect(anclaDeSilaba("ta", palabrasDeFonema("t"))?.id).toBe("tarta");
     expect(anclaDeSilaba("ku", palabrasDeFonema("k"))?.id).toBe("kuadernoa");

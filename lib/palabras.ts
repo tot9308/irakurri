@@ -46,6 +46,23 @@ export const PALABRAS: readonly Palabra[] = [
     silabas: ["kua", "der", "no", "a"],
     audioKey: "palabras/kuadernoa",
   },
+  // B: palabras con imagen ya subida.
+  { id: "baloia", fonema: "b", silabas: ["ba", "lo", "ia"], audioKey: "palabras/baloia" },
+  { id: "begia", fonema: "b", silabas: ["be", "gi", "a"], audioKey: "palabras/begia" },
+  { id: "bi", fonema: "b", silabas: ["bi"], audioKey: "palabras/bi" },
+  { id: "bota", fonema: "b", silabas: ["bo", "ta"], audioKey: "palabras/bota" },
+  { id: "burua", fonema: "b", silabas: ["bu", "ru", "a"], audioKey: "palabras/burua" },
+  { id: "balea", fonema: "b", silabas: ["ba", "le", "a"], audioKey: "palabras/balea" },
+  { id: "bibotea", fonema: "b", silabas: ["bi", "bo", "te", "a"], audioKey: "palabras/bibotea" },
+  { id: "botika", fonema: "b", silabas: ["bo", "ti", "ka"], audioKey: "palabras/botika" },
+  { id: "botoia", fonema: "b", silabas: ["bo", "toi", "a"], audioKey: "palabras/botoia" },
+  // P: palabras con imagen ya subida.
+  { id: "patata", fonema: "p", silabas: ["pa", "ta", "ta"], audioKey: "palabras/patata" },
+  { id: "pelikula", fonema: "p", silabas: ["pe", "li", "ku", "la"], audioKey: "palabras/pelikula" },
+  { id: "pilota", fonema: "p", silabas: ["pi", "lo", "ta"], audioKey: "palabras/pilota" },
+  { id: "pozik", fonema: "p", silabas: ["po", "zik"], audioKey: "palabras/pozik" },
+  { id: "puxika", fonema: "p", silabas: ["pu", "xi", "ka"], audioKey: "palabras/puxika" },
+  { id: "lapikoa", fonema: "p", silabas: ["la", "pi", "ko", "a"], audioKey: "palabras/lapikoa" },
 ];
 
 /** Extensiones aceptadas para las fotos, en orden de preferencia (hoy son png). */

@@ -8,7 +8,7 @@
 - **Modo invitado**: letra `m` completa (lección de 9 pasos + `Segida` + `Hitzak`).
 - **Vocales**: audio de `a, e, i, o, u` listo; sección `Bokalek` en curso, con selector de formato de letra. Pendientes las grabaciones completas de las 20 palabras (ver `docs/AUDIO-VOCALES.md`); la cuarta de `i` es `ilargia`.
 - **Modo Gela**: no implementado. El esquema SQL (`supabase/migrations/0001_initial_schema.sql`) y las políticas RLS existen, pero **Supabase no está conectado** y `/login` todavía no existe.
-- **Tests**: 93 unitarios (Vitest) y 23 e2e (Playwright).
+- **Tests**: 96 unitarios (Vitest) y 23 e2e (Playwright).
 
 ## 2. Decisiones cerradas
 
@@ -135,6 +135,7 @@ Sección `Bokalek`, antes de la `m`, con cuatro actividades:
 - En `r` y `rr` **no se salta** el paso `Hitza`: se buscará la sílaba en cualquier posición de la palabra, no solo al inicio.
 - Los grupos de repaso `mtk`, `lbp` y `dnf` están pendientes de concretar; `h` no tiene palabras por ahora.
 - **Imágenes de `t` y `k`**: ya están subidas las cinco palabras base de cada letra (`tarta, telefonoa, tirita, tomatea, tunela` y `kamioia, kea, kirola, komikia, kuadernoa`), pero **faltan todos los audios** (letra, sílabas, palabras y pseudopalabras). Por eso `t` y `k` todavía no aparecen en el selector de fonemas.
+- **Imágenes de `b` y `p`**: están subidas 9 palabras de `b` (`baloia, begia, bi, bota, burua, balea, bibotea, botika, botoia`) y las 5 base de `p` (`patata, pelikula, pilota, pozik, puxika`) más `lapikoa`. Ya están asociadas en `PALABRAS`, pero **faltan todos sus audios**, así que las lecciones siguen ocultas. `bikotea`, `tipula`, `potolo` y `polita` siguen pendientes de imagen.
 
 #### Requisitos de una sílaba para concatenar
 
