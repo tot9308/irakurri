@@ -87,7 +87,7 @@ Estructura elegida (**opción C, por dificultad**), con todos los botones visibl
 | Accesibilidad | Botones nativos, `aria-live` para la sílaba actual, `prefers-reduced-motion`. |
 | Persistencia | Lectura segura en SSR, saneado de JSON corrupto, tolerancia a cuota llena. |
 | Nomenclatura del código | Español (archivos, tipos, comentarios). |
-| Tipografía de lectura | **Edelfontmed** (`font-lectura`) para grafemas, sílabas, palabras y pseudopalabras; UI en la sans del sistema. El archivo va en `public/fonts/edelfontmed.woff2` (o `.ttf`), con `local()` como respaldo. |
+| Tipografía de lectura | **Edelfontmed** (`font-lectura`) para grafemas, sílabas, palabras y pseudopalabras; UI en la sans del sistema. El archivo va en `public/fonts/edelfontmed.woff2` (o `.ttf`), con `local()` como respaldo. En palabras y pseudopalabras se usa `tracking-tight` (−0,025em) para acercar las letras sin romper las uniones; el espaciado amplio se reserva para listas de letras. |
 
 ### Vocales (F1.5)
 

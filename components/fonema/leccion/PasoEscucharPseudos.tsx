@@ -69,7 +69,7 @@ export function PasoEscucharPseudos({ fonema, onSiguiente }: PasoEscucharPseudos
       <div className="flex flex-col items-center gap-4">
         <p
           key={actual}
-          className="trazo-entrada font-lectura text-[clamp(3rem,10vw,6rem)] font-bold tracking-wide text-neutral-800"
+          className="trazo-entrada font-lectura text-[clamp(3rem,10vw,6rem)] font-bold tracking-tight text-neutral-800"
         >
           {actual}
         </p>
