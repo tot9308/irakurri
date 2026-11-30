@@ -21,8 +21,8 @@
 - Palabras únicas: **106**.
 - Duplicadas entre lecciones: **arraina, atea, ura**.
 - Letras con contenido: **a, e, i, o, u, t, k, l, b, p, d, n, f, g, r, rr, j**.
-- Imágenes en `public/img/v1/palabras/`: **109 archivos**. Faltan `bikotea`, `haragia`, `jarabea`, `meloia` y `polita`.
-- En runtime (`PALABRAS`) hay **92 palabras con `imagenKey`**; las que no tienen foto todavía no se ofrecen en la vista visual.
+- Imágenes en `public/img/v1/palabras/`: **110 archivos**. Faltan `bikotea`, `jarabea` y `polita`.
+- En runtime (`PALABRAS`) hay **93 palabras con `imagenKey`**; las que no tienen foto todavía no se ofrecen en la vista visual.
 - `h`: sin palabras por ahora.
 - Grupos `mtk`, `lbp` y `dnf`: pendientes de concretar.
 
@@ -105,7 +105,7 @@
 | `limoia` | base | si | si | `palabras/limoia` | `palabras/limoia` |
 | `luma` | base | si | si | `palabras/luma` | `palabras/luma` |
 | `kaiola` | repaso | no | no | `palabras/kaiola` | `palabras/kaiola` |
-| `meloia` | repaso | no | no | `palabras/meloia` | `palabras/meloia` |
+| `meloi` | repaso | no | no | `palabras/meloi` | `palabras/meloi` |
 | `mailua` | repaso | no | no | `palabras/mailua` | `palabras/mailua` |
 
 ### B
@@ -233,7 +233,7 @@
 ## Pendiente antes de activar
 
 1. Grabar una vez cada palabra y medirla con `ffprobe`.
-2. Crear las imágenes que faltan: `bikotea`, `haragia`, `jarabea`, `meloia` y `polita`.
+2. Crear las imágenes que faltan: `bikotea`, `jarabea` y `polita`.
 3. Anadir las claves al manifest cuando existan los archivos.
 4. Validar la silabificacion de las palabras que vayan al constructor.
 5. Adaptar `Hitza` para `r` y `rr` buscando la letra en cualquier posicion.

@@ -9,7 +9,7 @@
 - **Vocales**: audio de `a, e, i, o, u` listo; sección `Bokalak`, con selector de formato de letra. Pendientes las grabaciones completas de las 20 palabras (ver `docs/AUDIO-VOCALES.md`); la cuarta de `i` es `ilargia`.
 - **Vista previa sin audio**: letras `t, k, l, b, p, d, n, f, g, r, rr, j` con dos ejercicios visuales (`Irakurri hitzak` y `Aukeratu irudia`). No marca progreso de la lección completa; las lecciones de 9 pasos se activan cuando exista el audio.
 - **Modo Gela**: no implementado. El esquema SQL (`supabase/migrations/0001_initial_schema.sql`) y las políticas RLS existen, pero **Supabase no está conectado** y `/login` todavía no existe.
-- **Tests**: 98 unitarios (Vitest) y 24 e2e (Playwright).
+- **Tests**: 99 unitarios (Vitest) y 24 e2e (Playwright).
 
 ## 2. Decisiones cerradas
 
@@ -114,7 +114,7 @@ Mientras no existan las grabaciones, las letras sin audio tienen una vista previ
 - Dos ejercicios: `Irakurri hitzak` (palabra + imagen, sin botón `Entzun`) y `Aukeratu irudia` (palabra escrita → elegir entre 3 fotos).
 - No se marcan pasos de la lección completa ni se escribe en `localStorage`; al llegar el audio, la lección de 9 pasos se activa sin tocar estos datos.
 - `Palabra.imagenKey` marca que la foto existe en `public/img/v1/palabras`. `palabrasConImagen(fonema)` y `fonemasConImagen()` son la base de esta vista.
-- Actualmente hay 92 palabras con `imagenKey` real. Quedan sin foto `bikotea`, `haragia`, `jarabea`, `meloia` y `polita`; no se ofrecen en la vista visual.
+- Actualmente hay 93 palabras con `imagenKey` real. Quedan sin foto `bikotea`, `jarabea` y `polita`; no se ofrecen en la vista visual.
 - La lección completa sigue usando exclusivamente `palabrasConAudio(fonema)`.
 
 ### Audio y assets
@@ -192,7 +192,7 @@ Mientras no existan las grabaciones, las letras sin audio tienen una vista previ
 | 9 | Futuro | Método de trazo validado por un docente (tarjetas, vídeo real o fuente de trazo), no generado desde el esqueleto de Edelfontmed | Equipo |
 | 10 | Contenido | Grabaciones completas de las 20 palabras de vocales en `public/audio/v1/palabras/` (incluida `ilargia.mp3`) | Equipo |
 | 11 | Futuro | Kinestemas (gestos asociados a fonemas), después de cerrar las vocales | Equipo |
-| 12 | Contenido | Grabar una vez cada palabra de `docs/VOCABULARIO.md` en `public/audio/v1/palabras/{id}.mp3`. Faltan las fotos de `bikotea`, `haragia`, `jarabea`, `meloia` y `polita` | Equipo |
+| 12 | Contenido | Grabar una vez cada palabra de `docs/VOCABULARIO.md` en `public/audio/v1/palabras/{id}.mp3`. Faltan las fotos de `bikotea`, `jarabea` y `polita` | Equipo |
 | 13 | Contenido | Concretar los grupos de repaso `mtk`, `lbp` y `dnf`, y decidir qué palabras van al constructor | Equipo |
 | 14 | Producto | Sustituir la vista previa visual por la lección completa de 9 pasos cuando exista el audio de cada letra | Equipo |
 

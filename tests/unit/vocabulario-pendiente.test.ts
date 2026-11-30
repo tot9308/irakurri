@@ -3,6 +3,7 @@ import {
   REPASOS_PENDIENTES,
   VOCABULARIO_PENDIENTE,
 } from "@/lib/vocabulario-pendiente";
+import { palabrasDeFonema } from "@/lib/palabras";
 
 const LETRAS = [
   "a",
@@ -60,6 +61,12 @@ describe("vocabulario pendiente", () => {
         expect(palabra.id.startsWith(palabra.letra)).toBe(true);
       }
     });
+  });
+
+  it("unifica meloi en la leccion de la m y en el vocabulario de la l", () => {
+    expect(palabrasDeFonema("m").map((p) => p.id)).toContain("meloi");
+    expect(VOCABULARIO_PENDIENTE.map((p) => p.id)).toContain("meloi");
+    expect(VOCABULARIO_PENDIENTE.map((p) => p.id)).not.toContain("meloia");
   });
 
   it("detecta las palabras que se comparten entre lecciones", () => {

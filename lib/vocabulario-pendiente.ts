@@ -61,7 +61,7 @@ export const VOCABULARIO_PENDIENTE: readonly PalabraPendiente[] = [
   { id: "limoia", letra: "l", tipo: "base", inicio: true, ancla: true, audioKey: "palabras/limoia", imagenKey: "palabras/limoia" },
   { id: "luma", letra: "l", tipo: "base", inicio: true, ancla: true, audioKey: "palabras/luma", imagenKey: "palabras/luma" },
   { id: "kaiola", letra: "l", tipo: "repaso", inicio: false, ancla: false, audioKey: "palabras/kaiola", imagenKey: "palabras/kaiola" },
-  { id: "meloia", letra: "l", tipo: "repaso", inicio: false, ancla: false, audioKey: "palabras/meloia", imagenKey: "palabras/meloia" },
+  { id: "meloi", letra: "l", tipo: "repaso", inicio: false, ancla: false, audioKey: "palabras/meloi", imagenKey: "palabras/meloi" },
   { id: "mailua", letra: "l", tipo: "repaso", inicio: false, ancla: false, audioKey: "palabras/mailua", imagenKey: "palabras/mailua" },
   { id: "baloia", letra: "b", tipo: "base", inicio: true, ancla: true, audioKey: "palabras/baloia", imagenKey: "palabras/baloia" },
   { id: "begia", letra: "b", tipo: "base", inicio: true, ancla: true, audioKey: "palabras/begia", imagenKey: "palabras/begia" },

@@ -121,7 +121,7 @@ export const PALABRAS: readonly Palabra[] = [
   { id: "garuna", fonema: "r", silabas: ["ga", "ru", "na"], audioKey: "palabras/garuna", imagenKey: "palabras/garuna" },
   { id: "piramidea", fonema: "r", silabas: ["pi", "ra", "mi", "de", "a"], audioKey: "palabras/piramidea", imagenKey: "palabras/piramidea" },
   { id: "oreina", fonema: "r", silabas: ["o", "rei", "na"], audioKey: "palabras/oreina", imagenKey: "palabras/oreina" },
-  { id: "haragia", fonema: "r", silabas: ["ha", "ra", "gi", "a"], audioKey: "palabras/haragia" },
+  { id: "haragia", fonema: "r", silabas: ["ha", "ra", "gi", "a"], audioKey: "palabras/haragia", imagenKey: "palabras/haragia" },
   { id: "euria", fonema: "r", silabas: ["eu", "ri", "a"], audioKey: "palabras/euria", imagenKey: "palabras/euria" },
   // RR: palabras con imagen ya subida; la letra puede ir en medio.
   { id: "arraina", fonema: "rr", silabas: ["a", "rrai", "na"], audioKey: "palabras/arraina", imagenKey: "palabras/arraina" },

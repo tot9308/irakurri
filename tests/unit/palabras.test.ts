@@ -95,7 +95,7 @@ describe("palabras", () => {
       "diana",
       "diadema",
     ]);
-    expect(palabrasConImagen("r").map((p) => p.id)).not.toContain("haragia");
+    expect(palabrasConImagen("r").map((p) => p.id)).toContain("haragia");
     expect(palabrasConImagen("b").map((p) => p.id)).not.toContain("bikotea");
     expect(palabrasConImagen("p").map((p) => p.id)).not.toContain("polita");
   });
