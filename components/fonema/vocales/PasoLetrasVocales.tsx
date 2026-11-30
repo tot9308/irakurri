@@ -61,7 +61,7 @@ export function PasoLetrasVocales({ onSiguiente }: PasoLetrasVocalesProps) {
     <div className="flex w-full flex-1 flex-col items-center gap-4">
       <div className="text-center">
         <p className="text-[11px] font-semibold uppercase tracking-wide text-neutral-500">
-          1 · Bokalek: letra eta trazoa
+          1 · Bokalak: letra eta trazoa
         </p>
         <p className="text-lg text-neutral-700">
           {fase === "letra"

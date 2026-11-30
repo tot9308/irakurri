@@ -56,7 +56,7 @@ export function LeccionVocales({ onAtras }: LeccionVocalesProps) {
           <span aria-hidden="true">←</span> Atzera
         </button>
         <div className="text-center">
-          <h1 className="text-lg font-semibold text-neutral-700">Bokalek</h1>
+          <h1 className="text-lg font-semibold text-neutral-700">Bokalak</h1>
           <p className="font-lectura text-xl font-bold tracking-[0.25em] text-primary-700">
             {formatearTexto("a e i o u", formato)}
           </p>

@@ -102,7 +102,7 @@ export default function InvitadoPage() {
             <p className="text-xs font-semibold uppercase tracking-wide text-amber-700">
               Lehenengo
             </p>
-            <h2 className="text-2xl font-bold text-amber-900">Bokalek</h2>
+            <h2 className="text-2xl font-bold text-amber-900">Bokalak</h2>
             <p className="font-lectura text-2xl font-bold tracking-[0.25em] text-amber-800">
               a e i o u
             </p>
