@@ -1,0 +1,111 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import { Button } from "@/components/ui/Button";
+import { IconoImagen } from "@/components/ui/Iconos";
+import { palabrasConImagen } from "@/lib/palabras";
+import { PasoElegirImagen } from "./PasoElegirImagen";
+import { PasoHitzak } from "./PasoHitzak";
+
+interface LeccionVisualProps {
+  fonema: string;
+  onAtras: () => void;
+}
+
+type Vista = "menu" | "hitzak" | "irudia";
+
+/**
+ * Vista previa sin audio: solo palabra + imagen.
+ * No marca pasos de la leccion completa ni escribe en el progreso.
+ */
+export function LeccionVisual({ fonema, onAtras }: LeccionVisualProps) {
+  const palabras = useMemo(() => palabrasConImagen(fonema), [fonema]);
+  const [vista, setVista] = useState<Vista>("menu");
+
+  const volver = () => setVista("menu");
+
+  return (
+    <div className="mx-auto flex min-h-[100dvh] w-full max-w-3xl flex-col gap-3 p-4 sm:p-6">
+      <header className="flex items-center justify-between gap-3">
+        <button
+          type="button"
+          onClick={vista === "menu" ? onAtras : volver}
+          className="touch-target flex items-center gap-1 rounded-xl px-2 text-sm font-semibold text-neutral-600"
+        >
+          <span aria-hidden="true">←</span> Atzera
+        </button>
+        <div className="text-center">
+          <h1 className="text-lg font-semibold text-neutral-700">Irudia eta hitza</h1>
+          <p className="font-lectura text-2xl font-bold text-primary-700">{fonema}</p>
+        </div>
+        <span className="rounded-full bg-amber-100 px-2 py-1 text-[11px] font-semibold uppercase tracking-wide text-amber-800">
+          Audioa gabe
+        </span>
+      </header>
+
+      <main className="flex flex-1 flex-col">
+        {vista === "menu" && (
+          <div className="flex flex-1 flex-col items-center justify-center gap-5">
+            <div className="text-center">
+              <h2 className="text-2xl font-bold text-neutral-800">Aukeratu ariketa</h2>
+              <p className="mt-1 max-w-sm text-sm text-neutral-600">
+                Audioa falta da oraindik. Hitzak irakurri eta irudiarekin lotu ditzakezu.
+              </p>
+            </div>
+
+            <div className="grid w-full max-w-md grid-cols-2 gap-3">
+              <button
+                type="button"
+                onClick={() => setVista("hitzak")}
+                className="flex min-h-[112px] flex-col items-center justify-center gap-1 rounded-2xl border-2 border-primary-300 bg-primary-50 p-3 text-center transition-colors active:scale-95"
+              >
+                <span className="font-lectura text-3xl font-bold text-primary-800">{fonema}</span>
+                <span className="text-sm font-semibold leading-tight text-primary-800">
+                  Irakurri hitzak
+                </span>
+                <span className="text-[11px] font-semibold text-neutral-500">
+                  {palabras.length} hitz
+                </span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setVista("irudia")}
+                className="flex min-h-[112px] flex-col items-center justify-center gap-1 rounded-2xl border-2 border-emerald-300 bg-emerald-50 p-3 text-center transition-colors active:scale-95"
+              >
+                <IconoImagen className="h-8 w-8 text-emerald-800" />
+                <span className="text-sm font-semibold leading-tight text-emerald-900">
+                  Aukeratu irudia
+                </span>
+                <span className="text-[11px] font-semibold text-neutral-500">6 txanda</span>
+              </button>
+            </div>
+
+            <Button variant="ghost" onClick={onAtras}>
+              Atzera
+            </Button>
+          </div>
+        )}
+
+        {vista === "hitzak" && (
+          <PasoHitzak
+            palabras={palabras}
+            soloVisual
+            onSiguiente={() => setVista("irudia")}
+          />
+        )}
+
+        {vista === "irudia" && (
+          <PasoElegirImagen
+            palabras={palabras}
+            soloVisual
+            esUltimo
+            onSiguiente={volver}
+            onMenu={onAtras}
+            onRepetir={volver}
+          />
+        )}
+      </main>
+    </div>
+  );
+}

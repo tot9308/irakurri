@@ -540,4 +540,41 @@ test("bokalek: entzun letra eta aukeratu", async ({ page }) => {
   }
 });
 
+test("vista visual sin audio: lee palabras y elige imagen", async ({ page }) => {
+  await page.goto("/invitado");
 
+  await expect(
+    page.getByRole("heading", { name: "Irudia eta hitza", level: 2 })
+  ).toBeVisible();
+  await expect(page.getByText("Audioa gabe").first()).toBeVisible();
+
+  await page.getByRole("button", { name: "d", exact: true }).click();
+  await expect(
+    page.getByRole("heading", { name: "Irudia eta hitza", level: 1 })
+  ).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: /Irakurri hitzak/ })
+  ).toBeVisible();
+
+  await page.getByRole("button", { name: /Irakurri hitzak/ }).click();
+  await expect(page.getByText("dadoa", { exact: true })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Entzun" })).toHaveCount(0);
+
+  for (let i = 0; i < 10; i += 1) {
+    if (await page.getByText("Irudia eta hitza · Aukeratu irudia").isVisible()) break;
+    await page.getByRole("button", { name: "Jarraitu" }).click();
+    await page.waitForTimeout(60);
+  }
+
+  await expect(page.getByText("Irudia eta hitza · Aukeratu irudia")).toBeVisible();
+  for (let i = 0; i < 6; i += 1) {
+    const palabra = (await page.getByTestId("palabra-objetivo").innerText()).trim();
+    await page.getByRole("button", { name: `Irudia ${palabra}` }).click();
+    await expect(page.getByText("Oso ondo!")).toBeVisible();
+    await page.waitForTimeout(900);
+  }
+
+  await expect(page.getByLabel("3 izar")).toBeVisible();
+  await page.getByRole("button", { name: "Menua" }).click();
+  await expect(page.getByText("Kontsonanteak")).toBeVisible();
+});

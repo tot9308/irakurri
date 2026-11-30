@@ -1,14 +1,15 @@
 # Irakurri — decisiones, pendientes y fases
 
 > Documento de referencia del proyecto. Si algo aquí contradice `.clinerules`, manda `.clinerules`.
-> Última actualización: 28 de noviembre de 2026.
+> Última actualización: 30 de noviembre de 2026.
 
 ## 1. Estado actual
 
 - **Modo invitado**: letra `m` completa (lección de 9 pasos + `Segida` + `Hitzak`).
-- **Vocales**: audio de `a, e, i, o, u` listo; sección `Bokalek` en curso, con selector de formato de letra. Pendientes las grabaciones completas de las 20 palabras (ver `docs/AUDIO-VOCALES.md`); la cuarta de `i` es `ilargia`.
+- **Vocales**: audio de `a, e, i, o, u` listo; sección `Bokalak`, con selector de formato de letra. Pendientes las grabaciones completas de las 20 palabras (ver `docs/AUDIO-VOCALES.md`); la cuarta de `i` es `ilargia`.
+- **Vista previa sin audio**: letras `t, k, l, b, p, d, n, f, g, r, rr, j` con dos ejercicios visuales (`Irakurri hitzak` y `Aukeratu irudia`). No marca progreso de la lección completa; las lecciones de 9 pasos se activan cuando exista el audio.
 - **Modo Gela**: no implementado. El esquema SQL (`supabase/migrations/0001_initial_schema.sql`) y las políticas RLS existen, pero **Supabase no está conectado** y `/login` todavía no existe.
-- **Tests**: 96 unitarios (Vitest) y 23 e2e (Playwright).
+- **Tests**: 98 unitarios (Vitest) y 24 e2e (Playwright).
 
 ## 2. Decisiones cerradas
 
@@ -22,13 +23,13 @@
 | Progreso en invitado | Anónimo en `localStorage`, clave versionada `irakurri:invitado:v1`. |
 | Orden fonológico | `m, k, t, l, b, p, d, n, f, g, r, rr, j, s, x, z, ts, tx, tz`. |
 | Vocales | Sección propia antes de la `m`; palabras grabadas completas, nunca concatenadas (ver `docs/AUDIO-VOCALES.md`). |
-| Alcance actual | Refinar la `m`. **No** se añaden más fonemas hasta que se pida. |
+| Alcance actual | La `m` sigue siendo la única lección completa. Las demás letras pueden tener **vista previa visual** (palabra + imagen) sin audio, pero no lección de 9 pasos hasta que existan sus grabaciones. |
 
 ### Pedagogía de una letra
 
 Orden de la lección (9 pasos), con `Segida` como práctica tras las sílabas:
 
-1. **Grafema**: letra + sonido aislado + pizarra libre, como en `Bokalek`; el orden del trazo lo enseña un adulto.
+1. **Grafema**: letra + sonido aislado + pizarra libre, como en `Bokalak`; el orden del trazo lo enseña un adulto.
 2. **Silabak**: `m + a = ma` explícito, vocal a vocal.
 3. **Errepikatu**: primero las 5 sílabas en orden (`ma…mu`) y después las mismas desordenadas; el niño repite en voz alta.
 4. **Hitza**: palabra-ancla que empieza por la sílaba (imagen + palabra escrita + audio de palabra; la sílaba se puede escuchar con un toque).
@@ -90,7 +91,7 @@ Estructura elegida (**opción C, por dificultad**), con todos los botones visibl
 
 ### Vocales (F1.5)
 
-Sección `Bokalek`, antes de la `m`, con cuatro actividades:
+Sección `Bokalak`, antes de la `m`, con cuatro actividades:
 
 1. **Letra eta trazoa**: se muestra la vocal con el glifo real de **Edelfontmed**, en **minúscula o mayúscula**, con su sonido; después se repasa libremente en una pizarra. **No se muestra un orden de trazo automático**: el orden lo enseña un adulto. No hay corrección automática del trazo.
 2. **Errepikatu: letra + hitza**: suena la letra y la palabra ancla de esa vocal; el niño repite en voz alta. Usa el reproductor de práctica (play/pausa, stop, repetir, saltar, velocidad).
@@ -100,10 +101,21 @@ Sección `Bokalek`, antes de la `m`, con cuatro actividades:
 - Las actividades 2 y 4 se habilitan cuando existen las **20 grabaciones completas** de palabras en `public/audio/v1/palabras/`. Hasta entonces aparecen deshabilitadas con `Grabazioak falta dira`.
 - En la pizarra se ve el glifo en gris para repasar; no se muestran flechas, números ni animación. La nota `Heldu batek lagundu dezake trazoa egiten` recuerda que el orden lo puede enseñar un adulto.
 - **La visualización automática del orden de trazo queda pospuesta.** Edelfontmed es una fuente de lectura con rabitos y espirales; extraer el orden del esqueleto no da un orden pedagógico fiable. Cuando se retome, habrá que usar tarjetas revisadas por un docente, un vídeo real o una fuente de trazo específica, no el esqueleto del glifo.
-- **Formato de lectura** en `Bokalek`: `Minuskula`, `Maiuskula` y `Nahasia`, persistido en `localStorage` con la clave `irakurri:formato:v1`. En `Nahasia` se alternan mayúsculas y minúsculas **por letra** (la primera letra en minúscula), sin contar espacios ni signos; en listas de opciones se puede desplazar la alternancia con una semilla. La actividad 1 conserva su selector propio `Minuskula`/`Maiuskula`.
+- **Formato de lectura** en `Bokalak`: `Minuskula`, `Maiuskula` y `Nahasia`, persistido en `localStorage` con la clave `irakurri:formato:v1`. En `Nahasia` se alternan mayúsculas y minúsculas **por letra** (la primera letra en minúscula), sin contar espacios ni signos; en listas de opciones se puede desplazar la alternancia con una semilla. La actividad 1 conserva su selector propio `Minuskula`/`Maiuskula`.
 - Ninguna palabra de vocales se genera ni se monta con sílabas.
 - Palabras: `atea, arraina, armiarma, astoa`; `elefantea, erlea, etxea, eskua`; `igela, iglu, izarra, ilargia`; `oilarra, otsoa, ogia, oina`; `untxia, urdina, ura, usoa`.
 - Anclas de la actividad 2: `atea`, `elefantea`, `igela`, `oilarra`, `untxia`.
+
+### Vista previa sin audio (F2.0)
+
+Mientras no existan las grabaciones, las letras sin audio tienen una vista previa **solo visual**:
+
+- En `/invitado`, sección `Irudia eta hitza · Audioa gabe`, con las letras que tienen **al menos 3 palabras con foto**.
+- Dos ejercicios: `Irakurri hitzak` (palabra + imagen, sin botón `Entzun`) y `Aukeratu irudia` (palabra escrita → elegir entre 3 fotos).
+- No se marcan pasos de la lección completa ni se escribe en `localStorage`; al llegar el audio, la lección de 9 pasos se activa sin tocar estos datos.
+- `Palabra.imagenKey` marca que la foto existe en `public/img/v1/palabras`. `palabrasConImagen(fonema)` y `fonemasConImagen()` son la base de esta vista.
+- Actualmente hay 92 palabras con `imagenKey` real. Quedan sin foto `bikotea`, `haragia`, `jarabea`, `meloia` y `polita`; no se ofrecen en la vista visual.
+- La lección completa sigue usando exclusivamente `palabrasConAudio(fonema)`.
 
 ### Audio y assets
 
@@ -172,16 +184,17 @@ Sección `Bokalek`, antes de la `m`, con cuatro actividades:
 | 1 | Contenido | Audios de las sílabas `loi` y `su` para poder construir `meloi` y `musu` en `Hitzak` | Equipo |
 | 2 | Decisión | ¿`Hurrengo ariketa` de `Segida` al terminar debe ir al paso 3 o al menú? (ahora va al paso 3) | Equipo |
 | 3 | Calidad | Sustituir los **TTS** actuales de vocales y pseudopalabras por grabaciones humanas si se graban | Equipo |
-| 4 | Producto | Completar `Bokalek`: integrar las grabaciones de palabras y validar el trazo con niños | Equipo |
-| 5 | Producto | Extender el selector de formato **minúsculas / mayúsculas / mezclado** a las consonantes y a cada ejercicio (en `Bokalek` ya funciona y persiste) | Equipo |
+| 4 | Producto | Completar `Bokalak`: integrar las grabaciones de palabras y validar el trazo con niños | Equipo |
+| 5 | Producto | Extender el selector de formato **minúsculas / mayúsculas / mezclado** a las consonantes y a cada ejercicio (en `Bokalak` ya funciona y persiste) | Equipo |
 | 6 | Deuda | `/login` no existe (el botón de la landing da 404) | Dev |
 | 7 | Deuda | Conectar Supabase, auth adulto, alumnos sin email y progreso en base de datos (Gela) | Dev |
 | 8 | Deuda | e2e del flujo Gela completo (requisito del proyecto) | Dev |
 | 9 | Futuro | Método de trazo validado por un docente (tarjetas, vídeo real o fuente de trazo), no generado desde el esqueleto de Edelfontmed | Equipo |
 | 10 | Contenido | Grabaciones completas de las 20 palabras de vocales en `public/audio/v1/palabras/` (incluida `ilargia.mp3`) | Equipo |
 | 11 | Futuro | Kinestemas (gestos asociados a fonemas), después de cerrar las vocales | Equipo |
-| 12 | Contenido | Grabar una vez cada palabra de `docs/VOCABULARIO.md` en `public/audio/v1/palabras/{id}.mp3` y crear su imagen `public/img/v1/palabras/{id}.png` | Equipo |
+| 12 | Contenido | Grabar una vez cada palabra de `docs/VOCABULARIO.md` en `public/audio/v1/palabras/{id}.mp3`. Faltan las fotos de `bikotea`, `haragia`, `jarabea`, `meloia` y `polita` | Equipo |
 | 13 | Contenido | Concretar los grupos de repaso `mtk`, `lbp` y `dnf`, y decidir qué palabras van al constructor | Equipo |
+| 14 | Producto | Sustituir la vista previa visual por la lección completa de 9 pasos cuando exista el audio de cada letra | Equipo |
 
 ## 5. Fases
 
@@ -189,8 +202,8 @@ Sección `Bokalek`, antes de la `m`, con cuatro actividades:
 |---|---|---|
 | **F0** | Esqueleto, catálogo, modo invitado con la `m`, audio estático, tests base | Hecho |
 | **F1 (actual)** | Refinar la `m`: lección de 9 pasos, menú por etapas, audio de calidad, vocabulario validado | En curso |
-| **F1.5** | Sección de **vocales** previa a la `m` (`Bokalek`) | En curso |
-| **F2** | Escalar a `k, t, l, b, p, d, n, f, g, r, rr, j, s, x, z, ts, tx, tz` (el código ya es genérico; solo faltan audios, fotos y palabras) | Pendiente |
+| **F1.5** | Sección de **vocales** previa a la `m` (`Bokalak`) | En curso |
+| **F2** | Escalar a `k, t, l, b, p, d, n, f, g, r, rr, j, s, x, z, ts, tx, tz`. Ya hay **vista previa visual** para las letras con fotos; faltan audios, pseudopalabras y la lección completa | En curso |
 | **F3** | Modo **Gela**: Supabase, auth del adulto, alumnos, progreso en base de datos | Pendiente |
 | **F4** | Familia/informes cualitativos (sin notas ni rankings) | Pendiente |
 
@@ -209,4 +222,3 @@ npm run build
 ```
 
 Regla de trabajo: cualquier decisión nueva se añade a este documento en el mismo cambio que la implementa.
-

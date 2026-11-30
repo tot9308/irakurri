@@ -13,21 +13,26 @@ import { MarcoPaso } from "./MarcoPaso";
 interface PasoHitzakProps {
   palabras: readonly Palabra[];
   onSiguiente: () => void;
+  /** Vista previa sin audio: muestra palabra + foto y oculta "Entzun". */
+  soloVisual?: boolean;
 }
 
-/** Paso 7: palabra escrita + foto + audio; el nino la lee en voz alta. */
-export function PasoHitzak({ palabras, onSiguiente }: PasoHitzakProps) {
+/** Paso 8: palabra escrita + foto + audio; el nino la lee en voz alta. */
+export function PasoHitzak({ palabras, onSiguiente, soloVisual = false }: PasoHitzakProps) {
   const proveedor = useProveedorAudio();
   const [indice, setIndice] = useState(0);
   const palabra = palabras[indice];
+  const titulo = soloVisual
+    ? "Irudia eta hitza · Irakurri"
+    : `${indiceGlobal("hitzak")} · Irakurri hitzak`;
 
   useEffect(() => {
-    if (!palabra) return;
+    if (soloVisual || !palabra) return;
     const temporizador = setTimeout(() => {
       void reproducirPalabra(proveedor, palabra);
     }, 350);
     return () => clearTimeout(temporizador);
-  }, [palabra, proveedor]);
+  }, [palabra, proveedor, soloVisual]);
 
   const avanzar = () => {
     if (indice + 1 >= palabras.length) onSiguiente();
@@ -37,12 +42,14 @@ export function PasoHitzak({ palabras, onSiguiente }: PasoHitzakProps) {
   if (!palabra) {
     return (
       <MarcoPaso
-        titulo={`${indiceGlobal("hitzak")} · Irakurri hitzak`}
+        titulo={titulo}
         indicacion="Oraindik ez dago hitzik fonema honetarako."
         onSiguiente={onSiguiente}
       >
         <p className="max-w-sm text-center text-neutral-500">
-          Gehitu hitz bat bere audioarekin eta hemen agertuko da.
+          {soloVisual
+            ? "Gehitu hitz bat bere argazkiarekin eta hemen agertuko da."
+            : "Gehitu hitz bat bere audioarekin eta hemen agertuko da."}
         </p>
       </MarcoPaso>
     );
@@ -50,8 +57,12 @@ export function PasoHitzak({ palabras, onSiguiente }: PasoHitzakProps) {
 
   return (
     <MarcoPaso
-      titulo={`${indiceGlobal("hitzak")} · Irakurri hitzak`}
-      indicacion="Irakurri hitza ozen. Gero entzun eta egiaztatu."
+      titulo={titulo}
+      indicacion={
+        soloVisual
+          ? "Irakurri hitza ozen. Irudia lagungarri duzu."
+          : "Irakurri hitza ozen. Gero entzun eta egiaztatu."
+      }
       onSiguiente={avanzar}
       hechos={indice + 1}
       total={palabras.length}
@@ -64,10 +75,12 @@ export function PasoHitzak({ palabras, onSiguiente }: PasoHitzakProps) {
           <p className="font-lectura text-[clamp(2rem,6vw,3.5rem)] font-bold tracking-wide text-neutral-800">
             {textoPalabra(palabra)}
           </p>
-          <Button variant="secondary" onClick={() => void reproducirPalabra(proveedor, palabra)}>
-            <IconoSoinua className="mr-2 h-5 w-5" />
-            Entzun
-          </Button>
+          {!soloVisual && (
+            <Button variant="secondary" onClick={() => void reproducirPalabra(proveedor, palabra)}>
+              <IconoSoinua className="mr-2 h-5 w-5" />
+              Entzun
+            </Button>
+          )}
         </div>
       </div>
     </MarcoPaso>

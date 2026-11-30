@@ -3,23 +3,29 @@
 import { useCallback, useEffect, useState } from "react";
 import { ConstructorPalabras } from "@/components/fonema/ConstructorPalabras";
 import { Leccion } from "@/components/fonema/leccion/Leccion";
+import { LeccionVisual } from "@/components/fonema/leccion/LeccionVisual";
 import { SecuenciaLetra } from "@/components/fonema/SecuenciaLetra";
 import { SelectorEjercicio } from "@/components/fonema/SelectorEjercicio";
 import { LeccionVocales } from "@/components/fonema/vocales/LeccionVocales";
 import { Button } from "@/components/ui/Button";
 import { fonemasConAudio } from "@/lib/audio-provider/manifest";
 import type { PasoId } from "@/lib/leccion/pasos";
-import { palabrasParaConstruir } from "@/lib/palabras";
+import { fonemasConImagen, palabrasParaConstruir } from "@/lib/palabras";
 import { fonemasCompletados, leerProgreso } from "@/lib/progreso";
 
 // Solo aparecen los fonemas con audio grabado en public/audio/v1.
 const FONEMAS_CON_AUDIO = fonemasConAudio();
+// Vista previa visual para letras que aun no tienen audio.
+const FONEMAS_VISUALES = fonemasConImagen().filter(
+  (fonema) => !FONEMAS_CON_AUDIO.includes(fonema)
+);
 
-type Paso = "fonema" | "menu" | "leccion" | "secuencia" | "palabras" | "bokalek";
+type Paso = "fonema" | "menu" | "leccion" | "secuencia" | "palabras" | "bokalek" | "visual";
 
 export default function InvitadoPage() {
   const [paso, setPaso] = useState<Paso>("fonema");
   const [fonema, setFonema] = useState("");
+  const [fonemaVisual, setFonemaVisual] = useState("");
   const [completados, setCompletados] = useState<Record<string, boolean>>({});
   const [resumen, setResumen] = useState<{ pasos: string[]; palabras: number }>({
     pasos: [],
@@ -43,6 +49,10 @@ export default function InvitadoPage() {
 
   if (paso === "bokalek") {
     return <LeccionVocales onAtras={() => setPaso("fonema")} />;
+  }
+
+  if (paso === "visual") {
+    return <LeccionVisual fonema={fonemaVisual} onAtras={() => setPaso("fonema")} />;
   }
 
   if (paso === "leccion") {
@@ -119,7 +129,7 @@ export default function InvitadoPage() {
       <section className="card">
         <h1 className="mb-2 text-3xl font-bold">Kontsonanteak</h1>
         <p className="mb-8 text-neutral-600">
-          Oraingoz <strong>m</strong> fonema dago prest. Sakatu hasteko.
+          Oraingoz <strong>m</strong> da audio osoa duen fonema bakarra. Sakatu hasteko.
         </p>
         <div className="grid grid-cols-3 gap-3 sm:grid-cols-6">
           {FONEMAS_CON_AUDIO.map((p) => (
@@ -146,6 +156,33 @@ export default function InvitadoPage() {
           ))}
         </div>
       </section>
+
+      {FONEMAS_VISUALES.length > 0 && (
+        <section className="card border-sky-200 bg-sky-50">
+          <p className="text-xs font-semibold uppercase tracking-wide text-sky-700">
+            Audioa gabe
+          </p>
+          <h2 className="text-2xl font-bold text-sky-900">Irudia eta hitza</h2>
+          <p className="mb-5 mt-1 text-sm text-neutral-600">
+            Oraindik audioa ez duten letrak. Irakurri hitzak eta aukeratu irudia.
+          </p>
+          <div className="grid grid-cols-4 gap-3 sm:grid-cols-7">
+            {FONEMAS_VISUALES.map((p) => (
+              <button
+                key={p}
+                type="button"
+                onClick={() => {
+                  setFonemaVisual(p);
+                  setPaso("visual");
+                }}
+                className="touch-target-lg w-full rounded-2xl border-2 border-sky-300 bg-white font-lectura text-3xl font-bold text-sky-900 transition-colors hover:border-sky-400 hover:bg-sky-100 active:scale-95"
+              >
+                {p}
+              </button>
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   );
 }

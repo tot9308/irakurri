@@ -14,18 +14,21 @@ interface PasoElegirImagenProps {
   onSiguiente: () => void;
   onMenu: () => void;
   onRepetir: () => void;
+  /** Vista previa sin audio: titulo propio, misma mecanica visual. */
+  soloVisual?: boolean;
 }
 
 const ESPERA_ACIERTO_MS = 700;
 const ESPERA_ERROR_MS = 500;
 
-/** Paso 8: palabra escrita -> elegir su foto entre tres. */
+/** Paso 9: palabra escrita -> elegir su foto entre tres. */
 export function PasoElegirImagen({
   palabras,
   esUltimo,
   onSiguiente,
   onMenu,
   onRepetir,
+  soloVisual = false,
 }: PasoElegirImagenProps) {
   const [rondas] = useState(() => rondasDePalabras(palabras, 6, 41));
   const [indice, setIndice] = useState(0);
@@ -37,6 +40,9 @@ export function PasoElegirImagen({
   const temporizadorRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const ronda = rondas[indice];
+  const titulo = soloVisual
+    ? "Irudia eta hitza · Aukeratu irudia"
+    : `${indiceGlobal("irudia")} · Aukeratu irudia`;
 
   useEffect(
     () => () => {
@@ -74,7 +80,7 @@ export function PasoElegirImagen({
   if (terminado) {
     return (
       <PasoResultado
-        titulo={`${indiceGlobal("irudia")} · Aukeratu irudia`}
+        titulo={titulo}
         aciertos={aciertos}
         total={rondas.length}
         esUltimo={esUltimo}
@@ -88,7 +94,7 @@ export function PasoElegirImagen({
   if (!ronda) {
     return (
       <MarcoPaso
-        titulo={`${indiceGlobal("irudia")} · Aukeratu irudia`}
+        titulo={titulo}
         indicacion="Oraindik ez dago argazkirik fonema honetarako."
         onSiguiente={onSiguiente}
       >
@@ -101,7 +107,7 @@ export function PasoElegirImagen({
 
   return (
     <MarcoPaso
-      titulo={`${indiceGlobal("irudia")} · Aukeratu irudia`}
+      titulo={titulo}
       indicacion="Irakurri hitza eta aukeratu bere argazkia."
       onSiguiente={avanzar}
       hechos={indice + (acierto ? 1 : 0)}

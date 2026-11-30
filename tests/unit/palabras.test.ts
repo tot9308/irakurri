@@ -3,7 +3,9 @@ import {
   PALABRAS,
   bancoDeSilabas,
   claveAudioPalabra,
+  fonemasConImagen,
   palabrasConAudio,
+  palabrasConImagen,
   palabrasDeFonema,
   palabrasParaConstruir,
   rutaImagenPalabra,
@@ -64,6 +66,8 @@ describe("palabras", () => {
       "pozik",
       "puxika",
       "lapikoa",
+      "tipula",
+      "potolo",
     ]);
   });
 
@@ -81,13 +85,37 @@ describe("palabras", () => {
     expect(palabrasParaConstruir("k")).toEqual([]);
   });
 
+  it("ofrece palabras con imagen aunque todavia no tengan audio", () => {
+    expect(palabrasConImagen("d").map((p) => p.id)).toEqual([
+      "dadoa",
+      "denda",
+      "dirua",
+      "domino",
+      "dutxa",
+      "diana",
+      "diadema",
+    ]);
+    expect(palabrasConImagen("r").map((p) => p.id)).not.toContain("haragia");
+    expect(palabrasConImagen("b").map((p) => p.id)).not.toContain("bikotea");
+    expect(palabrasConImagen("p").map((p) => p.id)).not.toContain("polita");
+  });
+
+  it("solo abre la vista visual para letras con al menos tres fotos", () => {
+    const visuales = fonemasConImagen();
+    expect(visuales).toEqual(["m", "t", "k", "l", "b", "p", "d", "n", "f", "g", "r", "rr", "j"]);
+    visuales.forEach((fonema) => {
+      expect(palabrasConImagen(fonema).length).toBeGreaterThanOrEqual(3);
+    });
+  });
+
   it("descompone en silabas que reconstruyen la palabra", () => {
     PALABRAS.forEach((palabra) => {
       expect(textoPalabra(palabra)).toBe(palabra.id);
       expect(palabra.silabas.length).toBeGreaterThan(0);
       palabra.silabas.forEach((silaba) => {
         expect(silaba).toBe(silaba.toLowerCase());
-        expect(silaba.length).toBeLessThanOrEqual(3);
+        // Los grupos rr y algunos clusters pueden ocupar 4 caracteres.
+        expect(silaba.length).toBeLessThanOrEqual(4);
       });
       expect(palabra.silabas.some((silaba) => silaba.includes(palabra.fonema))).toBe(true);
     });

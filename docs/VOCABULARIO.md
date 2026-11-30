@@ -21,6 +21,8 @@
 - Palabras únicas: **106**.
 - Duplicadas entre lecciones: **arraina, atea, ura**.
 - Letras con contenido: **a, e, i, o, u, t, k, l, b, p, d, n, f, g, r, rr, j**.
+- Imágenes en `public/img/v1/palabras/`: **109 archivos**. Faltan `bikotea`, `haragia`, `jarabea`, `meloia` y `polita`.
+- En runtime (`PALABRAS`) hay **92 palabras con `imagenKey`**; las que no tienen foto todavía no se ofrecen en la vista visual.
 - `h`: sin palabras por ahora.
 - Grupos `mtk`, `lbp` y `dnf`: pendientes de concretar.
 
@@ -231,7 +233,7 @@
 ## Pendiente antes de activar
 
 1. Grabar una vez cada palabra y medirla con `ffprobe`.
-2. Crear la imagen `public/img/v1/palabras/{id}.png`.
+2. Crear las imágenes que faltan: `bikotea`, `haragia`, `jarabea`, `meloia` y `polita`.
 3. Anadir las claves al manifest cuando existan los archivos.
 4. Validar la silabificacion de las palabras que vayan al constructor.
 5. Adaptar `Hitza` para `r` y `rr` buscando la letra en cualquier posicion.
