@@ -2,6 +2,7 @@
 
 > Documento de contenido. No se ha cargado en el runtime, el manifest ni la UI.
 > Las palabras nuevas usan **una sola grabacion compartida** por palabra.
+> Lista completa de grabación (incluye lo ya grabado y lo pendiente): `docs/AUDIO-GRABACION.md`.
 
 ## Convenciones
 

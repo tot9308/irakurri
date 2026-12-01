@@ -6,7 +6,7 @@
 ## 1. Estado actual
 
 - **Modo invitado**: letra `m` completa (lección de 9 pasos + `Segida` + `Hitzak`).
-- **Vocales**: audio de `a, e, i, o, u` listo; sección `Bokalak`, con selector de formato de letra. Pendientes las grabaciones completas de las 20 palabras (ver `docs/AUDIO-VOCALES.md`); la cuarta de `i` es `ilargia`.
+- **Vocales**: audio de `a, e, i, o, u` listo; sección `Bokalak`, con selector de formato de letra. Pendientes las grabaciones completas de las 20 palabras (ver `docs/AUDIO-VOCALES.md`); la cuarta de `i` es `ilargia`. La lista completa de grabación, con lo que ya existe y lo que falta, está en `docs/AUDIO-GRABACION.md`.
 - **Vista previa sin audio**: letras `t, k, l, b, p, d, n, f, g, r, rr, j` con dos ejercicios visuales (`Irakurri hitzak` y `Aukeratu irudia`). No marca progreso de la lección completa; las lecciones de 9 pasos se activan cuando exista el audio.
 - **Modo Gela**: no implementado. El esquema SQL (`supabase/migrations/0001_initial_schema.sql`) y las políticas RLS existen, pero **Supabase no está conectado** y `/login` todavía no existe.
 - **Tests**: 99 unitarios (Vitest) y 24 e2e (Playwright).
@@ -130,6 +130,7 @@ Mientras no existan las grabaciones, las letras sin audio tienen una vista previ
 | Fotos | `public/img/v1/palabras/{palabra}.png` | también se aceptan webp/jpg/jpeg/svg |
 | Manifest | `lib/audio-provider/manifest.ts` | duraciones reales medidas con `ffprobe` |
 | Verificación | `npm run audio:check` | claves ↔ archivos, duración, silencios, formato |
+| Lista de grabación | `docs/AUDIO-GRABACION.md` | inventario completo de fonemas, sílabas, pseudopalabras y palabras, con estado actual |
 | Generación | `npm run audio:generar` | solo pseudopalabras; las palabras nunca se generan, se graban |
 | Normalización | `node scripts/normalizar-audio.mjs` | recorta y unifica todo el audio; guarda copia en `originales/` |
 

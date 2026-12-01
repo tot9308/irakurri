@@ -3,6 +3,8 @@
 > Regla: las palabras se **graban completas**. No se generan uniendo sílabas y no se editan
 > (ni se recortan, ni se convierten, ni se normalizan). El nombre del archivo es la fuente
 > de verdad de lo que contiene.
+>
+> Lista completa de grabación: `docs/AUDIO-GRABACION.md`.
 
 ## Carpeta
 
@@ -13,7 +15,9 @@ public/audio/v1/palabras/
 Carpeta compartida por todas las palabras, también las de vocales. Un `.mp3` por palabra,
 con el nombre exacto en minúsculas. Sin espacios ni sufijos.
 
-## Palabras confirmadas
+## Palabras previstas
+
+Ninguna de estas 20 palabras tiene todavía grabación completa en `public/audio/v1/palabras/`.
 
 | Vocal | Archivos |
 |---|---|
