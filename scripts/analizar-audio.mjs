@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Analiza los audios de public/audio/v1: duracion, frecuencia, canales,
+ * Analiza los audios de public/audio/v2: duracion, frecuencia, canales,
  * silencio inicial y silencio final. Sirve para decidir si un audio esta
  * listo para concatenarse con otros.
  *
@@ -12,7 +12,7 @@ import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const RAIZ = fileURLToPath(new URL("..", import.meta.url));
-const DIR_AUDIO = join(RAIZ, "public", "audio", "v1");
+const DIR_AUDIO = join(RAIZ, "public", "audio", "v2");
 
 function listarMp3(directorio) {
   const encontrados = [];

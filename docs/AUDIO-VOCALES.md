@@ -9,7 +9,7 @@
 ## Carpeta
 
 ```
-public/audio/v1/palabras/
+public/audio/v2/palabras/
 ```
 
 Carpeta compartida por todas las palabras, también las de vocales. Un `.mp3` por palabra,
@@ -17,7 +17,7 @@ con el nombre exacto en minúsculas. Sin espacios ni sufijos.
 
 ## Palabras previstas
 
-Ninguna de estas 20 palabras tiene todavía grabación completa en `public/audio/v1/palabras/`.
+Ninguna de estas 20 palabras tiene todavía grabación completa en `public/audio/v2/palabras/`.
 
 | Vocal | Archivos |
 |---|---|
@@ -34,11 +34,11 @@ La cuarta palabra de la `i` es `ilargia`.
 Ya existen:
 
 ```
-public/audio/v1/vocales/a.mp3
-public/audio/v1/vocales/e.mp3
-public/audio/v1/vocales/i.mp3
-public/audio/v1/vocales/o.mp3
-public/audio/v1/vocales/u.mp3
+public/audio/v2/vocales/a.mp3
+public/audio/v2/vocales/e.mp3
+public/audio/v2/vocales/i.mp3
+public/audio/v2/vocales/o.mp3
+public/audio/v2/vocales/u.mp3
 ```
 
 Son grabaciones humanas entregadas el 1/12/2026, en mono 44,1 kHz y normalizadas. Sustituyen al TTS anterior; los recortes antiguos quedan en `vocales/originales/`.

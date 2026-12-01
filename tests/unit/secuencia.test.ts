@@ -10,7 +10,7 @@ import {
   pausaEntreSilabas,
   siguientePaso,
 } from "@/lib/fonema/secuencia";
-import { DURACIONES_MS, claveAudio, rutaAudio } from "@/lib/audio-provider/manifest";
+import { DURACIONES_MS, VERSION_AUDIO, claveAudio, rutaAudio } from "@/lib/audio-provider/manifest";
 
 describe("secuencia", () => {
   it("construye la secuencia de m en orden a-e-i-o-u", () => {
@@ -99,8 +99,8 @@ describe("manifest de audio", () => {
     });
   });
 
-  it("resuelve claves y rutas contra public/audio/v1", () => {
+  it("resuelve claves y rutas contra la version activa de audio", () => {
     expect(claveAudio("m", "ma")).toBe("m/ma");
-    expect(rutaAudio("m/ma")).toBe("/audio/v1/m/ma.mp3");
+    expect(rutaAudio("m/ma")).toBe(`/audio/${VERSION_AUDIO}/m/ma.mp3`);
   });
 });

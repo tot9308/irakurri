@@ -8,10 +8,10 @@
 
 | Recurso | Ruta prevista |
 |---|---|
-| Audio de palabra | `public/audio/v1/palabras/{id}.mp3` |
+| Audio de palabra | `public/audio/v2/palabras/{id}.mp3` |
 | Imagen | `public/img/v1/palabras/{id}.png` |
 
-- Las palabras de la `m` ya existentes mantienen su ruta `public/audio/v1/m/...`.
+- Las palabras de la `m` ya existentes mantienen su ruta `public/audio/v2/m/...`.
 - No se genera audio ni imagen desde este documento.
 - `ancla = true` significa que la palabra puede usarse en el paso `Hitza`; en `r` y `rr` la letra puede estar en medio.
 - `repaso` no se usa como ancla.

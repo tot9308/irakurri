@@ -4,7 +4,7 @@
  * Al regrabar: subir VERSION_AUDIO a "v2" y actualizar duraciones.
  */
 
-export const VERSION_AUDIO = "v1";
+export const VERSION_AUDIO = "v2";
 
 /** clave (fonema/grafo) -> duracion real en ms */
 export const DURACIONES_MS: Record<string, number> = {
@@ -46,7 +46,7 @@ export function claveAudio(fonema: string, grafo: string): string {
 
 /**
  * Clave de una silaba suelta: las vocales se comparten entre fonemas
- * (public/audio/v1/vocales/a.mp3), las CV van por fonema (m/ma).
+ * (public/audio/v2/vocales/a.mp3), las CV van por fonema (m/ma).
  */
 export function claveSilaba(fonema: string, silaba: string): string {
   return VOCALES.has(silaba) ? `vocales/${silaba}` : `${fonema}/${silaba}`;

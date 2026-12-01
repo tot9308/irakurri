@@ -13,7 +13,7 @@ import type { PasoId } from "@/lib/leccion/pasos";
 import { fonemasConImagen, palabrasParaConstruir } from "@/lib/palabras";
 import { fonemasCompletados, leerProgreso } from "@/lib/progreso";
 
-// Solo aparecen los fonemas con audio grabado en public/audio/v1.
+// Solo aparecen los fonemas con audio grabado en public/audio/v2.
 const FONEMAS_CON_AUDIO = fonemasConAudio();
 // Vista previa visual para letras que aun no tienen audio.
 const FONEMAS_VISUALES = fonemasConImagen().filter(

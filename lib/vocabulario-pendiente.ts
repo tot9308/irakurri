@@ -1,7 +1,7 @@
 /**
  * Vocabulario pendiente de audio e imagen. No se importa en el runtime.
  * Las palabras nuevas usan una unica grabacion compartida:
- * public/audio/v1/palabras/{id}.mp3. Las palabras de la m mantienen su ruta.
+ * public/audio/v2/palabras/{id}.mp3. Las palabras de la m mantienen su ruta.
  */
 
 export type LetraVocabulario =

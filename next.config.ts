@@ -8,7 +8,7 @@ const nextConfig: NextConfig = {
   compiler: {
     removeConsole: false,
   },
-  // Los audios son inmutables por version: public/audio/v1/...
+  // Los audios son inmutables por version: public/audio/v2/...
   async headers() {
     return [
       {

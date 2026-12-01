@@ -98,7 +98,7 @@ Sección `Bokalak`, antes de la `m`, con cuatro actividades:
 3. **Entzun letra eta aukeratu**: suena una vocal y se elige su grafía entre las cinco.
 4. **Entzun hitza eta aukeratu bokala**: suenan las palabras y se elige la vocal inicial; 20 rondas, una por palabra.
 
-- Las actividades 2 y 4 se habilitan cuando existen las **20 grabaciones completas** de palabras en `public/audio/v1/palabras/`. Hasta entonces aparecen deshabilitadas con `Grabazioak falta dira`.
+- Las actividades 2 y 4 se habilitan cuando existen las **20 grabaciones completas** de palabras en `public/audio/v2/palabras/`. Hasta entonces aparecen deshabilitadas con `Grabazioak falta dira`.
 - En la pizarra se ve el glifo en gris para repasar; no se muestran flechas, números ni animación. La nota `Heldu batek lagundu dezake trazoa egiten` recuerda que el orden lo puede enseñar un adulto.
 - **La visualización automática del orden de trazo queda pospuesta.** Edelfontmed es una fuente de lectura con rabitos y espirales; extraer el orden del esqueleto no da un orden pedagógico fiable. Cuando se retome, habrá que usar tarjetas revisadas por un docente, un vídeo real o una fuente de trazo específica, no el esqueleto del glifo.
 - **Formato de lectura** en `Bokalak`: `Minuskula`, `Maiuskula` y `Nahasia`, persistido en `localStorage` con la clave `irakurri:formato:v1`. En `Nahasia` se alternan mayúsculas y minúsculas **por letra** (la primera letra en minúscula), sin contar espacios ni signos; en listas de opciones se puede desplazar la alternancia con una semilla. La actividad 1 conserva su selector propio `Minuskula`/`Maiuskula`.
@@ -121,12 +121,12 @@ Mientras no existan las grabaciones, las letras sin audio tienen una vista previ
 
 | Recurso | Ruta | Nota |
 |---|---|---|
-| Sílabas | `public/audio/v1/{fonema}/{silaba}.mp3` | p. ej. `m/ma.mp3` |
-| Fonema aislado | `public/audio/v1/{fonema}/{fonema}.mp3` | `m/m.mp3` |
-| Vocales | `public/audio/v1/vocales/{vocal}.mp3` | compartidas entre fonemas |
-| Palabras | `public/audio/v1/{fonema}/{palabra}.mp3` | grabación completa; **nunca** concatenada |
-| Palabras nuevas | `public/audio/v1/palabras/{palabra}.mp3` | **una sola grabación compartida** por palabra, aunque aparezca en varias lecciones |
-| Pseudopalabras | `public/audio/v1/pseudohitzak/{pseudopalabra}.mp3` | grabación completa o TTS pregenerado; normalizado |
+| Sílabas | `public/audio/v2/{fonema}/{silaba}.mp3` | p. ej. `m/ma.mp3` |
+| Fonema aislado | `public/audio/v2/{fonema}/{fonema}.mp3` | `m/m.mp3` |
+| Vocales | `public/audio/v2/vocales/{vocal}.mp3` | compartidas entre fonemas |
+| Palabras | `public/audio/v2/{fonema}/{palabra}.mp3` | grabación completa; **nunca** concatenada |
+| Palabras nuevas | `public/audio/v2/palabras/{palabra}.mp3` | **una sola grabación compartida** por palabra, aunque aparezca en varias lecciones |
+| Pseudopalabras | `public/audio/v2/pseudohitzak/{pseudopalabra}.mp3` | grabación completa o TTS pregenerado; normalizado |
 | Fotos | `public/img/v1/palabras/{palabra}.png` | también se aceptan webp/jpg/jpeg/svg |
 | Manifest | `lib/audio-provider/manifest.ts` | duraciones reales medidas con `ffprobe` |
 | Verificación | `npm run audio:check` | claves ↔ archivos, duración, silencios, formato |
@@ -134,6 +134,7 @@ Mientras no existan las grabaciones, las letras sin audio tienen una vista previ
 | Generación | `npm run audio:generar` | solo pseudopalabras; las palabras nunca se generan, se graban |
 | Normalización | `node scripts/normalizar-audio.mjs` | recorta y unifica todo el audio; guarda copia en `originales/` |
 
+- **Versión activa:** `VERSION_AUDIO = "v2"`. Las URLs son `/audio/v2/...`; la `v1` queda como histórica para no romper cachés antiguas.
 - **Todo el audio de producción está normalizado**: mono 44,1 kHz, sin silencio inicial ni cola (sílabas 261–387 ms, palabras 286–692 ms, vocales 129–201 ms, pseudopalabras 459–537 ms).
 - La fuente **Edelfontmed** está en `public/fonts/edelfontmed.ttf` y se sirve por `@font-face`.
 - Las palabras se ofrecen en la lección si existe su audio completo; en el **constructor** solo si **todas sus sílabas** tienen audio (evita fichas mudas).
@@ -191,9 +192,9 @@ Mientras no existan las grabaciones, las letras sin audio tienen una vista previ
 | 7 | Deuda | Conectar Supabase, auth adulto, alumnos sin email y progreso en base de datos (Gela) | Dev |
 | 8 | Deuda | e2e del flujo Gela completo (requisito del proyecto) | Dev |
 | 9 | Futuro | Método de trazo validado por un docente (tarjetas, vídeo real o fuente de trazo), no generado desde el esqueleto de Edelfontmed | Equipo |
-| 10 | Contenido | Grabaciones completas de las 20 palabras de vocales en `public/audio/v1/palabras/` (incluida `ilargia.mp3`) | Equipo |
+| 10 | Contenido | Grabaciones completas de las 20 palabras de vocales en `public/audio/v2/palabras/` (incluida `ilargia.mp3`) | Equipo |
 | 11 | Futuro | Kinestemas (gestos asociados a fonemas), después de cerrar las vocales | Equipo |
-| 12 | Contenido | Grabar una vez cada palabra de `docs/VOCABULARIO.md` en `public/audio/v1/palabras/{id}.mp3`. Faltan las fotos de `bikotea`, `jarabea` y `polita` | Equipo |
+| 12 | Contenido | Grabar una vez cada palabra de `docs/VOCABULARIO.md` en `public/audio/v2/palabras/{id}.mp3`. Faltan las fotos de `bikotea`, `jarabea` y `polita` | Equipo |
 | 13 | Contenido | Concretar los grupos de repaso `mtk`, `lbp` y `dnf`, y decidir qué palabras van al constructor | Equipo |
 | 14 | Producto | Sustituir la vista previa visual por la lección completa de 9 pasos cuando exista el audio de cada letra | Equipo |
 

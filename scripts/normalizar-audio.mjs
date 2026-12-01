@@ -11,7 +11,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const RAIZ = fileURLToPath(new URL("..", import.meta.url));
-const DIR_AUDIO = join(RAIZ, "public", "audio", "v1");
+const DIR_AUDIO = join(RAIZ, "public", "audio", "v2");
 
 const GRUPOS = [
   {
