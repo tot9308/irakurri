@@ -8,7 +8,7 @@ import { VOCALES, claveAudioVocal } from "@/lib/vocales";
 import { Escenario } from "../Escenario";
 import { Puntos } from "../leccion/MarcoPaso";
 import { PizarraTrazo } from "./PizarraTrazo";
-import { TrazoVocal, type CasoLetra } from "./TrazoVocal";
+import { TrazoVocal } from "./TrazoVocal";
 
 interface PasoLetrasVocalesProps {
   onSiguiente: () => void;
@@ -22,19 +22,12 @@ export function PasoLetrasVocales({ onSiguiente }: PasoLetrasVocalesProps) {
   const proveedor = useProveedorAudio();
   const [indice, setIndice] = useState(0);
   const [fase, setFase] = useState<"letra" | "trazo">("letra");
-  const [caso, setCaso] = useState<CasoLetra>("minuscula");
 
   const vocal = VOCALES[indice] ?? "a";
-  const letra = caso === "mayuscula" ? vocal.toUpperCase() : vocal;
+  const mayuscula = vocal.toUpperCase();
   const clave = claveAudioVocal(vocal);
   const disponible = proveedor.disponible(clave);
   const esUltima = indice === VOCALES.length - 1;
-
-  const cambiarCaso = (nuevo: CasoLetra) => {
-    if (nuevo === caso) return;
-    setCaso(nuevo);
-    setFase("letra");
-  };
 
   useEffect(() => {
     if (fase !== "letra") return;
@@ -65,48 +58,28 @@ export function PasoLetrasVocales({ onSiguiente }: PasoLetrasVocalesProps) {
         </p>
         <p className="text-lg text-neutral-700">
           {fase === "letra"
-            ? "Ikusi letra eta entzun soinua."
+            ? "Ikusi maiuskula eta minuskula, eta entzun soinua."
             : "Traza ezazu hatzarekin edo sagua."}
         </p>
-        <div
-          role="group"
-          aria-label="Letra mota"
-          className="mt-2 inline-flex rounded-xl border-2 border-neutral-200 bg-white p-1"
-        >
-          <button
-            type="button"
-            onClick={() => cambiarCaso("minuscula")}
-            aria-pressed={caso === "minuscula"}
-            className={`touch-target rounded-lg px-4 text-sm font-semibold transition-colors ${
-              caso === "minuscula"
-                ? "bg-primary-700 text-white"
-                : "text-neutral-600 hover:bg-neutral-100"
-            }`}
-          >
-            Minuskula
-          </button>
-          <button
-            type="button"
-            onClick={() => cambiarCaso("mayuscula")}
-            aria-pressed={caso === "mayuscula"}
-            className={`touch-target rounded-lg px-4 text-sm font-semibold transition-colors ${
-              caso === "mayuscula"
-                ? "bg-primary-700 text-white"
-                : "text-neutral-600 hover:bg-neutral-100"
-            }`}
-          >
-            Maiuskula
-          </button>
-        </div>
       </div>
 
       <Escenario>
         {fase === "letra" ? (
           <div className="flex flex-col items-center gap-3">
-            <div className="aspect-square w-[min(54vw,300px)]">
-              <TrazoVocal vocal={vocal} caso={caso} className="h-full w-full" />
+            <div className="flex flex-col items-center gap-4 sm:flex-row sm:gap-8">
+              <div className="flex flex-col items-center gap-1">
+                <div className="aspect-square w-[min(38vw,170px)]">
+                  <TrazoVocal vocal={vocal} caso="mayuscula" className="h-full w-full" />
+                </div>
+                <span className="text-xs font-semibold text-neutral-500">Maiuskula</span>
+              </div>
+              <div className="flex flex-col items-center gap-1">
+                <div className="aspect-square w-[min(38vw,170px)]">
+                  <TrazoVocal vocal={vocal} className="h-full w-full" />
+                </div>
+                <span className="text-xs font-semibold text-neutral-500">Minuskula</span>
+              </div>
             </div>
-            <p className="font-lectura text-4xl font-normal text-primary-700">{letra}</p>
             <Button
               variant="secondary"
               size="sm"
@@ -124,14 +97,11 @@ export function PasoLetrasVocales({ onSiguiente }: PasoLetrasVocalesProps) {
         ) : (
           <PizarraTrazo
             letra={vocal}
-            caso={caso}
             guia={
-              <TrazoVocal
-                vocal={vocal}
-                caso={caso}
-                atenuado
-                className="pointer-events-none absolute inset-0 h-full w-full"
-              />
+              <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+                <TrazoVocal vocal={vocal} caso="mayuscula" atenuado className="h-full w-1/2" />
+                <TrazoVocal vocal={vocal} atenuado className="h-full w-1/2" />
+              </div>
             }
           />
         )}
@@ -156,7 +126,9 @@ export function PasoLetrasVocales({ onSiguiente }: PasoLetrasVocalesProps) {
 
       <Puntos hechos={fase === "trazo" ? indice + 1 : indice} total={VOCALES.length} />
       <p className="sr-only" role="status" aria-live="polite">
-        {fase === "letra" ? `${letra} letra` : `${letra} letra trazatzea`}
+        {fase === "letra"
+          ? `${mayuscula} maiuskula eta ${vocal} minuskula`
+          : `${vocal} letra trazatzea`}
       </p>
     </div>
   );

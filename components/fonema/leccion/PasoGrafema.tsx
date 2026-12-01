@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import { Escenario } from "@/components/fonema/Escenario";
 import { PizarraTrazo } from "@/components/fonema/vocales/PizarraTrazo";
-import type { CasoLetra } from "@/components/fonema/vocales/TrazoVocal";
 import { Button } from "@/components/ui/Button";
 import { IconoSoinua } from "@/components/ui/Iconos";
 import { claveAudio, FONEMAS_CON_AUDIO_AISLADO } from "@/lib/audio-provider/manifest";
@@ -23,9 +22,9 @@ interface PasoGrafemaProps {
 export function PasoGrafema({ fonema, onSiguiente }: PasoGrafemaProps) {
   const proveedor = useProveedorAudio();
   const [fase, setFase] = useState<"letra" | "trazo">("letra");
-  const [caso, setCaso] = useState<CasoLetra>("minuscula");
 
-  const letra = caso === "mayuscula" ? fonema.toUpperCase() : fonema;
+  const mayuscula = fonema.toUpperCase();
+  const minuscula = fonema;
   const clave = claveAudio(fonema, fonema);
   const disponible =
     FONEMAS_CON_AUDIO_AISLADO.has(fonema) && proveedor.disponible(clave);
@@ -37,12 +36,6 @@ export function PasoGrafema({ fonema, onSiguiente }: PasoGrafemaProps) {
     }, 500);
     return () => clearTimeout(temporizador);
   }, [fase, disponible, clave, proveedor]);
-
-  const cambiarCaso = (nuevo: CasoLetra) => {
-    if (nuevo === caso) return;
-    setCaso(nuevo);
-    setFase("letra");
-  };
 
   const avanzar = () => {
     if (fase === "letra") {
@@ -60,47 +53,22 @@ export function PasoGrafema({ fonema, onSiguiente }: PasoGrafemaProps) {
         </p>
         <p className="text-lg text-neutral-700">
           {fase === "letra"
-            ? "Ikusi letra eta entzun soinua."
+            ? "Ikusi maiuskula eta minuskula, eta entzun soinua."
             : "Traza ezazu hatzarekin edo sagua."}
         </p>
-        <div
-          role="group"
-          aria-label="Letra mota"
-          className="mt-2 inline-flex rounded-xl border-2 border-neutral-200 bg-white p-1"
-        >
-          <button
-            type="button"
-            onClick={() => cambiarCaso("minuscula")}
-            aria-pressed={caso === "minuscula"}
-            className={`touch-target rounded-lg px-4 text-sm font-semibold transition-colors ${
-              caso === "minuscula"
-                ? "bg-primary-700 text-white"
-                : "text-neutral-600 hover:bg-neutral-100"
-            }`}
-          >
-            Minuskula
-          </button>
-          <button
-            type="button"
-            onClick={() => cambiarCaso("mayuscula")}
-            aria-pressed={caso === "mayuscula"}
-            className={`touch-target rounded-lg px-4 text-sm font-semibold transition-colors ${
-              caso === "mayuscula"
-                ? "bg-primary-700 text-white"
-                : "text-neutral-600 hover:bg-neutral-100"
-            }`}
-          >
-            Maiuskula
-          </button>
-        </div>
       </div>
 
       <Escenario>
         {fase === "letra" ? (
           <div className="flex flex-col items-center gap-3">
-            <span className="trazo-entrada font-lectura text-[clamp(6rem,22vw,14rem)] font-bold leading-none text-primary-700">
-              {letra}
-            </span>
+            <div className="flex flex-col items-center gap-1">
+              <span className="trazo-entrada font-lectura text-[clamp(4.5rem,15vw,9rem)] font-bold leading-none text-primary-700">
+                {mayuscula}
+              </span>
+              <span className="trazo-entrada font-lectura text-[clamp(4.5rem,15vw,9rem)] font-bold leading-none text-primary-700">
+                {minuscula}
+              </span>
+            </div>
             <Button
               variant="secondary"
               size="sm"
@@ -118,11 +86,11 @@ export function PasoGrafema({ fonema, onSiguiente }: PasoGrafemaProps) {
         ) : (
           <PizarraTrazo
             letra={fonema}
-            caso={caso}
             guia={
-              <span className="pointer-events-none absolute inset-0 flex items-center justify-center font-lectura text-[clamp(9rem,30vw,20rem)] font-bold leading-none text-neutral-200">
-                {letra}
-              </span>
+              <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center font-lectura font-bold leading-none text-neutral-200">
+                <span className="text-[clamp(5rem,17vw,11rem)]">{mayuscula}</span>
+                <span className="text-[clamp(5rem,17vw,11rem)]">{minuscula}</span>
+              </div>
             }
           />
         )}
@@ -147,7 +115,9 @@ export function PasoGrafema({ fonema, onSiguiente }: PasoGrafemaProps) {
 
       <Puntos hechos={fase === "trazo" ? 1 : 0} total={1} />
       <p className="sr-only" role="status" aria-live="polite">
-        {fase === "letra" ? `${letra} letra` : `${letra} letra trazatzea`}
+        {fase === "letra"
+          ? `${mayuscula} maiuskula eta ${minuscula} minuskula`
+          : `${minuscula} letra trazatzea`}
       </p>
     </div>
   );

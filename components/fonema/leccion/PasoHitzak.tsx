@@ -6,6 +6,7 @@ import { IconoSoinua } from "@/components/ui/Iconos";
 import { ImagenPalabra } from "@/components/fonema/ImagenPalabra";
 import { reproducirPalabra } from "@/lib/audio-provider/reproduccion";
 import { useProveedorAudio } from "@/lib/audio-provider/useProveedorAudio";
+import { formatearTexto, type FormatoTexto } from "@/lib/formato-texto";
 import { textoPalabra, type Palabra } from "@/lib/palabras";
 import { indiceGlobal } from "@/lib/leccion/etapas";
 import { MarcoPaso } from "./MarcoPaso";
@@ -13,12 +14,18 @@ import { MarcoPaso } from "./MarcoPaso";
 interface PasoHitzakProps {
   palabras: readonly Palabra[];
   onSiguiente: () => void;
+  formato?: FormatoTexto;
   /** Vista previa sin audio: muestra palabra + foto y oculta "Entzun". */
   soloVisual?: boolean;
 }
 
 /** Paso 8: palabra escrita + foto + audio; el nino la lee en voz alta. */
-export function PasoHitzak({ palabras, onSiguiente, soloVisual = false }: PasoHitzakProps) {
+export function PasoHitzak({
+  palabras,
+  onSiguiente,
+  formato = "minuskula",
+  soloVisual = false,
+}: PasoHitzakProps) {
   const proveedor = useProveedorAudio();
   const [indice, setIndice] = useState(0);
   const palabra = palabras[indice];
@@ -73,7 +80,7 @@ export function PasoHitzak({ palabras, onSiguiente, soloVisual = false }: PasoHi
         </div>
         <div className="flex flex-col items-center gap-3">
           <p className="font-lectura text-[clamp(2rem,6vw,3.5rem)] font-bold tracking-tight text-neutral-800">
-            {textoPalabra(palabra)}
+            {formatearTexto(textoPalabra(palabra), formato)}
           </p>
           {!soloVisual && (
             <Button variant="secondary" onClick={() => void reproducirPalabra(proveedor, palabra)}>

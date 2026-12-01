@@ -247,10 +247,19 @@ async function sembrarPasos(page: Page, pasos: string[]) {
 async function entrarEnLeccion(page: Page, paso = "1. Grafema") {
   await elegirM(page);
   await page.getByRole("button", { name: paso }).click();
+  await page.getByRole("button", { name: "Minuskula" }).click();
 }
 
 test("la leccion empieza por el grafema y sigue con la sintesis m + a = ma", async ({ page }) => {
-  await entrarEnLeccion(page);
+  await elegirM(page);
+  await page.getByRole("button", { name: "1. Grafema" }).click();
+  await expect(page.getByRole("main").getByText("M", { exact: true })).toBeVisible();
+  await expect(page.getByRole("main").getByText("m", { exact: true })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Nahasia" })).toHaveAttribute(
+    "aria-pressed",
+    "true"
+  );
+  await page.getByRole("button", { name: "Minuskula" }).click();
   await expect(page.getByText("1 · Grafema")).toBeVisible();
 
   await page.getByRole("button", { name: "Traza ezazu" }).click();
@@ -329,6 +338,7 @@ test("entzun pseudohitzak recorre las seis y lleva a elegir", async ({ page }) =
 test("Hitza recorre las palabras y lleva a la siguiente actividad", async ({ page }) => {
   await elegirM(page);
   await page.getByRole("button", { name: "4. Hitza" }).click();
+  await page.getByRole("button", { name: "Minuskula" }).click();
 
   await expect(page.getByText("mamua", { exact: true })).toBeVisible();
   await expect(page.getByRole("button", { name: "Hasi sekuentzia" })).toBeVisible();
@@ -390,7 +400,7 @@ test("lectura y eleccion de imagen cierran la leccion", async ({ page }) => {
     const palabra = (await page.getByTestId("palabra-objetivo").innerText()).trim();
     await page.getByRole("button", { name: `Irudia ${palabra}` }).click();
     await expect(page.getByText("Oso ondo!")).toBeVisible();
-    await page.waitForTimeout(900);
+    await page.waitForTimeout(1100);
   }
 
   await expect(page.getByLabel("3 izar")).toBeVisible();
@@ -426,7 +436,7 @@ test("un fallo en la eleccion de imagen da dos estrellas", async ({ page }) => {
   for (let i = 0; i < 6; i += 1) {
     const palabra = (await page.getByTestId("palabra-objetivo").innerText()).trim();
     await page.getByRole("button", { name: `Irudia ${palabra}` }).click();
-    await page.waitForTimeout(900);
+    await page.waitForTimeout(1100);
   }
 
   await expect(page.getByLabel("2 izar")).toBeVisible();
@@ -479,17 +489,15 @@ test("bokalek: letra eta pizarra", async ({ page }) => {
   await page.getByRole("button", { name: /Letra eta trazoa/ }).click();
 
   await expect(
-    page.getByRole("img", { name: "a letra", exact: true })
-  ).toBeVisible();
-
-  await page.getByRole("button", { name: "Maiuskula" }).click();
-  await expect(
     page.getByRole("img", { name: "A letra", exact: true })
+  ).toBeVisible();
+  await expect(
+    page.getByRole("img", { name: "a letra", exact: true })
   ).toBeVisible();
 
   await page.getByRole("button", { name: "Traza ezazu" }).click();
 
-  const pizarra = page.getByLabel("A letra trazatzea");
+  const pizarra = page.getByLabel("a letra trazatzea");
   await expect(pizarra).toBeVisible();
 
   const caja = await pizarra.boundingBox();
@@ -513,7 +521,7 @@ test("bokalek: selector de formato de letra", async ({ page }) => {
   await page.goto("/invitado");
   await page.getByRole("button", { name: "Hasi bokalekin" }).click();
 
-  await expect(page.getByText("a e i o u", { exact: true })).toBeVisible();
+  await expect(page.getByText("a E i O u", { exact: true })).toBeVisible();
 
   await page.getByRole("button", { name: "Maiuskula" }).click();
   await expect(page.getByText("A E I O U", { exact: true })).toBeVisible();
@@ -571,7 +579,7 @@ test("vista visual sin audio: lee palabras y elige imagen", async ({ page }) => 
     const palabra = (await page.getByTestId("palabra-objetivo").innerText()).trim();
     await page.getByRole("button", { name: `Irudia ${palabra}` }).click();
     await expect(page.getByText("Oso ondo!")).toBeVisible();
-    await page.waitForTimeout(900);
+    await page.waitForTimeout(1100);
   }
 
   await expect(page.getByLabel("3 izar")).toBeVisible();

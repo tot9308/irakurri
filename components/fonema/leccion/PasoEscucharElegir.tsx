@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { IconoSoinua } from "@/components/ui/Iconos";
 import { reproducirSilaba } from "@/lib/audio-provider/reproduccion";
 import { useProveedorAudio } from "@/lib/audio-provider/useProveedorAudio";
+import { formatearTexto, type FormatoTexto } from "@/lib/formato-texto";
 import { opcionesDeSilaba, rondasDeSilabas } from "@/lib/leccion/pasos";
 import { indiceGlobal } from "@/lib/leccion/etapas";
 import { MarcoPaso } from "./MarcoPaso";
@@ -12,6 +13,7 @@ import { PasoResultado } from "./PasoResultado";
 interface PasoEscucharElegirProps {
   fonema: string;
   silabas: readonly string[];
+  formato: FormatoTexto;
   esUltimo: boolean;
   onSiguiente: () => void;
   onMenu: () => void;
@@ -19,13 +21,14 @@ interface PasoEscucharElegirProps {
 }
 
 const TOTAL_RONDAS = 12;
-const ESPERA_ACIERTO_MS = 700;
+const ESPERA_ACIERTO_MS = 1000;
 const ESPERA_ERROR_MS = 500;
 
 /** Paso 5: suena una silaba y hay que elegirla entre las cinco. */
 export function PasoEscucharElegir({
   fonema,
   silabas,
+  formato,
   esUltimo,
   onSiguiente,
   onMenu,
@@ -106,6 +109,7 @@ export function PasoEscucharElegir({
       titulo={`${indiceGlobal("entzun")} · Entzun eta aukeratu`}
       indicacion="Entzun silaba eta sakatu zein den."
       onSiguiente={avanzar}
+      mostrarBotonSiguiente={false}
       hechos={indice + (acierto ? 1 : 0)}
       total={rondas.length}
     >
@@ -138,7 +142,7 @@ export function PasoEscucharElegir({
                       : "border-neutral-300 bg-white text-neutral-800"
                 }`}
               >
-                {silaba}
+                {formatearTexto(silaba, formato)}
               </button>
             );
           })}

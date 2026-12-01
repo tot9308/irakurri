@@ -16,7 +16,7 @@ interface PasoElegirVocalInicialProps {
 }
 
 const TOTAL_RONDAS = 20;
-const ESPERA_ACIERTO_MS = 700;
+const ESPERA_ACIERTO_MS = 1000;
 const ESPERA_ERROR_MS = 500;
 
 /** Actividad 4: suena una palabra y hay que elegir la vocal por la que empieza. */
@@ -123,6 +123,7 @@ export function PasoElegirVocalInicial({
       titulo="4 · Entzun hitza eta aukeratu bokala"
       indicacion="Entzun hitza eta sakatu zein bokalez hasten den."
       onSiguiente={avanzar}
+      mostrarBotonSiguiente={false}
       hechos={indice + (acierto ? 1 : 0)}
       total={rondas.length}
     >

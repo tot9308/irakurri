@@ -15,7 +15,7 @@ interface PasoEscucharVocalProps {
 }
 
 const TOTAL_RONDAS = 10;
-const ESPERA_ACIERTO_MS = 700;
+const ESPERA_ACIERTO_MS = 1000;
 const ESPERA_ERROR_MS = 500;
 
 /** Actividad 3: suena una vocal y hay que elegir su grafia entre las cinco. */
@@ -104,6 +104,7 @@ export function PasoEscucharVocal({ formato, onSalir }: PasoEscucharVocalProps) 
       titulo="3 · Entzun letra eta aukeratu"
       indicacion="Entzun bokala eta sakatu zein letra den."
       onSiguiente={avanzar}
+      mostrarBotonSiguiente={false}
       hechos={indice + (acierto ? 1 : 0)}
       total={rondas.length}
     >

@@ -25,7 +25,7 @@ type Vista = "menu" | VistaVocales;
 /** Seccion de vocales: menu de cuatro actividades + pantallas de practica. */
 export function LeccionVocales({ onAtras }: LeccionVocalesProps) {
   const [vista, setVista] = useState<Vista>("menu");
-  const [formato, setFormato] = useState<FormatoTexto>("minuskula");
+  const [formato, setFormato] = useState<FormatoTexto>("nahasia");
   const anclas = anclasVocales();
   const conAudio = palabrasVocalesConAudio();
   const hechos = pasosDeFonema("vocales");

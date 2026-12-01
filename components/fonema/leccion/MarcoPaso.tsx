@@ -11,6 +11,7 @@ interface MarcoPasoProps {
   onSiguiente: () => void;
   textoBoton?: string;
   deshabilitado?: boolean;
+  mostrarBotonSiguiente?: boolean;
   hechos?: number;
   total?: number;
 }
@@ -38,6 +39,7 @@ export function MarcoPaso({
   onSiguiente,
   textoBoton = "Jarraitu",
   deshabilitado = false,
+  mostrarBotonSiguiente = true,
   hechos = 0,
   total = 0,
 }: MarcoPasoProps) {
@@ -54,9 +56,11 @@ export function MarcoPaso({
 
       <div className="flex w-full flex-col items-center gap-3">
         {total > 0 && <Puntos hechos={hechos} total={total} />}
-        <Button onClick={onSiguiente} disabled={deshabilitado} size="lg">
-          {textoBoton}
-        </Button>
+        {mostrarBotonSiguiente && (
+          <Button onClick={onSiguiente} disabled={deshabilitado} size="lg">
+            {textoBoton}
+          </Button>
+        )}
       </div>
     </div>
   );

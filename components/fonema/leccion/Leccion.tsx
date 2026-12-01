@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { SelectorFormato } from "@/components/ui/SelectorFormato";
 import { itemsByPhoneme } from "@/lib/catalog";
+import { formatearTexto, guardarFormatoTexto, leerFormatoTexto, type FormatoTexto } from "@/lib/formato-texto";
 import { construirSecuencia } from "@/lib/fonema/secuencia";
 import { PASOS, type PasoId } from "@/lib/leccion/pasos";
 import { palabrasConAudio } from "@/lib/palabras";
@@ -36,6 +38,16 @@ export function Leccion({ fonema, onAtras, pasoInicial }: LeccionProps) {
 
   const [paso, setPaso] = useState<PasoId>("grafema");
   const [listo, setListo] = useState(false);
+  const [formato, setFormato] = useState<FormatoTexto>("nahasia");
+
+  useEffect(() => {
+    setFormato(leerFormatoTexto());
+  }, []);
+
+  const cambiarFormato = (nuevo: FormatoTexto) => {
+    setFormato(nuevo);
+    guardarFormatoTexto(nuevo);
+  };
 
   useEffect(() => {
     if (pasoInicial) {
@@ -89,7 +101,9 @@ export function Leccion({ fonema, onAtras, pasoInicial }: LeccionProps) {
           <span aria-hidden="true">←</span> Atzera
         </button>
         <h1 className="flex items-baseline gap-2 text-lg font-semibold text-neutral-700">
-          <span className="text-3xl font-bold text-primary-700">{fonema}</span>
+          <span className="font-lectura text-3xl font-bold text-primary-700">
+            {formatearTexto(fonema, formato)}
+          </span>
           ikasi
         </h1>
         <span className="text-sm font-semibold text-neutral-500">
@@ -104,28 +118,44 @@ export function Leccion({ fonema, onAtras, pasoInicial }: LeccionProps) {
         />
       </div>
 
+      <div className="flex justify-center">
+        <SelectorFormato formato={formato} onCambiar={cambiarFormato} />
+      </div>
+
       <main className="flex flex-1 flex-col">
         {listo && (
           <div key={paso} className="flex flex-1 flex-col">
             {paso === "grafema" && <PasoGrafema fonema={fonema} onSiguiente={completar} />}
             {paso === "silabak" && (
-              <PasoSilabak fonema={fonema} silabas={silabas} onSiguiente={completar} />
+              <PasoSilabak
+                fonema={fonema}
+                silabas={silabas}
+                formato={formato}
+                onSiguiente={completar}
+              />
             )}
             {paso === "anclas" && (
               <PasoAnclas
                 fonema={fonema}
                 silabas={silabas}
                 palabras={palabras}
+                formato={formato}
                 onSiguiente={completar}
               />
             )}
             {paso === "errepikatu" && (
-              <PasoRepetir fonema={fonema} silabas={silabas} onSiguiente={completar} />
+              <PasoRepetir
+                fonema={fonema}
+                silabas={silabas}
+                formato={formato}
+                onSiguiente={completar}
+              />
             )}
             {paso === "entzun" && (
               <PasoEscucharElegir
                 fonema={fonema}
                 silabas={silabas}
+                formato={formato}
                 esUltimo={esUltimo}
                 onSiguiente={completar}
                 onMenu={salir}
@@ -133,22 +163,34 @@ export function Leccion({ fonema, onAtras, pasoInicial }: LeccionProps) {
               />
             )}
             {paso === "pseudo" && (
-              <PasoEscucharPseudos fonema={fonema} onSiguiente={completar} />
+              <PasoEscucharPseudos
+                fonema={fonema}
+                formato={formato}
+                onSiguiente={completar}
+              />
             )}
             {paso === "pseudoElegir" && (
               <PasoElegirPseudohitza
                 fonema={fonema}
                 esUltimo={esUltimo}
+                formato={formato}
                 onSiguiente={completar}
                 onMenu={salir}
                 onRepetir={repetirLeccion}
               />
             )}
-            {paso === "hitzak" && <PasoHitzak palabras={palabras} onSiguiente={completar} />}
+            {paso === "hitzak" && (
+              <PasoHitzak
+                palabras={palabras}
+                formato={formato}
+                onSiguiente={completar}
+              />
+            )}
             {paso === "irudia" && (
               <PasoElegirImagen
                 palabras={palabras}
                 esUltimo={esUltimo}
+                formato={formato}
                 onSiguiente={completar}
                 onMenu={salir}
                 onRepetir={repetirLeccion}

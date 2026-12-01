@@ -48,14 +48,14 @@ export function formatearTexto(
     .join("");
 }
 
-/** Lectura segura: SSR y almacenamiento no disponible devuelven minuscula. */
+/** Lectura segura: SSR y almacenamiento no disponible devuelven nahasia. */
 export function leerFormatoTexto(): FormatoTexto {
-  if (typeof window === "undefined") return "minuskula";
+  if (typeof window === "undefined") return "nahasia";
   try {
     const guardado = window.localStorage.getItem(CLAVE_FORMATO_TEXTO);
-    return esFormatoTexto(guardado) ? guardado : "minuskula";
+    return esFormatoTexto(guardado) ? guardado : "nahasia";
   } catch {
-    return "minuskula";
+    return "nahasia";
   }
 }
 

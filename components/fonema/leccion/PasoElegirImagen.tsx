@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ImagenPalabra } from "@/components/fonema/ImagenPalabra";
+import { formatearTexto, type FormatoTexto } from "@/lib/formato-texto";
 import { rondasDePalabras } from "@/lib/leccion/pasos";
 import { textoPalabra, type Palabra } from "@/lib/palabras";
 import { indiceGlobal } from "@/lib/leccion/etapas";
@@ -14,11 +15,12 @@ interface PasoElegirImagenProps {
   onSiguiente: () => void;
   onMenu: () => void;
   onRepetir: () => void;
+  formato?: FormatoTexto;
   /** Vista previa sin audio: titulo propio, misma mecanica visual. */
   soloVisual?: boolean;
 }
 
-const ESPERA_ACIERTO_MS = 700;
+const ESPERA_ACIERTO_MS = 1000;
 const ESPERA_ERROR_MS = 500;
 
 /** Paso 9: palabra escrita -> elegir su foto entre tres. */
@@ -28,6 +30,7 @@ export function PasoElegirImagen({
   onSiguiente,
   onMenu,
   onRepetir,
+  formato = "minuskula",
   soloVisual = false,
 }: PasoElegirImagenProps) {
   const [rondas] = useState(() => rondasDePalabras(palabras, 6, 41));
@@ -110,6 +113,7 @@ export function PasoElegirImagen({
       titulo={titulo}
       indicacion="Irakurri hitza eta aukeratu bere argazkia."
       onSiguiente={avanzar}
+      mostrarBotonSiguiente={false}
       hechos={indice + (acierto ? 1 : 0)}
       total={rondas.length}
     >
@@ -118,7 +122,7 @@ export function PasoElegirImagen({
           data-testid="palabra-objetivo"
           className="font-lectura text-[clamp(2.2rem,7vw,4rem)] font-bold tracking-tight text-neutral-800"
         >
-          {textoPalabra(ronda.objetivo)}
+          {formatearTexto(textoPalabra(ronda.objetivo), formato)}
         </p>
 
         <div className="flex flex-wrap justify-center gap-3">

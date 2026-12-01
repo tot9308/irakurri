@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { claveAudio } from "@/lib/audio-provider/manifest";
 import { reproducirSilabas } from "@/lib/audio-provider/reproduccion";
 import { useProveedorAudio } from "@/lib/audio-provider/useProveedorAudio";
+import { formatearTexto, type FormatoTexto } from "@/lib/formato-texto";
 import { PSEUDOPALABRAS, silabasDePseudopalabra } from "@/lib/leccion/pasos";
 import { indiceGlobal } from "@/lib/leccion/etapas";
 import { pausaBaseCalibrada } from "@/lib/leccion/reproductor";
@@ -12,11 +13,12 @@ import { MarcoPractica } from "./MarcoPractica";
 
 interface PasoEscucharPseudosProps {
   fonema: string;
+  formato: FormatoTexto;
   onSiguiente: () => void;
 }
 
 /** Paso 6: una pseudopalabra cada vez; suena, se lee y avanza sola. */
-export function PasoEscucharPseudos({ fonema, onSiguiente }: PasoEscucharPseudosProps) {
+export function PasoEscucharPseudos({ fonema, formato, onSiguiente }: PasoEscucharPseudosProps) {
   const proveedor = useProveedorAudio();
 
   useEffect(() => {
@@ -71,7 +73,7 @@ export function PasoEscucharPseudos({ fonema, onSiguiente }: PasoEscucharPseudos
           key={actual}
           className="trazo-entrada font-lectura text-[clamp(3rem,10vw,6rem)] font-bold tracking-tight text-neutral-800"
         >
-          {actual}
+          {formatearTexto(actual, formato)}
         </p>
         {reproductor.fase === "inactivo" && (
           <p className="text-sm text-neutral-500">Sakatu Hasi entzuteko.</p>

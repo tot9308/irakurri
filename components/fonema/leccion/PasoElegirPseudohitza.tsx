@@ -6,6 +6,7 @@ import { IconoSoinua } from "@/components/ui/Iconos";
 import { claveAudio } from "@/lib/audio-provider/manifest";
 import { reproducirSilabas } from "@/lib/audio-provider/reproduccion";
 import { useProveedorAudio } from "@/lib/audio-provider/useProveedorAudio";
+import { formatearTexto, type FormatoTexto } from "@/lib/formato-texto";
 import {
   PSEUDOPALABRAS,
   rondasDePseudopalabras,
@@ -18,19 +19,21 @@ import { PasoResultado } from "./PasoResultado";
 interface PasoElegirPseudohitzaProps {
   fonema: string;
   esUltimo: boolean;
+  formato: FormatoTexto;
   onSiguiente: () => void;
   onMenu: () => void;
   onRepetir: () => void;
 }
 
 const TOTAL_RONDAS = 6;
-const ESPERA_ACIERTO_MS = 700;
+const ESPERA_ACIERTO_MS = 1000;
 const ESPERA_ERROR_MS = 500;
 
 /** Paso 7: suena una pseudopalabra y se elige cómo se escribe. */
 export function PasoElegirPseudohitza({
   fonema,
   esUltimo,
+  formato,
   onSiguiente,
   onMenu,
   onRepetir,
@@ -133,6 +136,7 @@ export function PasoElegirPseudohitza({
       titulo={`${indiceGlobal("pseudoElegir")} · Aukeratu pseudohitza`}
       indicacion="Entzun eta sakatu nola idazten den."
       onSiguiente={avanzar}
+      mostrarBotonSiguiente={false}
       hechos={indice + (acierto ? 1 : 0)}
       total={rondas.length}
     >
@@ -160,7 +164,7 @@ export function PasoElegirPseudohitza({
                       : "border-neutral-300 bg-white text-neutral-800"
                 }`}
               >
-                {opcion}
+                {formatearTexto(opcion, formato)}
               </button>
             );
           })}

@@ -29,15 +29,15 @@
 
 Orden de la lección (9 pasos), con `Segida` como práctica tras las sílabas:
 
-1. **Grafema**: letra + sonido aislado + pizarra libre, como en `Bokalak`; el orden del trazo lo enseña un adulto.
-2. **Silabak**: `m + a = ma` explícito, vocal a vocal.
+1. **Grafema**: letra + sonido aislado + pizarra libre, como en `Bokalak`; se muestran **primero la mayúscula y después la minúscula**, sin selector. El orden del trazo lo enseña un adulto.
+2. **Silabak**: `m + a = ma` explícito, vocal a vocal. El audio suena **`m` → `a` → `ma`**, no solo la sílaba completa.
 3. **Errepikatu**: primero las 5 sílabas en orden (`ma…mu`) y después las mismas desordenadas; el niño repite en voz alta.
 4. **Hitza**: palabra-ancla que empieza por la sílaba (imagen + palabra escrita + audio de palabra; la sílaba se puede escuchar con un toque).
-5. **Entzun eta aukeratu**: suena una sílaba y se elige entre las 5 (`ma…mu`). 12 rondas.
+5. **Entzun eta aukeratu**: suena una sílaba y se elige entre las 5 (`ma…mu`). 12 rondas; **no hay botón de avance**: al acertar se muestra `Oso ondo!` y avanza solo tras un segundo.
 6. **Entzun pseudohitzak**: una pseudopalabra cada vez; se escucha, se lee y se repite; avanza sola.
-7. **Aukeratu pseudohitza**: suena una pseudopalabra y se elige cómo se escribe entre 4 opciones (6 rondas).
+7. **Aukeratu pseudohitza**: suena una pseudopalabra y se elige cómo se escribe entre 4 opciones (6 rondas); avanza sola al acertar.
 8. **Irakurri hitzak**: palabra escrita + foto + audio; el niño lee en voz alta.
-9. **Aukeratu irudia**: palabra escrita + 3 fotos; elige la correcta.
+9. **Aukeratu irudia**: palabra escrita + 3 fotos; elige la correcta; avanza sola al acertar.
 
 `Segida` (secuencia acumulativa) se practica **después del paso 2**, cuando ya se conocen las sílabas.
 
@@ -48,7 +48,7 @@ Reglas:
 - El niño puede repetir audio tantas veces como quiera.
 - Los pasos completados se guardan y la lección **retoma en el primer paso pendiente**.
 - El menú permite **entrar a cualquier paso** para repetirlo suelto.
-- **Resultado con estrellas** en los pasos con corrección (5 y 8): 3 estrellas si todo bien, 2 si se acierta la mitad o más, 1 si menos de la mitad. Nunca se muestran notas numéricas ni rankings.
+- **Resultado con estrellas** en los pasos con corrección (5, 7 y 9): 3 estrellas si todo bien, 2 si se acierta la mitad o más, 1 si menos de la mitad. Nunca se muestran notas numéricas ni rankings.
 - La pantalla de resultado ofrece `Hurrengo ariketa` y `Menua`; en el último paso, `Berriz hasi` y `Menua`.
 - Al terminar `Segida`, `Hurrengo ariketa` continúa en el paso 3 (`Errepikatu`).
 - En el constructor `Hitzak`, la palabra objetivo **suena sola al entrar y al cambiar de palabra** (1,5 s de margen), siempre con la **grabación real**; si el niño ya ha tocado una sílaba, no se pisa su audio.
@@ -93,7 +93,7 @@ Estructura elegida (**opción C, por dificultad**), con todos los botones visibl
 
 Sección `Bokalak`, antes de la `m`, con cuatro actividades:
 
-1. **Letra eta trazoa**: se muestra la vocal con el glifo real de **Edelfontmed**, en **minúscula o mayúscula**, con su sonido; después se repasa libremente en una pizarra. **No se muestra un orden de trazo automático**: el orden lo enseña un adulto. No hay corrección automática del trazo.
+1. **Letra eta trazoa**: se muestran la mayúscula y la minúscula reales de **Edelfontmed**, seguidas y sin elegir, con su sonido; después se repasa libremente en una pizarra. **No se muestra un orden de trazo automático**: el orden lo enseña un adulto. No hay corrección automática del trazo.
 2. **Errepikatu: letra + hitza**: suena la letra y la palabra ancla de esa vocal; el niño repite en voz alta. Usa el reproductor de práctica (play/pausa, stop, repetir, saltar, velocidad).
 3. **Entzun letra eta aukeratu**: suena una vocal y se elige su grafía entre las cinco.
 4. **Entzun hitza eta aukeratu bokala**: suenan las palabras y se elige la vocal inicial; 20 rondas, una por palabra.
@@ -101,7 +101,7 @@ Sección `Bokalak`, antes de la `m`, con cuatro actividades:
 - Las actividades 2 y 4 se habilitan cuando existen las **20 grabaciones completas** de palabras en `public/audio/v2/palabras/`. Hasta entonces aparecen deshabilitadas con `Grabazioak falta dira`.
 - En la pizarra se ve el glifo en gris para repasar; no se muestran flechas, números ni animación. La nota `Heldu batek lagundu dezake trazoa egiten` recuerda que el orden lo puede enseñar un adulto.
 - **La visualización automática del orden de trazo queda pospuesta.** Edelfontmed es una fuente de lectura con rabitos y espirales; extraer el orden del esqueleto no da un orden pedagógico fiable. Cuando se retome, habrá que usar tarjetas revisadas por un docente, un vídeo real o una fuente de trazo específica, no el esqueleto del glifo.
-- **Formato de lectura** en `Bokalak`: `Minuskula`, `Maiuskula` y `Nahasia`, persistido en `localStorage` con la clave `irakurri:formato:v1`. En `Nahasia` se alternan mayúsculas y minúsculas **por letra** (la primera letra en minúscula), sin contar espacios ni signos; en listas de opciones se puede desplazar la alternancia con una semilla. La actividad 1 conserva su selector propio `Minuskula`/`Maiuskula`.
+- **Formato de lectura** en `Bokalak` y en la lección de consonantes: `Minuskula`, `Maiuskula` y `Nahasia`, persistido en `localStorage` con la clave `irakurri:formato:v1`. Por defecto se usa **`Nahasia`**. En `Nahasia` se alternan mayúsculas y minúsculas **por letra** (la primera letra en minúscula), sin contar espacios ni signos; en listas de opciones se puede desplazar la alternancia con una semilla. La actividad 1 de `Bokalak` muestra mayúscula y minúscula seguidas, sin selector propio.
 - Ninguna palabra de vocales se genera ni se monta con sílabas.
 - Palabras: `atea, arraina, armiarma, astoa`; `elefantea, erlea, etxea, eskua`; `igela, iglu, izarra, ilargia`; `oilarra, otsoa, ogia, oina`; `untxia, urdina, ura, usoa`.
 - Anclas de la actividad 2: `atea`, `elefantea`, `igela`, `oilarra`, `untxia`.
@@ -187,7 +187,7 @@ Mientras no existan las grabaciones, las letras sin audio tienen una vista previ
 | 2 | Decisión | ¿`Hurrengo ariketa` de `Segida` al terminar debe ir al paso 3 o al menú? (ahora va al paso 3) | Equipo |
 | 3 | Calidad | Validar las nuevas grabaciones humanas y sustituir cualquier TTS que quede en las pseudopalabras | Equipo |
 | 4 | Producto | Completar `Bokalak`: integrar las grabaciones de palabras y validar el trazo con niños | Equipo |
-| 5 | Producto | Extender el selector de formato **minúsculas / mayúsculas / mezclado** a las consonantes y a cada ejercicio (en `Bokalak` ya funciona y persiste) | Equipo |
+| 5 | Producto | Extender el selector de formato a más ejercicios si se detecta necesidad; en `Bokalak` y en la `m` ya está integrado y persiste | Equipo |
 | 6 | Deuda | `/login` no existe (el botón de la landing da 404) | Dev |
 | 7 | Deuda | Conectar Supabase, auth adulto, alumnos sin email y progreso en base de datos (Gela) | Dev |
 | 8 | Deuda | e2e del flujo Gela completo (requisito del proyecto) | Dev |

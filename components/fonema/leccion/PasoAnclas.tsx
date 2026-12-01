@@ -8,6 +8,7 @@ import {
   reproducirSilaba,
 } from "@/lib/audio-provider/reproduccion";
 import { useProveedorAudio } from "@/lib/audio-provider/useProveedorAudio";
+import { formatearTexto, type FormatoTexto } from "@/lib/formato-texto";
 import { anclaDeSilaba, anclaDeSilabaEnCualquierPosicion } from "@/lib/leccion/pasos";
 import { indiceGlobal } from "@/lib/leccion/etapas";
 import { pausaBaseCalibrada } from "@/lib/leccion/reproductor";
@@ -20,11 +21,12 @@ interface PasoAnclasProps {
   fonema: string;
   silabas: readonly string[];
   palabras: readonly Palabra[];
+  formato: FormatoTexto;
   onSiguiente: () => void;
 }
 
 /** Paso 4: cada silaba se ancla a una palabra; las palabras suenan en secuencia. */
-export function PasoAnclas({ fonema, silabas, palabras, onSiguiente }: PasoAnclasProps) {
+export function PasoAnclas({ fonema, silabas, palabras, formato, onSiguiente }: PasoAnclasProps) {
   const proveedor = useProveedorAudio();
 
   const anclas = useMemo(
@@ -102,7 +104,7 @@ export function PasoAnclas({ fonema, silabas, palabras, onSiguiente }: PasoAncla
           key={actual.palabra.id}
           className="trazo-entrada font-lectura text-[clamp(2.5rem,8vw,4.5rem)] font-bold leading-none text-neutral-800"
         >
-          {textoPalabra(actual.palabra)}
+          {formatearTexto(textoPalabra(actual.palabra), formato)}
         </p>
         <button
           type="button"
@@ -114,7 +116,7 @@ export function PasoAnclas({ fonema, silabas, palabras, onSiguiente }: PasoAncla
           aria-label={`Entzun silaba ${actual.silaba}`}
           className="inline-flex items-center gap-1 text-sm font-semibold text-primary-700"
         >
-          <IconoSoinua className="h-4 w-4" /> {actual.silaba}
+          <IconoSoinua className="h-4 w-4" /> {formatearTexto(actual.silaba, formato)}
         </button>
         {reproductor.fase === "inactivo" && (
           <p className="text-sm text-neutral-500">Sakatu Hasi entzuteko.</p>

@@ -4,6 +4,7 @@ import { useEffect, useMemo } from "react";
 import { Button } from "@/components/ui/Button";
 import { claveSilaba } from "@/lib/audio-provider/manifest";
 import { useProveedorAudio } from "@/lib/audio-provider/useProveedorAudio";
+import { formatearTexto, type FormatoTexto } from "@/lib/formato-texto";
 import { indiceGlobal } from "@/lib/leccion/etapas";
 import { barajar } from "@/lib/leccion/pasos";
 import { pausaBaseCalibrada } from "@/lib/leccion/reproductor";
@@ -13,11 +14,12 @@ import { MarcoPractica } from "./MarcoPractica";
 interface PasoRepetirProps {
   fonema: string;
   silabas: readonly string[];
+  formato: FormatoTexto;
   onSiguiente: () => void;
 }
 
 /** Paso 3: primero las cinco silabas en orden y despues las mismas desordenadas. */
-export function PasoRepetir({ fonema, silabas, onSiguiente }: PasoRepetirProps) {
+export function PasoRepetir({ fonema, silabas, formato, onSiguiente }: PasoRepetirProps) {
   const proveedor = useProveedorAudio();
 
   const desordenadas = useMemo(() => barajar(silabas, 29), [silabas]);
@@ -87,7 +89,7 @@ export function PasoRepetir({ fonema, silabas, onSiguiente }: PasoRepetirProps) 
                   activa === s ? "scale-150 text-primary-700" : "scale-100 text-neutral-700"
                 }`}
               >
-                {s}
+                {formatearTexto(s, formato)}
               </button>
             </div>
           ))}
