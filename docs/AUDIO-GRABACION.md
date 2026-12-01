@@ -1,9 +1,9 @@
 # Grabación de audio — lista completa
 
-> **Objetivo:** volver a grabar todo el audio de producción y dejar constancia de lo que ya existe y de lo que falta.
-> **Fecha de referencia:** 30 de noviembre de 2026.
+> **Objetivo:** mantener el inventario de grabación completo y dejar constancia de lo que ya existe y de lo que falta.
+> **Fecha de referencia:** 1 de diciembre de 2026.
 
-**Leyenda:** ♻️ existe un archivo actual (se regraba igualmente) · ⬜ todavía no existe · 🧪 propuesta pendiente de validar.
+**Leyenda:** ♻️ existe y está normalizado · ⬜ todavía no existe · 🧪 propuesta pendiente de validar.
 
 ## Reglas
 
@@ -28,7 +28,7 @@ Las letras `s, x, z, ts, tx, tz` todavía no tienen palabras ni lecciones; se li
 | **Total de archivos únicos** | **387** | **25** | **362** |
 
 > Los 5 audios de vocales cuentan como fonema y como sílaba compartida; en el total solo se cuentan una vez.
-> Los archivos existentes son 25: 5 vocales, 1 fonema `m`, 5 sílabas de `m`, 6 pseudopalabras de `m` y 8 palabras de `m`.
+> Los archivos existentes son 25: 5 vocales, 1 fonema `m`, 5 sílabas de `m`, 6 pseudopalabras de `m` y 8 palabras de `m`. Las tomas actuales ya están normalizadas.
 
 ## Orden recomendado
 
@@ -415,11 +415,11 @@ Todavía no tienen palabras ni lecciones definidas. Si se quiere adelantar traba
 3. Añadir a `FONEMAS_CON_AUDIO_AISLADO` cada fonema aislado nuevo.
 4. Ejecutar `npm run audio:check` y corregir duraciones, canales, frecuencia o silencios.
 5. Actualizar las palabras/anclas de `lib/palabras.ts` y activar la lección completa cuando el audio esté validado.
-6. Si se regraba todo el lote, subir `VERSION_AUDIO` a `v2` y cambiar las rutas del manifest; no mezclar tomas viejas y nuevas.
+6. Si se decide versionar este lote, subir `VERSION_AUDIO` a `v2` y cambiar las rutas del manifest; no mezclar tomas viejas y nuevas.
 
-## 7. Archivos actuales que se van a regrabar
+## 7. Archivos actuales ya normalizados
 
-Estos son los 25 archivos de producción existentes. Todos se sustituyen en la regrabación:
+Estos son los 25 archivos de producción actuales, ya normalizados a mono 44,1 kHz:
 
 - `public/audio/v1/m/ama.mp3`
 - `public/audio/v1/m/amama.mp3`

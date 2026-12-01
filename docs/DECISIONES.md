@@ -126,7 +126,7 @@ Mientras no existan las grabaciones, las letras sin audio tienen una vista previ
 | Vocales | `public/audio/v1/vocales/{vocal}.mp3` | compartidas entre fonemas |
 | Palabras | `public/audio/v1/{fonema}/{palabra}.mp3` | grabación completa; **nunca** concatenada |
 | Palabras nuevas | `public/audio/v1/palabras/{palabra}.mp3` | **una sola grabación compartida** por palabra, aunque aparezca en varias lecciones |
-| Pseudopalabras | `public/audio/v1/pseudohitzak/{pseudopalabra}.mp3` | TTS pregenerado, dividido y normalizado |
+| Pseudopalabras | `public/audio/v1/pseudohitzak/{pseudopalabra}.mp3` | grabación completa o TTS pregenerado; normalizado |
 | Fotos | `public/img/v1/palabras/{palabra}.png` | también se aceptan webp/jpg/jpeg/svg |
 | Manifest | `lib/audio-provider/manifest.ts` | duraciones reales medidas con `ffprobe` |
 | Verificación | `npm run audio:check` | claves ↔ archivos, duración, silencios, formato |
@@ -134,14 +134,14 @@ Mientras no existan las grabaciones, las letras sin audio tienen una vista previ
 | Generación | `npm run audio:generar` | solo pseudopalabras; las palabras nunca se generan, se graban |
 | Normalización | `node scripts/normalizar-audio.mjs` | recorta y unifica todo el audio; guarda copia en `originales/` |
 
-- **Todo el audio de producción está normalizado**: mono 44,1 kHz, sin silencio inicial ni cola (sílabas 222–359 ms, palabras 394–608 ms, vocales 264–454 ms, pseudopalabras 490–524 ms).
+- **Todo el audio de producción está normalizado**: mono 44,1 kHz, sin silencio inicial ni cola (sílabas 261–387 ms, palabras 286–692 ms, vocales 129–201 ms, pseudopalabras 459–537 ms).
 - La fuente **Edelfontmed** está en `public/fonts/edelfontmed.ttf` y se sirve por `@font-face`.
 - Las palabras se ofrecen en la lección si existe su audio completo; en el **constructor** solo si **todas sus sílabas** tienen audio (evita fichas mudas).
 
-- **Las 8 palabras son grabaciones reales** (`ama`, `amama`, `mamua`, `mimo`, `momia`, `umea`, `meloi`, `musu`), normalizadas a 44,1 kHz y sin silencios de cola. Los originales están en `public/audio/v1/m/originales/` (excluido de la validación).
+- **Las 8 palabras son grabaciones reales** (`ama`, `amama`, `mamua`, `mimo`, `momia`, `umea`, `meloi`, `musu`), normalizadas a 44,1 kHz y sin silencios de cola. Las tomas nuevas del 1/12/2026 están normalizadas; las versiones anteriores quedan en `public/audio/v1/m/originales/`.
 - **Ninguna palabra se construye uniendo sílabas**. Si falta la grabación completa, la palabra no se ofrece; se pide la grabación al equipo. El runtime tampoco hace fallback a sílabas y el generador solo crea pseudopalabras.
-- Las **pseudopalabras nuevas** son TTS (20:51), divididas y normalizadas. El TTS venía en este orden: `memi, memu, mumo, mimu, moma, mume` + un séptimo `mume` duplicado que se descarta (guardado en `pruebas/pseudohitzak/extra-7-mume.mp3`). Cada archivo se ha validado con reconocimiento limitado a las 6 palabras.
-- Las **vocales nuevas** se obtuvieron de un TTS de 5 segmentos (`a, e, i, o, u`), se dividieron y normalizaron; la fuente y los recortes crudos están en `vocales/originales/`. Pendiente: sustituirlas por grabaciones humanas si se graban.
+- Las **pseudopalabras actuales** están normalizadas (mono 44,1 kHz). El lote anterior era TTS y queda como histórico; el orden de referencia era `memi, memu, mumo, mimu, moma, mume` + un séptimo `mume` duplicado descartado en `pruebas/pseudohitzak/extra-7-mume.mp3`.
+- Las **vocales actuales** son grabación humana entregada el 1/12/2026; sustituyen al TTS anterior y están normalizadas. Los recortes antiguos quedan en `vocales/originales/`.
 - **Contenido de las consonantes**: las listas normalizadas están en `docs/VOCABULARIO.md` (109 entradas, 106 palabras únicas). No se cargan en la UI hasta que existan audio e imagen.
 - La cuarta palabra de la `i` es **`ilargia`**.
 - Las palabras nuevas compartidas entre lecciones (`atea`, `arraina`, `ura`) usan **una sola grabación** `palabras/{id}.mp3` y una sola imagen.
@@ -184,7 +184,7 @@ Mientras no existan las grabaciones, las letras sin audio tienen una vista previ
 |---|---|---|---|
 | 1 | Contenido | Audios de las sílabas `loi` y `su` para poder construir `meloi` y `musu` en `Hitzak` | Equipo |
 | 2 | Decisión | ¿`Hurrengo ariketa` de `Segida` al terminar debe ir al paso 3 o al menú? (ahora va al paso 3) | Equipo |
-| 3 | Calidad | Sustituir los **TTS** actuales de vocales y pseudopalabras por grabaciones humanas si se graban | Equipo |
+| 3 | Calidad | Validar las nuevas grabaciones humanas y sustituir cualquier TTS que quede en las pseudopalabras | Equipo |
 | 4 | Producto | Completar `Bokalak`: integrar las grabaciones de palabras y validar el trazo con niños | Equipo |
 | 5 | Producto | Extender el selector de formato **minúsculas / mayúsculas / mezclado** a las consonantes y a cada ejercicio (en `Bokalak` ya funciona y persiste) | Equipo |
 | 6 | Deuda | `/login` no existe (el botón de la landing da 404) | Dev |

@@ -1,8 +1,8 @@
 # Audio de las vocales
 
-> Regla: las palabras se **graban completas**. No se generan uniendo sílabas y no se editan
-> (ni se recortan, ni se convierten, ni se normalizan). El nombre del archivo es la fuente
-> de verdad de lo que contiene.
+> Regla: las palabras se **graban completas**. No se generan uniendo sílabas y no se reconstruyen
+> ni se cambia su contenido; solo se normalizan (mono 44,1 kHz y recorte de silencios).
+> El nombre del archivo es la fuente de verdad de lo que contiene.
 >
 > Lista completa de grabación: `docs/AUDIO-GRABACION.md`.
 
@@ -41,8 +41,7 @@ public/audio/v1/vocales/o.mp3
 public/audio/v1/vocales/u.mp3
 ```
 
-Son TTS pregenerado. Si se graban de nuevo, se sustituyen con los mismos nombres y se
-actualizan las duraciones del manifest.
+Son grabaciones humanas entregadas el 1/12/2026, en mono 44,1 kHz y normalizadas. Sustituyen al TTS anterior; los recortes antiguos quedan en `vocales/originales/`.
 
 ## Después de grabarlas
 
