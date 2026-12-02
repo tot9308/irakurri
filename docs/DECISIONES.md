@@ -8,9 +8,9 @@
 - **Modo invitado**: letra `m` completa (lección de 10 pasos + `Segida` + `Hitzak`).
 - **Vocales**: audio de `a, e, i, o, u` listo; sección `Bokalak`, con selector de formato de letra. Pendientes las grabaciones completas de las 20 palabras (ver `docs/AUDIO-VOCALES.md`); la cuarta de `i` es `ilargia`. La lista completa de grabación, con lo que ya existe y lo que falta, está en `docs/AUDIO-GRABACION.md`.
 - **Inbertsak**: módulo visual de sílabas inversas para `n`, `l`, `r` y `s`, con presentación, discriminación auditiva preparada e imagen + palabra. La discriminación queda pendiente de las grabaciones humanas; el ejercicio de imagen de `l` queda pendiente de vocabulario con imagen.
-- **Vista previa sin audio**: letras `t, k, l, b, p, d, n, f, g, r, rr, j` con dos ejercicios visuales (`Irakurri hitzak` y `Aukeratu irudia`). No marca progreso de la lección completa; las lecciones de 10 pasos se activan cuando exista el audio.
+- **Vista previa sin audio**: letras `t, k, l, b, p, d, n, f, g, r, rr, j` con tres ejercicios visuales (`Irakurri hitzak`, `Aukeratu irudia` y `Aukeratu hitza`). `Aukeratu hitza` solo usa palabras cuyos grafemas ya se han trabajado en la progresión; si una letra no tiene al menos 3 palabras válidas, la tarjeta queda deshabilitada. No marca progreso de la lección completa; las lecciones de 10 pasos se activan cuando exista el audio.
 - **Modo Gela**: no implementado. El esquema SQL (`supabase/migrations/0001_initial_schema.sql`) y las políticas RLS existen, pero **Supabase no está conectado** y `/login` todavía no existe.
-- **Tests**: 108 unitarios (Vitest) y 25 e2e (Playwright).
+- **Tests**: 114 unitarios (Vitest) y 26 e2e (Playwright).
 
 ## 2. Decisiones cerradas
 

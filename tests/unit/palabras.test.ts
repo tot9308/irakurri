@@ -6,6 +6,7 @@ import {
   fonemasConImagen,
   palabrasConAudio,
   palabrasConImagen,
+  palabrasConImagenPermitidas,
   palabrasDeFonema,
   palabrasParaConstruir,
   rutaImagenPalabra,
@@ -98,6 +99,21 @@ describe("palabras", () => {
     expect(palabrasConImagen("r").map((p) => p.id)).toContain("haragia");
     expect(palabrasConImagen("b").map((p) => p.id)).not.toContain("bikotea");
     expect(palabrasConImagen("p").map((p) => p.id)).not.toContain("polita");
+  });
+
+  it("filtra las palabras segun los fonemas ya trabajados", () => {
+    expect(palabrasConImagenPermitidas("t").map((p) => p.id)).toEqual([
+      "tomatea",
+      "autoa",
+      "aita",
+      "atea",
+    ]);
+    expect(palabrasConImagenPermitidas("d").map((p) => p.id)).toEqual([
+      "dadoa",
+      "diadema",
+    ]);
+    expect(palabrasConImagenPermitidas("r").map((p) => p.id)).toContain("ura");
+    expect(palabrasConImagenPermitidas("rr").map((p) => p.id)).toContain("arraina");
   });
 
   it("solo abre la vista visual para letras con al menos tres fotos", () => {

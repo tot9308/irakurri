@@ -16,6 +16,8 @@ interface PasoElegirPalabraProps {
   onSiguiente: () => void;
   onMenu: () => void;
   onRepetir: () => void;
+  /** Vista previa sin audio: titulo propio, misma mecanica visual. */
+  soloVisual?: boolean;
 }
 
 const ESPERA_ACIERTO_MS = 1000;
@@ -29,6 +31,7 @@ export function PasoElegirPalabra({
   onSiguiente,
   onMenu,
   onRepetir,
+  soloVisual = false,
 }: PasoElegirPalabraProps) {
   const [rondas] = useState(() => rondasDePalabras(palabras, 6, 53));
   const [indice, setIndice] = useState(0);
@@ -40,6 +43,9 @@ export function PasoElegirPalabra({
   const temporizadorRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const ronda = rondas[indice];
+  const titulo = soloVisual
+    ? "Irudia eta hitza · Aukeratu hitza"
+    : `${indiceGlobal("irudiaHitza")} · Aukeratu hitza`;
 
   useEffect(
     () => () => {
@@ -77,7 +83,7 @@ export function PasoElegirPalabra({
   if (terminado) {
     return (
       <PasoResultado
-        titulo={`${indiceGlobal("irudiaHitza")} · Aukeratu hitza`}
+        titulo={titulo}
         aciertos={aciertos}
         total={rondas.length}
         esUltimo={esUltimo}
@@ -91,7 +97,7 @@ export function PasoElegirPalabra({
   if (!ronda) {
     return (
       <MarcoPaso
-        titulo={`${indiceGlobal("irudiaHitza")} · Aukeratu hitza`}
+        titulo={titulo}
         indicacion="Oraindik ez dago argazkirik fonema honetarako."
         onSiguiente={onSiguiente}
       >
@@ -104,7 +110,7 @@ export function PasoElegirPalabra({
 
   return (
     <MarcoPaso
-      titulo={`${indiceGlobal("irudiaHitza")} · Aukeratu hitza`}
+      titulo={titulo}
       indicacion="Ikusi irudia eta aukeratu zein den hitza."
       onSiguiente={avanzar}
       mostrarBotonSiguiente={false}

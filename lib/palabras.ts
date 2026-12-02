@@ -1,4 +1,5 @@
 import { DURACIONES_MS, claveAudio, claveSilaba } from "@/lib/audio-provider/manifest";
+import { palabraUsaSoloFonemasTrabajados } from "@/lib/fonologia";
 
 /**
  * Palabras N1 del fonema m, validadas en euskera batua.
@@ -173,6 +174,16 @@ export function palabrasConAudio(fonema: string): Palabra[] {
  */
 export function palabrasConImagen(fonema: string): Palabra[] {
   return palabrasDeFonema(fonema).filter((palabra) => palabra.imagenKey !== undefined);
+}
+
+/**
+ * Palabras con imagen que solo usan fonemas ya trabajados hasta `fonema`.
+ * Se usa en Aukeratu hitza para no pedir lectura de grafemas no ensenados.
+ */
+export function palabrasConImagenPermitidas(fonema: string): Palabra[] {
+  return palabrasConImagen(fonema).filter((palabra) =>
+    palabraUsaSoloFonemasTrabajados(textoPalabra(palabra), fonema)
+  );
 }
 
 /** Letras que pueden abrir la vista previa: al menos 3 fotos para elegir. */

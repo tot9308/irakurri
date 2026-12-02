@@ -24,6 +24,7 @@
 - Letras con contenido: **a, e, i, o, u, t, k, l, b, p, d, n, f, g, r, rr, j**.
 - Imágenes en `public/img/v1/palabras/`: **110 archivos**. Faltan `bikotea`, `jarabea` y `polita`.
 - En runtime (`PALABRAS`) hay **93 palabras con `imagenKey`**; las que no tienen foto todavía no se ofrecen en la vista visual.
+- El ejercicio `Aukeratu hitza` filtra las palabras con `lib/fonologia.ts`: solo aparecen si todos sus grafemas/fonemas están en la progresión hasta la letra actual. `rr`, `ts`, `tx` y `tz` cuentan como una unidad.
 - `h`: sin palabras por ahora.
 - Grupos `mtk`, `lbp` y `dnf`: pendientes de concretar.
 

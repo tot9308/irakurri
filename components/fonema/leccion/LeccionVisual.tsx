@@ -5,8 +5,9 @@ import { Articulema } from "@/components/fonema/Articulema";
 import { Button } from "@/components/ui/Button";
 import { IconoImagen } from "@/components/ui/Iconos";
 import { tieneInversas } from "@/lib/inversas";
-import { palabrasConImagen } from "@/lib/palabras";
+import { palabrasConImagen, palabrasConImagenPermitidas } from "@/lib/palabras";
 import { PasoElegirImagen } from "./PasoElegirImagen";
+import { PasoElegirPalabra } from "./PasoElegirPalabra";
 import { PasoHitzak } from "./PasoHitzak";
 
 interface LeccionVisualProps {
@@ -15,7 +16,7 @@ interface LeccionVisualProps {
   onInversas?: () => void;
 }
 
-type Vista = "menu" | "hitzak" | "irudia";
+type Vista = "menu" | "hitzak" | "irudia" | "irudiaHitza";
 
 /**
  * Vista previa sin audio: solo palabra + imagen.
@@ -23,6 +24,11 @@ type Vista = "menu" | "hitzak" | "irudia";
  */
 export function LeccionVisual({ fonema, onAtras, onInversas }: LeccionVisualProps) {
   const palabras = useMemo(() => palabrasConImagen(fonema), [fonema]);
+  const palabrasPermitidas = useMemo(
+    () => palabrasConImagenPermitidas(fonema),
+    [fonema]
+  );
+  const puedeElegirPalabra = palabrasPermitidas.length >= 3;
   const [vista, setVista] = useState<Vista>("menu");
 
   const volver = () => setVista("menu");
@@ -95,6 +101,23 @@ export function LeccionVisual({ fonema, onAtras, onInversas }: LeccionVisualProp
                 <span className="text-[11px] font-semibold text-neutral-500">6 txanda</span>
               </button>
 
+              <button
+                type="button"
+                onClick={() => setVista("irudiaHitza")}
+                disabled={!puedeElegirPalabra}
+                className="col-span-2 flex min-h-[96px] flex-col items-center justify-center gap-1 rounded-2xl border-2 border-sky-300 bg-sky-50 p-3 text-center transition-colors active:scale-95 disabled:pointer-events-none disabled:opacity-50"
+              >
+                <IconoImagen className="h-8 w-8 text-sky-800" />
+                <span className="text-sm font-semibold leading-tight text-sky-900">
+                  Aukeratu hitza
+                </span>
+                <span className="text-[11px] font-semibold text-neutral-500">
+                  {puedeElegirPalabra
+                    ? `${palabrasPermitidas.length} hitz: irudia eta 3 aukera`
+                    : "Hitzak falta dira oraindik"}
+                </span>
+              </button>
+
               {tieneInversas(fonema) && onInversas && (
                 <button
                   type="button"
@@ -131,6 +154,18 @@ export function LeccionVisual({ fonema, onAtras, onInversas }: LeccionVisualProp
         {vista === "irudia" && (
           <PasoElegirImagen
             palabras={palabras}
+            soloVisual
+            esUltimo
+            onSiguiente={volver}
+            onMenu={onAtras}
+            onRepetir={volver}
+          />
+        )}
+
+        {vista === "irudiaHitza" && (
+          <PasoElegirPalabra
+            palabras={palabrasPermitidas}
+            formato="minuskula"
             soloVisual
             esUltimo
             onSiguiente={volver}

@@ -6,7 +6,8 @@ import { itemsByPhoneme } from "@/lib/catalog";
 import { formatearTexto, guardarFormatoTexto, leerFormatoTexto, type FormatoTexto } from "@/lib/formato-texto";
 import { construirSecuencia } from "@/lib/fonema/secuencia";
 import { PASOS, type PasoId } from "@/lib/leccion/pasos";
-import { palabrasConAudio } from "@/lib/palabras";
+import { palabraUsaSoloFonemasTrabajados } from "@/lib/fonologia";
+import { palabrasConAudio, textoPalabra } from "@/lib/palabras";
 import { marcarPasoCompletado, pasosDeFonema } from "@/lib/progreso";
 import { PasoAnclas } from "./PasoAnclas";
 import { PasoElegirImagen } from "./PasoElegirImagen";
@@ -36,6 +37,13 @@ export function Leccion({ fonema, onAtras, pasoInicial }: LeccionProps) {
   }, [fonema]);
 
   const palabras = useMemo(() => palabrasConAudio(fonema), [fonema]);
+  const palabrasElegir = useMemo(
+    () =>
+      palabras.filter((palabra) =>
+        palabraUsaSoloFonemasTrabajados(textoPalabra(palabra), fonema)
+      ),
+    [palabras, fonema]
+  );
 
   const [paso, setPaso] = useState<PasoId>("grafema");
   const [listo, setListo] = useState(false);
@@ -199,7 +207,7 @@ export function Leccion({ fonema, onAtras, pasoInicial }: LeccionProps) {
             )}
             {paso === "irudiaHitza" && (
               <PasoElegirPalabra
-                palabras={palabras}
+                palabras={palabrasElegir}
                 esUltimo={esUltimo}
                 formato={formato}
                 onSiguiente={completar}

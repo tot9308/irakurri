@@ -636,3 +636,18 @@ test("inbertsak: selector global, presentacion y imagen + palabra", async ({ pag
   await page.getByRole("button", { name: `Hitza ${palabra}` }).click();
   await expect(page.getByText("Oso ondo!")).toBeVisible();
 });
+
+test("vista visual: imagen y tres palabras solo con fonemas trabajados", async ({ page }) => {
+  await page.goto("/invitado");
+
+  await page.getByRole("button", { name: "t", exact: true }).click();
+  await page.getByRole("button", { name: /Aukeratu hitza/ }).click();
+
+  await expect(page.getByText("Irudia eta hitza · Aukeratu hitza")).toBeVisible();
+  const palabra = await page
+    .getByTestId("imagen-objetivo")
+    .getAttribute("data-palabra");
+  expect(palabra).toBeTruthy();
+  await page.getByRole("button", { name: `Hitza ${palabra}` }).click();
+  await expect(page.getByText("Oso ondo!")).toBeVisible();
+});
