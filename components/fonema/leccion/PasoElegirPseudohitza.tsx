@@ -146,8 +146,8 @@ export function PasoElegirPseudohitza({
           Berriz entzun
         </Button>
 
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3">
-          {ronda.opciones.map((opcion) => {
+        <div className="grid grid-cols-2 gap-3 sm:gap-4">
+          {ronda.opciones.map((opcion, posicion) => {
             const estado =
               elegida === opcion ? (acierto ? "correcta" : "incorrecta") : "neutra";
             return (
@@ -156,7 +156,7 @@ export function PasoElegirPseudohitza({
                 type="button"
                 onClick={() => elegir(opcion)}
                 aria-label={`Pseudohitza ${opcion}`}
-                className={`flex min-h-[64px] items-center justify-center rounded-2xl border-[3px] px-3 font-lectura text-[clamp(1.1rem,4vw,1.6rem)] font-bold leading-none transition-colors active:scale-95 ${
+                className={`flex h-[clamp(92px,19vw,132px)] w-[clamp(92px,19vw,132px)] items-center justify-center rounded-2xl border-[3px] px-3 font-lectura text-[clamp(1.55rem,5.5vw,2.4rem)] font-bold leading-none transition-colors active:scale-95 ${
                   estado === "correcta"
                     ? "border-emerald-500 bg-emerald-50 text-emerald-700"
                     : estado === "incorrecta"
@@ -164,7 +164,7 @@ export function PasoElegirPseudohitza({
                       : "border-neutral-300 bg-white text-neutral-800"
                 }`}
               >
-                {formatearTexto(opcion, formato)}
+                {formatearTexto(opcion, formato, posicion)}
               </button>
             );
           })}

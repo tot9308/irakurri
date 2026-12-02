@@ -107,10 +107,12 @@ export function SecuenciaLetra({ fonema, onAtras, onSiguiente }: SecuenciaLetraP
           onIniciar={secuencia.iniciar}
           onPausar={secuencia.pausar}
           onReanudar={secuencia.reanudar}
+          onAnterior={secuencia.anterior}
           onRepetir={secuencia.repetir}
           onSaltar={secuencia.saltar}
           onGelditu={secuencia.detener}
           onSiguiente={() => onSiguiente?.()}
+          puedeAnterior={secuencia.puedeAnterior}
         />
       </div>
     </div>

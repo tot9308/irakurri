@@ -15,10 +15,12 @@ interface MarcoPracticaProps {
   onIniciar: () => void;
   onPausar: () => void;
   onReanudar: () => void;
+  onAnterior: () => void;
   onRepetir: () => void;
   onSaltar: () => void;
   onGelditu: () => void;
   onSiguiente: () => void;
+  puedeAnterior?: boolean;
   hechos?: number;
   total?: number;
   etiquetaRepetir?: string;
@@ -42,10 +44,12 @@ export function MarcoPractica({
   onIniciar,
   onPausar,
   onReanudar,
+  onAnterior,
   onRepetir,
   onSaltar,
   onGelditu,
   onSiguiente,
+  puedeAnterior = false,
   hechos = 0,
   total = 0,
   etiquetaRepetir,
@@ -86,10 +90,12 @@ export function MarcoPractica({
           onIniciar={onIniciar}
           onPausar={onPausar}
           onReanudar={onReanudar}
+          onAnterior={onAnterior}
           onRepetir={onRepetir}
           onSaltar={onSaltar}
           onGelditu={onGelditu}
           onSiguiente={onSiguiente}
+          puedeAnterior={puedeAnterior}
           etiquetaRepetir={etiquetaRepetir}
           etiquetaSaltar={etiquetaSaltar}
           etiquetaTartea={etiquetaTartea}

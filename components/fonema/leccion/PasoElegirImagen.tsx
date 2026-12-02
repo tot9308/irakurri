@@ -122,7 +122,7 @@ export function PasoElegirImagen({
           data-testid="palabra-objetivo"
           className="font-lectura text-[clamp(2.2rem,7vw,4rem)] font-bold tracking-tight text-neutral-800"
         >
-          {formatearTexto(textoPalabra(ronda.objetivo), formato)}
+          {formatearTexto(textoPalabra(ronda.objetivo), formato, indice)}
         </p>
 
         <div className="flex flex-wrap justify-center gap-3">

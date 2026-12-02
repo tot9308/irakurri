@@ -1,7 +1,7 @@
 import { textoPalabra, type Palabra } from "@/lib/palabras";
 
 /**
- * Progresion didactica de la letra (8 pasos), en el orden acordado:
+ * Progresion didactica de la letra (10 pasos), en el orden acordado:
  * grafema -> sintesis de silaba -> palabra-ancla -> repetir silabas ->
  * discriminacion auditiva -> pseudopalabras -> lectura de palabras -> palabra-imagen.
  */
@@ -15,6 +15,7 @@ export const PASOS = [
   "pseudoElegir",
   "hitzak",
   "irudia",
+  "irudiaHitza",
 ] as const;
 
 export type PasoId = (typeof PASOS)[number];
@@ -29,6 +30,7 @@ export const ETIQUETAS: Record<PasoId, string> = {
   pseudoElegir: "Aukeratu pseudohitza",
   hitzak: "Irakurri hitzak",
   irudia: "Aukeratu irudia",
+  irudiaHitza: "Aukeratu hitza",
 };
 
 /** Nombres cortos para los botones del menu. */
@@ -42,6 +44,7 @@ export const ETIQUETAS_CORTAS: Record<PasoId, string> = {
   pseudoElegir: "Aukeratu pseudohitza",
   hitzak: "Irakurri",
   irudia: "Aukeratu irudia",
+  irudiaHitza: "Aukeratu hitza",
 };
 
 /** Mezcla determinista (misma semilla, mismo orden): testeable. */

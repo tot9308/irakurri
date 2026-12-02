@@ -5,11 +5,11 @@
 
 ## 1. Estado actual
 
-- **Modo invitado**: letra `m` completa (lección de 9 pasos + `Segida` + `Hitzak`).
+- **Modo invitado**: letra `m` completa (lección de 10 pasos + `Segida` + `Hitzak`).
 - **Vocales**: audio de `a, e, i, o, u` listo; sección `Bokalak`, con selector de formato de letra. Pendientes las grabaciones completas de las 20 palabras (ver `docs/AUDIO-VOCALES.md`); la cuarta de `i` es `ilargia`. La lista completa de grabación, con lo que ya existe y lo que falta, está en `docs/AUDIO-GRABACION.md`.
-- **Vista previa sin audio**: letras `t, k, l, b, p, d, n, f, g, r, rr, j` con dos ejercicios visuales (`Irakurri hitzak` y `Aukeratu irudia`). No marca progreso de la lección completa; las lecciones de 9 pasos se activan cuando exista el audio.
+- **Vista previa sin audio**: letras `t, k, l, b, p, d, n, f, g, r, rr, j` con dos ejercicios visuales (`Irakurri hitzak` y `Aukeratu irudia`). No marca progreso de la lección completa; las lecciones de 10 pasos se activan cuando exista el audio.
 - **Modo Gela**: no implementado. El esquema SQL (`supabase/migrations/0001_initial_schema.sql`) y las políticas RLS existen, pero **Supabase no está conectado** y `/login` todavía no existe.
-- **Tests**: 99 unitarios (Vitest) y 24 e2e (Playwright).
+- **Tests**: 100 unitarios (Vitest) y 24 e2e (Playwright).
 
 ## 2. Decisiones cerradas
 
@@ -23,11 +23,11 @@
 | Progreso en invitado | Anónimo en `localStorage`, clave versionada `irakurri:invitado:v1`. |
 | Orden fonológico | `m, k, t, l, b, p, d, n, f, g, r, rr, j, s, x, z, ts, tx, tz`. |
 | Vocales | Sección propia antes de la `m`; palabras grabadas completas, nunca concatenadas (ver `docs/AUDIO-VOCALES.md`). |
-| Alcance actual | La `m` sigue siendo la única lección completa. Las demás letras pueden tener **vista previa visual** (palabra + imagen) sin audio, pero no lección de 9 pasos hasta que existan sus grabaciones. |
+| Alcance actual | La `m` sigue siendo la única lección completa. Las demás letras pueden tener **vista previa visual** (palabra + imagen) sin audio, pero no lección de 10 pasos hasta que existan sus grabaciones. |
 
 ### Pedagogía de una letra
 
-Orden de la lección (9 pasos), con `Segida` como práctica tras las sílabas:
+Orden de la lección (10 pasos), con `Segida` como práctica tras las sílabas:
 
 1. **Grafema**: letra + sonido aislado + pizarra libre, como en `Bokalak`; se muestran **primero la mayúscula y después la minúscula**, sin selector. El orden del trazo lo enseña un adulto.
 2. **Silabak**: `m + a = ma` explícito, vocal a vocal. El audio suena **`m` → `a` → `ma`**, no solo la sílaba completa.
@@ -38,6 +38,7 @@ Orden de la lección (9 pasos), con `Segida` como práctica tras las sílabas:
 7. **Aukeratu pseudohitza**: suena una pseudopalabra y se elige cómo se escribe entre 4 opciones (6 rondas); avanza sola al acertar.
 8. **Irakurri hitzak**: palabra escrita + foto + audio; el niño lee en voz alta.
 9. **Aukeratu irudia**: palabra escrita + 3 fotos; elige la correcta; avanza sola al acertar.
+10. **Aukeratu hitza**: aparece una foto y se elige la palabra correcta entre 3 opciones; avanza sola al acertar.
 
 `Segida` (secuencia acumulativa) se practica **después del paso 2**, cuando ya se conocen las sílabas.
 
@@ -48,11 +49,12 @@ Reglas:
 - El niño puede repetir audio tantas veces como quiera.
 - Los pasos completados se guardan y la lección **retoma en el primer paso pendiente**.
 - El menú permite **entrar a cualquier paso** para repetirlo suelto.
-- **Resultado con estrellas** en los pasos con corrección (5, 7 y 9): 3 estrellas si todo bien, 2 si se acierta la mitad o más, 1 si menos de la mitad. Nunca se muestran notas numéricas ni rankings.
+- **Resultado con estrellas** en los pasos con corrección (5, 7, 9 y 10): 3 estrellas si todo bien, 2 si se acierta la mitad o más, 1 si menos de la mitad. Nunca se muestran notas numéricas ni rankings.
 - La pantalla de resultado ofrece `Hurrengo ariketa` y `Menua`; en el último paso, `Berriz hasi` y `Menua`.
 - Al terminar `Segida`, `Hurrengo ariketa` continúa en el paso 3 (`Errepikatu`).
 - En el constructor `Hitzak`, la palabra objetivo **suena sola al entrar y al cambiar de palabra** (1,5 s de margen), siempre con la **grabación real**; si el niño ya ha tocado una sílaba, no se pisa su audio.
 - Los pasos **Errepikatu**, **Hitza** y **Entzun pseudohitzak** usan el reproductor de `Segida`: play/pausa, stop, repetir, saltar y velocidad (la velocidad solo cambia la pausa entre audios). El avance es **automático**; `Hurrengo ariketa` se habilita al completar la secuencia.
+- En esas prácticas, `Errepikatu` reinicia **toda la serie** desde el primer elemento, no solo el último; `Aurrekoa` retrocede un elemento de la serie.
 - En `Errepikatu` no hay cajas azules: la sílaba activa **crece** y se colorea; las demás quedan neutras. La fase 2 usa una mezcla determinista de las mismas 5 sílabas. Entre la fase ordenada y la desordenada **se detiene** y espera a que el adulto pulse `Jarraitu`; no encadena sola.
 - En `Hitza` y `Entzun pseudohitzak` solo se muestra el elemento que suena; al terminar, aparece el siguiente.
 - En `Errepikatu`, `Hitza` y `Entzun pseudohitzak`, la velocidad **1x** se ha calibrado para que suene como antes sonaba **0,75x**. La velocidad sigue cambiando solo la pausa, nunca el audio.
@@ -67,10 +69,10 @@ Estructura elegida (**opción C, por dificultad**), con todos los botones visibl
 |---|---|---|
 | **1 · Hasi** | azul | Grafema · Silabak · **Segida** · Errepikatu · Hitza |
 | **2 · Finkatu** | ámbar | Entzun eta aukeratu · Entzun pseudohitzak · Aukeratu pseudohitza |
-| **3 · Erabili** | verde | Irakurri hitzak · Aukeratu irudia · **Hitzak** (constructor) |
+| **3 · Erabili** | verde | Irakurri hitzak · Aukeratu irudia · **Aukeratu hitza** · **Hitzak** (constructor) |
 
-- Los pasos conservan su **numeración global 1..9** (Hasi 1-4, Finkatu 5-7, Erabili 8-9).
-- La cabecera muestra el total `n/8 ikasita`; cada etapa muestra su propio `n/m`.
+- Los pasos conservan su **numeración global 1..10** (Hasi 1-4, Finkatu 5-7, Erabili 8-10).
+- La cabecera muestra el total `n/10 ikasita`; cada etapa muestra su propio `n/m`.
 - El paso `Hitza` (singular) no debe confundirse con el nivel `Hitzak` (plural).
 - La estructura vive en `lib/leccion/etapas.ts` (datos + helpers testeables).
 
@@ -101,7 +103,7 @@ Sección `Bokalak`, antes de la `m`, con cuatro actividades:
 - Las actividades 2 y 4 se habilitan cuando existen las **20 grabaciones completas** de palabras en `public/audio/v2/palabras/`. Hasta entonces aparecen deshabilitadas con `Grabazioak falta dira`.
 - En la pizarra se ve el glifo en gris para repasar; no se muestran flechas, números ni animación. La nota `Heldu batek lagundu dezake trazoa egiten` recuerda que el orden lo puede enseñar un adulto.
 - **La visualización automática del orden de trazo queda pospuesta.** Edelfontmed es una fuente de lectura con rabitos y espirales; extraer el orden del esqueleto no da un orden pedagógico fiable. Cuando se retome, habrá que usar tarjetas revisadas por un docente, un vídeo real o una fuente de trazo específica, no el esqueleto del glifo.
-- **Formato de lectura** en `Bokalak` y en la lección de consonantes: `Minuskula`, `Maiuskula` y `Nahasia`, persistido en `localStorage` con la clave `irakurri:formato:v1`. Por defecto se usa **`Nahasia`**. En `Nahasia` se alternan mayúsculas y minúsculas **por letra** (la primera letra en minúscula), sin contar espacios ni signos; en listas de opciones se puede desplazar la alternancia con una semilla. La actividad 1 de `Bokalak` muestra mayúscula y minúscula seguidas, sin selector propio.
+- **Formato de lectura** en `Bokalak` y en la lección de consonantes: `Minuskula`, `Maiuskula` y `Nahasia`, persistido en `localStorage` con la clave `irakurri:formato:v1`. Por defecto se usa **`Nahasia`**. En `Nahasia` se alternan **palabras completas**, no letras dentro de una palabra (`ma ME mi MO`, no `mU`); en listas de opciones se puede desplazar la alternancia con una semilla. La actividad 1 de `Bokalak` muestra mayúscula y minúscula seguidas, sin selector propio.
 - Ninguna palabra de vocales se genera ni se monta con sílabas.
 - Palabras: `atea, arraina, armiarma, astoa`; `elefantea, erlea, etxea, eskua`; `igela, iglu, izarra, ilargia`; `oilarra, otsoa, ogia, oina`; `untxia, urdina, ura, usoa`.
 - Anclas de la actividad 2: `atea`, `elefantea`, `igela`, `oilarra`, `untxia`.
@@ -112,7 +114,7 @@ Mientras no existan las grabaciones, las letras sin audio tienen una vista previ
 
 - En `/invitado`, sección `Irudia eta hitza · Audioa gabe`, con las letras que tienen **al menos 3 palabras con foto**.
 - Dos ejercicios: `Irakurri hitzak` (palabra + imagen, sin botón `Entzun`) y `Aukeratu irudia` (palabra escrita → elegir entre 3 fotos).
-- No se marcan pasos de la lección completa ni se escribe en `localStorage`; al llegar el audio, la lección de 9 pasos se activa sin tocar estos datos.
+- No se marcan pasos de la lección completa ni se escribe en `localStorage`; al llegar el audio, la lección de 10 pasos se activa sin tocar estos datos.
 - `Palabra.imagenKey` marca que la foto existe en `public/img/v1/palabras`. `palabrasConImagen(fonema)` y `fonemasConImagen()` son la base de esta vista.
 - Actualmente hay 93 palabras con `imagenKey` real. Quedan sin foto `bikotea`, `jarabea` y `polita`; no se ofrecen en la vista visual.
 - La lección completa sigue usando exclusivamente `palabrasConAudio(fonema)`.
@@ -196,14 +198,14 @@ Mientras no existan las grabaciones, las letras sin audio tienen una vista previ
 | 11 | Futuro | Kinestemas (gestos asociados a fonemas), después de cerrar las vocales | Equipo |
 | 12 | Contenido | Grabar una vez cada palabra de `docs/VOCABULARIO.md` en `public/audio/v2/palabras/{id}.mp3`. Faltan las fotos de `bikotea`, `jarabea` y `polita` | Equipo |
 | 13 | Contenido | Concretar los grupos de repaso `mtk`, `lbp` y `dnf`, y decidir qué palabras van al constructor | Equipo |
-| 14 | Producto | Sustituir la vista previa visual por la lección completa de 9 pasos cuando exista el audio de cada letra | Equipo |
+| 14 | Producto | Sustituir la vista previa visual por la lección completa de 10 pasos cuando exista el audio de cada letra | Equipo |
 
 ## 5. Fases
 
 | Fase | Contenido | Estado |
 |---|---|---|
 | **F0** | Esqueleto, catálogo, modo invitado con la `m`, audio estático, tests base | Hecho |
-| **F1 (actual)** | Refinar la `m`: lección de 9 pasos, menú por etapas, audio de calidad, vocabulario validado | En curso |
+| **F1 (actual)** | Refinar la `m`: lección de 10 pasos, menú por etapas, audio de calidad, vocabulario validado | En curso |
 | **F1.5** | Sección de **vocales** previa a la `m` (`Bokalak`) | En curso |
 | **F2** | Escalar a `k, t, l, b, p, d, n, f, g, r, rr, j, s, x, z, ts, tx, tz`. Ya hay **vista previa visual** para las letras con fotos; faltan audios, pseudopalabras y la lección completa | En curso |
 | **F3** | Modo **Gela**: Supabase, auth del adulto, alumnos, progreso en base de datos | Pendiente |

@@ -146,16 +146,19 @@ export function useSecuencia(fonema: string) {
   }, []);
 
   const repetir = useCallback(() => {
-    if (fase === "inactivo" || silabas.length === 0) {
-      setIndice(0);
-      setFase("presentando");
-      return;
-    }
-    // Repite la silaba actual (en "completado", la ultima) sin alterar el orden.
-    setPulso((p) => ({ posicion: indice, veces: p.veces + 1 }));
+    if (silabas.length === 0) return;
+    setIndice(0);
     setIntento((n) => n + 1);
     setFase("presentando");
-  }, [fase, indice, silabas.length]);
+  }, [silabas.length]);
+
+  const anterior = useCallback(() => {
+    if (fase === "inactivo") return;
+    setFase("presentando");
+    setIndice((actual) => Math.max(0, actual - 1));
+  }, [fase]);
+
+  const puedeAnterior = fase !== "inactivo" && indice > 0;
 
   const saltar = useCallback(() => {
     if (fase === "inactivo" || fase === "completado") return;
@@ -205,6 +208,8 @@ export function useSecuencia(fonema: string) {
     pausar,
     reanudar,
     repetir,
+    anterior,
+    puedeAnterior,
     saltar,
     detener,
     reproducirSilaba,

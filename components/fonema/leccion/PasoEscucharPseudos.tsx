@@ -58,10 +58,12 @@ export function PasoEscucharPseudos({ fonema, formato, onSiguiente }: PasoEscuch
       onIniciar={reproductor.iniciar}
       onPausar={reproductor.pausar}
       onReanudar={reproductor.reanudar}
+      onAnterior={reproductor.anterior}
       onRepetir={reproductor.repetir}
       onSaltar={reproductor.saltar}
       onGelditu={reproductor.detener}
       onSiguiente={onSiguiente}
+      puedeAnterior={reproductor.puedeAnterior}
       hechos={hechos}
       total={PSEUDOPALABRAS.length}
       etiquetaRepetir="pseudohitza"
@@ -73,7 +75,7 @@ export function PasoEscucharPseudos({ fonema, formato, onSiguiente }: PasoEscuch
           key={actual}
           className="trazo-entrada font-lectura text-[clamp(3rem,10vw,6rem)] font-bold tracking-tight text-neutral-800"
         >
-          {formatearTexto(actual, formato)}
+          {formatearTexto(actual, formato, reproductor.indice)}
         </p>
         {reproductor.fase === "inactivo" && (
           <p className="text-sm text-neutral-500">Sakatu Hasi entzuteko.</p>

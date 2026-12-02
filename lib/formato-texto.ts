@@ -1,6 +1,7 @@
 /**
  * Formato de presentacion del texto de lectura.
- * `nahasia` alterna mayusculas y minusculas por letra, de forma determinista.
+ * `nahasia` alterna palabras completas, no letras dentro de una palabra:
+ * `ma ME mi MO` si; `mU` no.
  */
 
 export type FormatoTexto = "minuskula" | "maiuskula" | "nahasia";
@@ -23,7 +24,7 @@ export function esFormatoTexto(valor: unknown): valor is FormatoTexto {
 
 /**
  * Aplica el formato a un texto.
- * - En `nahasia`, la primera letra es minuscula y despues alterna.
+ * - En `nahasia`, la primera palabra es minuscula y despues alterna por palabra.
  * - Los espacios, guiones y signos no cuentan para la alternancia.
  * - `semilla` permite desfasar la alternancia en listas de opciones.
  */
@@ -35,15 +36,16 @@ export function formatearTexto(
   if (formato === "minuskula") return texto.toLocaleLowerCase("eu");
   if (formato === "maiuskula") return texto.toLocaleUpperCase("eu");
 
-  let posicionLetra = 0;
-  return Array.from(texto)
-    .map((caracter) => {
-      if (!/\p{L}/u.test(caracter)) return caracter;
-      const mayuscula = (posicionLetra + semilla) % 2 === 1;
-      posicionLetra += 1;
+  let posicionPalabra = 0;
+  return texto
+    .split(/(\p{L}+)/u)
+    .map((parte) => {
+      if (!/\p{L}/u.test(parte)) return parte;
+      const mayuscula = (posicionPalabra + semilla) % 2 === 1;
+      posicionPalabra += 1;
       return mayuscula
-        ? caracter.toLocaleUpperCase("eu")
-        : caracter.toLocaleLowerCase("eu");
+        ? parte.toLocaleUpperCase("eu")
+        : parte.toLocaleLowerCase("eu");
     })
     .join("");
 }

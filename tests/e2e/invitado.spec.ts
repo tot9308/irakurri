@@ -405,9 +405,24 @@ test("lectura y eleccion de imagen cierran la leccion", async ({ page }) => {
 
   await expect(page.getByLabel("3 izar")).toBeVisible();
 
+  await page.getByRole("button", { name: "Hurrengo ariketa" }).click();
+  await expect(page.getByText("10 · Aukeratu hitza")).toBeVisible();
+
+  for (let i = 0; i < 6; i += 1) {
+    const palabra = await page
+      .getByTestId("imagen-objetivo")
+      .getAttribute("data-palabra");
+    expect(palabra).toBeTruthy();
+    await page.getByRole("button", { name: `Hitza ${palabra}` }).click();
+    await expect(page.getByText("Oso ondo!")).toBeVisible();
+    await page.waitForTimeout(1100);
+  }
+
+  await expect(page.getByLabel("3 izar")).toBeVisible();
+
   await page.getByRole("button", { name: "Menua" }).click();
   await expect(page.getByText("Aukeratu ariketa")).toBeVisible();
-  await expect(page.getByText("9/9")).toBeVisible();
+  await expect(page.getByText("10/10")).toBeVisible();
 });
 
 test("un fallo en la eleccion de imagen da dos estrellas", async ({ page }) => {

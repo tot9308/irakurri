@@ -130,15 +130,20 @@ export function useReproductorPractica<T>({
   const repetir = useCallback(() => {
     corteRef.current = false;
     setEnCorte(false);
-    if (fase === "inactivo") {
-      setIndice(0);
-      setIntento(0);
-      setFase("presentando");
-      return;
-    }
+    setIndice(0);
     setIntento((n) => n + 1);
     setFase("presentando");
+  }, []);
+
+  const anterior = useCallback(() => {
+    if (fase === "inactivo") return;
+    corteRef.current = false;
+    setEnCorte(false);
+    setIndice((actual) => Math.max(0, actual - 1));
+    setFase("presentando");
   }, [fase]);
+
+  const puedeAnterior = fase !== "inactivo" && indice > 0;
 
   const saltar = useCallback(() => {
     if (fase === "inactivo" || fase === "completado") return;
@@ -170,6 +175,8 @@ export function useReproductorPractica<T>({
     pausar,
     reanudar,
     repetir,
+    anterior,
+    puedeAnterior,
     saltar,
     detener,
   };

@@ -86,10 +86,12 @@ export function PasoAnclas({ fonema, silabas, palabras, formato, onSiguiente }: 
       onIniciar={reproductor.iniciar}
       onPausar={reproductor.pausar}
       onReanudar={reproductor.reanudar}
+      onAnterior={reproductor.anterior}
       onRepetir={reproductor.repetir}
       onSaltar={reproductor.saltar}
       onGelditu={reproductor.detener}
       onSiguiente={onSiguiente}
+      puedeAnterior={reproductor.puedeAnterior}
       hechos={hechos}
       total={anclas.length}
       etiquetaRepetir="hitza"
@@ -104,7 +106,7 @@ export function PasoAnclas({ fonema, silabas, palabras, formato, onSiguiente }: 
           key={actual.palabra.id}
           className="trazo-entrada font-lectura text-[clamp(2.5rem,8vw,4.5rem)] font-bold leading-none text-neutral-800"
         >
-          {formatearTexto(textoPalabra(actual.palabra), formato)}
+          {formatearTexto(textoPalabra(actual.palabra), formato, reproductor.indice)}
         </p>
         <button
           type="button"

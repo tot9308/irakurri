@@ -125,7 +125,7 @@ export function PasoEscucharElegir({
         </button>
 
         <div className="grid grid-cols-3 gap-2 sm:grid-cols-5 sm:gap-3">
-          {opciones.map((silaba) => {
+          {opciones.map((silaba, posicion) => {
             const estado =
               elegida === silaba ? (acierto ? "correcta" : "incorrecta") : "neutra";
             return (
@@ -142,7 +142,7 @@ export function PasoEscucharElegir({
                       : "border-neutral-300 bg-white text-neutral-800"
                 }`}
               >
-                {formatearTexto(silaba, formato)}
+                {formatearTexto(silaba, formato, posicion)}
               </button>
             );
           })}

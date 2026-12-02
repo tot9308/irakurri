@@ -67,10 +67,12 @@ export function PasoRepetir({ fonema, silabas, formato, onSiguiente }: PasoRepet
       onIniciar={reproductor.iniciar}
       onPausar={reproductor.pausar}
       onReanudar={reproductor.reanudar}
+      onAnterior={reproductor.anterior}
       onRepetir={reproductor.repetir}
       onSaltar={reproductor.saltar}
       onGelditu={reproductor.detener}
       onSiguiente={onSiguiente}
+      puedeAnterior={reproductor.puedeAnterior}
       hechos={reproductor.fase === "inactivo" ? 0 : enSegunda ? 2 : 1}
       total={2}
     >
@@ -79,7 +81,7 @@ export function PasoRepetir({ fonema, silabas, formato, onSiguiente }: PasoRepet
           {enSegunda ? "2 · Nahastuta" : "1 · Ordenean"}
         </p>
         <div className="flex w-full max-w-3xl flex-wrap justify-center">
-          {visibles.map((s) => (
+          {visibles.map((s, posicion) => (
             <div key={s} className="flex w-[30%] items-center justify-center sm:w-[19%]">
               <button
                 type="button"
@@ -89,7 +91,7 @@ export function PasoRepetir({ fonema, silabas, formato, onSiguiente }: PasoRepet
                   activa === s ? "scale-150 text-primary-700" : "scale-100 text-neutral-700"
                 }`}
               >
-                {formatearTexto(s, formato)}
+                {formatearTexto(s, formato, posicion)}
               </button>
             </div>
           ))}

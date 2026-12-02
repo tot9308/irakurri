@@ -70,10 +70,12 @@ export function PasoRepetirVocalPalabra({
       onIniciar={reproductor.iniciar}
       onPausar={reproductor.pausar}
       onReanudar={reproductor.reanudar}
+      onAnterior={reproductor.anterior}
       onRepetir={reproductor.repetir}
       onSaltar={reproductor.saltar}
       onGelditu={reproductor.detener}
       onSiguiente={onSiguiente}
+      puedeAnterior={reproductor.puedeAnterior}
       hechos={hechos}
       total={palabras.length}
       etiquetaRepetir="bikotea"

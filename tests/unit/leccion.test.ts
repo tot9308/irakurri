@@ -29,6 +29,7 @@ describe("leccion de la letra", () => {
       "pseudoElegir",
       "hitzak",
       "irudia",
+      "irudiaHitza",
     ]);
   });
 

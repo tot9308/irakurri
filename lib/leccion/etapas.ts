@@ -50,6 +50,7 @@ export const ETAPAS: readonly Etapa[] = [
     items: [
       { tipo: "paso", paso: "hitzak" },
       { tipo: "paso", paso: "irudia" },
+      { tipo: "paso", paso: "irudiaHitza" },
       { tipo: "practica", practica: "hitzak" },
     ],
   },
@@ -68,7 +69,7 @@ export function etapaDePaso(paso: PasoId): EtapaId | undefined {
   )?.id;
 }
 
-/** Numero global del paso (1..9), para mostrarlo y para los aria-label. */
+/** Numero global del paso (1..10), para mostrarlo y para los aria-label. */
 export function indiceGlobal(paso: PasoId): number {
   return PASOS.indexOf(paso) + 1;
 }

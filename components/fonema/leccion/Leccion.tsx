@@ -10,6 +10,7 @@ import { palabrasConAudio } from "@/lib/palabras";
 import { marcarPasoCompletado, pasosDeFonema } from "@/lib/progreso";
 import { PasoAnclas } from "./PasoAnclas";
 import { PasoElegirImagen } from "./PasoElegirImagen";
+import { PasoElegirPalabra } from "./PasoElegirPalabra";
 import { PasoElegirPseudohitza } from "./PasoElegirPseudohitza";
 import { PasoEscucharElegir } from "./PasoEscucharElegir";
 import { PasoEscucharPseudos } from "./PasoEscucharPseudos";
@@ -24,7 +25,7 @@ interface LeccionProps {
   pasoInicial?: PasoId;
 }
 
-/** Progresion completa de la letra en 8 pasos, con progreso persistente. */
+/** Progresion completa de la letra en 10 pasos, con progreso persistente. */
 export function Leccion({ fonema, onAtras, pasoInicial }: LeccionProps) {
   const silabas = useMemo(() => {
     const items = itemsByPhoneme(fonema).filter((item) => item.type === "syllable");
@@ -188,6 +189,16 @@ export function Leccion({ fonema, onAtras, pasoInicial }: LeccionProps) {
             )}
             {paso === "irudia" && (
               <PasoElegirImagen
+                palabras={palabras}
+                esUltimo={esUltimo}
+                formato={formato}
+                onSiguiente={completar}
+                onMenu={salir}
+                onRepetir={repetirLeccion}
+              />
+            )}
+            {paso === "irudiaHitza" && (
+              <PasoElegirPalabra
                 palabras={palabras}
                 esUltimo={esUltimo}
                 formato={formato}

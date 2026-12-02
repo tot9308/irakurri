@@ -80,7 +80,7 @@ export function PasoHitzak({
         </div>
         <div className="flex flex-col items-center gap-3">
           <p className="font-lectura text-[clamp(2rem,6vw,3.5rem)] font-bold tracking-tight text-neutral-800">
-            {formatearTexto(textoPalabra(palabra), formato)}
+            {formatearTexto(textoPalabra(palabra), formato, indice)}
           </p>
           {!soloVisual && (
             <Button variant="secondary" onClick={() => void reproducirPalabra(proveedor, palabra)}>

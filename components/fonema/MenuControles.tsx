@@ -3,6 +3,7 @@
 import * as React from "react";
 import { Button } from "@/components/ui/Button";
 import {
+  IconoAtras,
   IconoAvanzar,
   IconoParar,
   IconoPausa,
@@ -19,10 +20,12 @@ interface MenuControlesProps {
   onIniciar: () => void;
   onPausar: () => void;
   onReanudar: () => void;
+  onAnterior: () => void;
   onRepetir: () => void;
   onSaltar: () => void;
   onGelditu: () => void;
   onSiguiente: () => void;
+  puedeAnterior?: boolean;
   /** Sustantivo para las etiquetas accesibles (silaba, hitza, pseudohitza...). */
   etiquetaRepetir?: string;
   etiquetaSaltar?: string;
@@ -78,10 +81,12 @@ export function MenuControles({
   onIniciar,
   onPausar,
   onReanudar,
+  onAnterior,
   onRepetir,
   onSaltar,
   onGelditu,
   onSiguiente,
+  puedeAnterior = false,
   etiquetaRepetir = "silaba",
   etiquetaSaltar = "silabara",
   etiquetaTartea = "Silaben arteko tartea",
@@ -100,7 +105,16 @@ export function MenuControles({
         etiquetaTartea={etiquetaTartea}
       />
 
-      <section className="grid grid-cols-4 gap-2 lg:grid-cols-2">
+      <section className="grid grid-cols-3 gap-2 lg:grid-cols-2">
+        <AccionBoton
+          etiqueta="Aurrekoa"
+          ariaLabel={`Aurreko ${etiquetaRepetir}`}
+          onClick={onAnterior}
+          disabled={!puedeAnterior}
+        >
+          <IconoAtras className="h-8 w-8" />
+        </AccionBoton>
+
         {enMarcha || pausado ? (
           <AccionBoton
             etiqueta={pausado ? "Jarraitu" : "Pausatu"}

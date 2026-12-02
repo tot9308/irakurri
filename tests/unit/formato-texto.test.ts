@@ -15,10 +15,17 @@ describe("formato del texto", () => {
     expect(formatearTexto("aTeA", "maiuskula")).toBe("ATEA");
   });
 
-  it("en nahasia alterna solo las letras y respeta espacios y signos", () => {
+  it("en nahasia alterna palabras completas y respeta espacios y signos", () => {
     expect(formatearTexto("a e i o u", "nahasia")).toBe("a E i O u");
-    expect(formatearTexto("atea", "nahasia")).toBe("aTeA");
+    expect(formatearTexto("ma me mi mo mu", "nahasia")).toBe("ma ME mi MO mu");
+    expect(formatearTexto("atea", "nahasia")).toBe("atea");
+    expect(formatearTexto("atea", "nahasia", 1)).toBe("ATEA");
     expect(formatearTexto("a-b", "nahasia")).toBe("a-B");
+  });
+
+  it("no alterna letras dentro de una misma palabra", () => {
+    expect(formatearTexto("mamua", "nahasia")).toBe("mamua");
+    expect(formatearTexto("mamua", "nahasia", 1)).toBe("MAMUA");
   });
 
   it("la semilla desplaza la alternancia en listas de opciones", () => {
