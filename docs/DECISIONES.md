@@ -130,6 +130,7 @@ Mientras no existan las grabaciones, las letras sin audio tienen una vista previ
 | Palabras nuevas | `public/audio/v2/palabras/{palabra}.mp3` | **una sola grabación compartida** por palabra, aunque aparezca en varias lecciones |
 | Pseudopalabras | `public/audio/v2/pseudohitzak/{pseudopalabra}.mp3` | grabación completa o TTS pregenerado; normalizado |
 | Fotos | `public/img/v1/palabras/{palabra}.png` | también se aceptan webp/jpg/jpeg/svg |
+| Articulemas | `public/img/v1/articulemas/{fonema}.webp` | una imagen por sonido; `m` + `a` reutiliza `m` y `a` |
 | Manifest | `lib/audio-provider/manifest.ts` | duraciones reales medidas con `ffprobe` |
 | Verificación | `npm run audio:check` | claves ↔ archivos, duración, silencios, formato |
 | Lista de grabación | `docs/AUDIO-GRABACION.md` | inventario completo de fonemas, sílabas, pseudopalabras y palabras, con estado actual |
