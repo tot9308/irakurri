@@ -6,8 +6,7 @@ import { itemsByPhoneme } from "@/lib/catalog";
 import { formatearTexto, guardarFormatoTexto, leerFormatoTexto, type FormatoTexto } from "@/lib/formato-texto";
 import { construirSecuencia } from "@/lib/fonema/secuencia";
 import { PASOS, type PasoId } from "@/lib/leccion/pasos";
-import { palabraUsaSoloFonemasTrabajados } from "@/lib/fonologia";
-import { palabrasConAudio, textoPalabra } from "@/lib/palabras";
+import { palabrasConAudioPermitidas } from "@/lib/palabras";
 import { marcarPasoCompletado, pasosDeFonema } from "@/lib/progreso";
 import { PasoAnclas } from "./PasoAnclas";
 import { PasoElegirImagen } from "./PasoElegirImagen";
@@ -36,13 +35,10 @@ export function Leccion({ fonema, onAtras, pasoInicial }: LeccionProps) {
     );
   }, [fonema]);
 
-  const palabras = useMemo(() => palabrasConAudio(fonema), [fonema]);
+  const palabras = useMemo(() => palabrasConAudioPermitidas(fonema), [fonema]);
   const palabrasElegir = useMemo(
-    () =>
-      palabras.filter((palabra) =>
-        palabraUsaSoloFonemasTrabajados(textoPalabra(palabra), fonema)
-      ),
-    [palabras, fonema]
+    () => palabras.filter((palabra) => palabra.imagenKey !== undefined),
+    [palabras]
   );
 
   const [paso, setPaso] = useState<PasoId>("grafema");

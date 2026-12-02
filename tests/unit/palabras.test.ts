@@ -5,6 +5,7 @@ import {
   claveAudioPalabra,
   fonemasConImagen,
   palabrasConAudio,
+  palabrasConAudioPermitidas,
   palabrasConImagen,
   palabrasConImagenPermitidas,
   palabrasDeFonema,
@@ -99,6 +100,17 @@ describe("palabras", () => {
     expect(palabrasConImagen("r").map((p) => p.id)).toContain("haragia");
     expect(palabrasConImagen("b").map((p) => p.id)).not.toContain("bikotea");
     expect(palabrasConImagen("p").map((p) => p.id)).not.toContain("polita");
+  });
+
+  it("filtra las palabras de audio antes de ofrecerlas en los ejercicios", () => {
+    expect(palabrasConAudioPermitidas("m").map((p) => p.id)).toEqual([
+      "mamua",
+      "umea",
+      "mimo",
+      "ama",
+      "amama",
+      "momia",
+    ]);
   });
 
   it("filtra las palabras segun los fonemas ya trabajados", () => {

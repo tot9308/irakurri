@@ -169,6 +169,17 @@ export function palabrasConAudio(fonema: string): Palabra[] {
 }
 
 /**
+ * Palabras con audio que solo usan fonemas ya trabajados hasta `fonema`.
+ * Es la lista que deben usar todos los ejercicios de lectura, no solo
+ * `Aukeratu hitza`.
+ */
+export function palabrasConAudioPermitidas(fonema: string): Palabra[] {
+  return palabrasConAudio(fonema).filter((palabra) =>
+    palabraUsaSoloFonemasTrabajados(textoPalabra(palabra), fonema)
+  );
+}
+
+/**
  * Palabras con foto real en public/img/v1/palabras. No exige audio:
  * es la base de la vista previa "Irudia eta hitza".
  */
@@ -197,10 +208,8 @@ export function fonemasConImagen(): string[] {
  * y todas sus silabas (cada ficha del banco suena al colocarla).
  */
 export function palabrasParaConstruir(fonema: string): Palabra[] {
-  return palabrasDeFonema(fonema).filter(
-    (palabra) =>
-      claveAudioPalabra(palabra) in DURACIONES_MS &&
-      palabra.silabas.every((silaba) => claveSilaba(palabra.fonema, silaba) in DURACIONES_MS)
+  return palabrasConAudioPermitidas(fonema).filter(
+    (palabra) => palabra.silabas.every((silaba) => claveSilaba(palabra.fonema, silaba) in DURACIONES_MS)
   );
 }
 

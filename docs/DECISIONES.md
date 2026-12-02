@@ -8,9 +8,9 @@
 - **Modo invitado**: letra `m` completa (lección de 10 pasos + `Segida` + `Hitzak`).
 - **Vocales**: audio de `a, e, i, o, u` listo; sección `Bokalak`, con selector de formato de letra. Pendientes las grabaciones completas de las 20 palabras (ver `docs/AUDIO-VOCALES.md`); la cuarta de `i` es `ilargia`. La lista completa de grabación, con lo que ya existe y lo que falta, está en `docs/AUDIO-GRABACION.md`.
 - **Inbertsak**: módulo visual de sílabas inversas para `n`, `l`, `r` y `s`, con presentación, discriminación auditiva preparada e imagen + palabra. La discriminación queda pendiente de las grabaciones humanas; el ejercicio de imagen de `l` queda pendiente de vocabulario con imagen.
-- **Vista previa sin audio**: letras `t, k, l, b, p, d, n, f, g, r, rr, j` con tres ejercicios visuales (`Irakurri hitzak`, `Aukeratu irudia` y `Aukeratu hitza`). `Aukeratu hitza` solo usa palabras cuyos grafemas ya se han trabajado en la progresión; si una letra no tiene al menos 3 palabras válidas, la tarjeta queda deshabilitada. No marca progreso de la lección completa; las lecciones de 10 pasos se activan cuando exista el audio.
+- **Vista previa sin audio**: letras `t, k, l, b, p, d, n, f, g, r, rr, j` con tres ejercicios visuales (`Irakurri hitzak`, `Aukeratu irudia` y `Aukeratu hitza`). **Todos** los ejercicios de palabras filtran el vocabulario: solo usan palabras cuyos grafemas ya se han trabajado en la progresión. La presentación de la letra y los articulemas no pasan por ese filtro. No marca progreso de la lección completa; las lecciones de 10 pasos se activan cuando exista el audio.
 - **Modo Gela**: no implementado. El esquema SQL (`supabase/migrations/0001_initial_schema.sql`) y las políticas RLS existen, pero **Supabase no está conectado** y `/login` todavía no existe.
-- **Tests**: 114 unitarios (Vitest) y 26 e2e (Playwright).
+- **Tests**: 115 unitarios (Vitest) y 26 e2e (Playwright).
 
 ## 2. Decisiones cerradas
 
@@ -54,6 +54,7 @@ Reglas:
 - La pantalla de resultado ofrece `Hurrengo ariketa` y `Menua`; en el último paso, `Berriz hasi` y `Menua`.
 - Al terminar `Segida`, `Hurrengo ariketa` continúa en el paso 3 (`Errepikatu`).
 - En el constructor `Hitzak`, la palabra objetivo **suena sola al entrar y al cambiar de palabra** (1,5 s de margen), siempre con la **grabación real**; si el niño ya ha tocado una sílaba, no se pisa su audio.
+- **Vocabulario por progresión:** todos los ejercicios de palabras usan solo grafemas ya trabajados; la presentación de la letra y los articulemas son la excepción.
 - Los pasos **Errepikatu**, **Hitza** y **Entzun pseudohitzak** usan el reproductor de `Segida`: play/pausa, stop, repetir, saltar y velocidad (la velocidad solo cambia la pausa entre audios). El avance es **automático**; `Hurrengo ariketa` se habilita al completar la secuencia.
 - En esas prácticas, `Errepikatu` reinicia **toda la serie** desde el primer elemento, no solo el último; `Aurrekoa` retrocede un elemento de la serie.
 - En `Errepikatu` no hay cajas azules: la sílaba activa **crece** y se colorea; las demás quedan neutras. La fase 2 usa una mezcla determinista de las mismas 5 sílabas. Entre la fase ordenada y la desordenada **se detiene** y espera a que el adulto pulse `Jarraitu`; no encadena sola.

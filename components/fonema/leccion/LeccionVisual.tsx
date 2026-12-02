@@ -5,7 +5,7 @@ import { Articulema } from "@/components/fonema/Articulema";
 import { Button } from "@/components/ui/Button";
 import { IconoImagen } from "@/components/ui/Iconos";
 import { tieneInversas } from "@/lib/inversas";
-import { palabrasConImagen, palabrasConImagenPermitidas } from "@/lib/palabras";
+import { palabrasConImagenPermitidas } from "@/lib/palabras";
 import { PasoElegirImagen } from "./PasoElegirImagen";
 import { PasoElegirPalabra } from "./PasoElegirPalabra";
 import { PasoHitzak } from "./PasoHitzak";
@@ -23,12 +23,11 @@ type Vista = "menu" | "hitzak" | "irudia" | "irudiaHitza";
  * No marca pasos de la leccion completa ni escribe en el progreso.
  */
 export function LeccionVisual({ fonema, onAtras, onInversas }: LeccionVisualProps) {
-  const palabras = useMemo(() => palabrasConImagen(fonema), [fonema]);
-  const palabrasPermitidas = useMemo(
+  const palabras = useMemo(
     () => palabrasConImagenPermitidas(fonema),
     [fonema]
   );
-  const puedeElegirPalabra = palabrasPermitidas.length >= 3;
+  const puedeElegirPalabra = palabras.length >= 3;
   const [vista, setVista] = useState<Vista>("menu");
 
   const volver = () => setVista("menu");
@@ -113,7 +112,7 @@ export function LeccionVisual({ fonema, onAtras, onInversas }: LeccionVisualProp
                 </span>
                 <span className="text-[11px] font-semibold text-neutral-500">
                   {puedeElegirPalabra
-                    ? `${palabrasPermitidas.length} hitz: irudia eta 3 aukera`
+                    ? `${palabras.length} hitz: irudia eta 3 aukera`
                     : "Hitzak falta dira oraindik"}
                 </span>
               </button>
@@ -164,7 +163,7 @@ export function LeccionVisual({ fonema, onAtras, onInversas }: LeccionVisualProp
 
         {vista === "irudiaHitza" && (
           <PasoElegirPalabra
-            palabras={palabrasPermitidas}
+            palabras={palabras}
             formato="minuskula"
             soloVisual
             esUltimo
