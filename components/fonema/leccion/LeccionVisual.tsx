@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { Articulema } from "@/components/fonema/Articulema";
 import { Button } from "@/components/ui/Button";
 import { IconoImagen } from "@/components/ui/Iconos";
+import { tieneInversas } from "@/lib/inversas";
 import { palabrasConImagen } from "@/lib/palabras";
 import { PasoElegirImagen } from "./PasoElegirImagen";
 import { PasoHitzak } from "./PasoHitzak";
@@ -11,6 +12,7 @@ import { PasoHitzak } from "./PasoHitzak";
 interface LeccionVisualProps {
   fonema: string;
   onAtras: () => void;
+  onInversas?: () => void;
 }
 
 type Vista = "menu" | "hitzak" | "irudia";
@@ -19,7 +21,7 @@ type Vista = "menu" | "hitzak" | "irudia";
  * Vista previa sin audio: solo palabra + imagen.
  * No marca pasos de la leccion completa ni escribe en el progreso.
  */
-export function LeccionVisual({ fonema, onAtras }: LeccionVisualProps) {
+export function LeccionVisual({ fonema, onAtras, onInversas }: LeccionVisualProps) {
   const palabras = useMemo(() => palabrasConImagen(fonema), [fonema]);
   const [vista, setVista] = useState<Vista>("menu");
 
@@ -92,6 +94,24 @@ export function LeccionVisual({ fonema, onAtras }: LeccionVisualProps) {
                 </span>
                 <span className="text-[11px] font-semibold text-neutral-500">6 txanda</span>
               </button>
+
+              {tieneInversas(fonema) && onInversas && (
+                <button
+                  type="button"
+                  onClick={onInversas}
+                  className="col-span-2 flex min-h-[96px] flex-col items-center justify-center gap-1 rounded-2xl border-2 border-violet-300 bg-violet-50 p-3 text-center transition-colors active:scale-95"
+                >
+                  <span className="font-lectura text-2xl font-bold text-violet-800">
+                    {`${fonema}a`} / {`a${fonema}`}
+                  </span>
+                  <span className="text-sm font-semibold leading-tight text-violet-900">
+                    Inbertsak
+                  </span>
+                  <span className="text-[11px] font-semibold text-neutral-500">
+                    Silaba inbertsak lantzeko
+                  </span>
+                </button>
+              )}
             </div>
 
             <Button variant="ghost" onClick={onAtras}>

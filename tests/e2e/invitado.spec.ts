@@ -601,3 +601,38 @@ test("vista visual sin audio: lee palabras y elige imagen", async ({ page }) => 
   await page.getByRole("button", { name: "Menua" }).click();
   await expect(page.getByText("Kontsonanteak")).toBeVisible();
 });
+
+
+test("inbertsak: selector global, presentacion y imagen + palabra", async ({ page }) => {
+  await page.goto("/invitado");
+
+  await page.getByRole("button", { name: "Ikusi Inbertsak" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Aukeratu letra" })
+  ).toBeVisible();
+
+  await page.getByRole("button", { name: /^n:/ }).click();
+  await expect(
+    page.getByRole("heading", { name: "Aukeratu ariketa" })
+  ).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: /Aurkezpena/ })
+  ).toBeEnabled();
+  await expect(
+    page.getByRole("button", { name: /Entzun eta aukeratu/ })
+  ).toBeDisabled();
+
+  await page.getByRole("button", { name: /Aurkezpena/ }).click();
+  await expect(page.getByText("an / na", { exact: true })).toBeVisible();
+  await expect(page.getByText(/bokala \+ kontsonantea/i)).toBeVisible();
+
+  await page.getByRole("button", { name: "Atzera", exact: true }).click();
+  await page.getByRole("button", { name: /Irudia eta hitza/ }).click();
+
+  const palabra = await page
+    .getByTestId("imagen-objetivo-inversa")
+    .getAttribute("data-palabra");
+  expect(palabra).toBeTruthy();
+  await page.getByRole("button", { name: `Hitza ${palabra}` }).click();
+  await expect(page.getByText("Oso ondo!")).toBeVisible();
+});

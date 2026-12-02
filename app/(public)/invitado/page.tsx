@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { ConstructorPalabras } from "@/components/fonema/ConstructorPalabras";
+import { LeccionInversas } from "@/components/fonema/inversas/LeccionInversas";
 import { Leccion } from "@/components/fonema/leccion/Leccion";
 import { LeccionVisual } from "@/components/fonema/leccion/LeccionVisual";
 import { SecuenciaLetra } from "@/components/fonema/SecuenciaLetra";
@@ -9,6 +10,9 @@ import { SelectorEjercicio } from "@/components/fonema/SelectorEjercicio";
 import { LeccionVocales } from "@/components/fonema/vocales/LeccionVocales";
 import { Button } from "@/components/ui/Button";
 import { fonemasConAudio } from "@/lib/audio-provider/manifest";
+import type { LetraInversa } from "@/lib/inversas";
+import { LETRAS_INVERSAS, tieneInversas } from "@/lib/inversas";
+import type { VistaInversa } from "@/lib/leccion/inversas";
 import type { PasoId } from "@/lib/leccion/pasos";
 import { fonemasConImagen, palabrasParaConstruir } from "@/lib/palabras";
 import { fonemasCompletados, leerProgreso } from "@/lib/progreso";
@@ -20,7 +24,8 @@ const FONEMAS_VISUALES = fonemasConImagen().filter(
   (fonema) => !FONEMAS_CON_AUDIO.includes(fonema)
 );
 
-type Paso = "fonema" | "menu" | "leccion" | "secuencia" | "palabras" | "bokalek" | "visual";
+type Paso = "fonema" | "menu" | "leccion" | "secuencia" | "palabras" | "bokalek" | "visual" | "inversas";
+type OrigenInversas = "fonema" | "menu" | "visual";
 
 export default function InvitadoPage() {
   const [paso, setPaso] = useState<Paso>("fonema");
@@ -32,6 +37,14 @@ export default function InvitadoPage() {
     palabras: 0,
   });
   const [pasoInicial, setPasoInicial] = useState<PasoId | undefined>(undefined);
+  const [inversasLetra, setInversasLetra] = useState<LetraInversa | undefined>(
+    undefined
+  );
+  const [inversasVista, setInversasVista] = useState<VistaInversa | undefined>(
+    undefined
+  );
+  const [origenInversas, setOrigenInversas] =
+    useState<OrigenInversas>("fonema");
 
   const refrescarProgreso = useCallback(() => {
     setCompletados(fonemasCompletados());
@@ -51,8 +64,33 @@ export default function InvitadoPage() {
     return <LeccionVocales onAtras={() => setPaso("fonema")} />;
   }
 
+  if (paso === "inversas") {
+    return (
+      <LeccionInversas
+        letra={inversasLetra}
+        vistaInicial={inversasVista}
+        onAtras={() => {
+          setInversasVista(undefined);
+          setPaso(origenInversas);
+        }}
+      />
+    );
+  }
+
   if (paso === "visual") {
-    return <LeccionVisual fonema={fonemaVisual} onAtras={() => setPaso("fonema")} />;
+    return (
+      <LeccionVisual
+        fonema={fonemaVisual}
+        onAtras={() => setPaso("fonema")}
+        onInversas={() => {
+          if (!tieneInversas(fonemaVisual)) return;
+          setInversasLetra(fonemaVisual);
+          setInversasVista(undefined);
+          setOrigenInversas("visual");
+          setPaso("inversas");
+        }}
+      />
+    );
   }
 
   if (paso === "leccion") {
@@ -99,6 +137,12 @@ export default function InvitadoPage() {
         }}
         onSecuencia={() => setPaso("secuencia")}
         onPalabras={() => setPaso("palabras")}
+        onInversas={(vista) => {
+          setInversasLetra(fonema as LetraInversa);
+          setInversasVista(vista);
+          setOrigenInversas("menu");
+          setPaso("inversas");
+        }}
         onAtras={() => setPaso("fonema")}
       />
     );
@@ -183,6 +227,43 @@ export default function InvitadoPage() {
           </div>
         </section>
       )}
+
+      <section className="card border-violet-200 bg-violet-50">
+        <p className="text-xs font-semibold uppercase tracking-wide text-violet-700">
+          Modulo berezia
+        </p>
+        <h2 className="text-2xl font-bold text-violet-900">Inbertsak</h2>
+        <p className="mt-1 text-sm text-neutral-600">
+          Bokala lehenengo, kontsonantea gero: <strong>an / na</strong>. Letrak:{" "}
+          {LETRAS_INVERSAS.join(", ")}.
+        </p>
+        <div className="mt-5 flex flex-wrap gap-3">
+          {LETRAS_INVERSAS.map((letra) => (
+            <Button
+              key={letra}
+              variant="secondary"
+              onClick={() => {
+                setInversasLetra(letra);
+                setInversasVista(undefined);
+                setOrigenInversas("fonema");
+                setPaso("inversas");
+              }}
+            >
+              {letra}
+            </Button>
+          ))}
+          <Button
+            onClick={() => {
+              setInversasLetra(undefined);
+              setInversasVista(undefined);
+              setOrigenInversas("fonema");
+              setPaso("inversas");
+            }}
+          >
+            Ikusi Inbertsak
+          </Button>
+        </div>
+      </section>
     </div>
   );
 }

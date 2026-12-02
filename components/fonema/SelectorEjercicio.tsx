@@ -3,6 +3,17 @@
 import { Button } from "@/components/ui/Button";
 import { IconoCheck, IconoImagen, IconoRepetir } from "@/components/ui/Iconos";
 import { ETAPAS, indiceGlobal, type ColorEtapa } from "@/lib/leccion/etapas";
+import {
+  ETIQUETAS_INVERSAS,
+  VISTAS_INVERSAS,
+  clavePasoInversa,
+  type VistaInversa,
+} from "@/lib/leccion/inversas";
+import {
+  hayAudioInversas,
+  palabrasConImagenDeLetra,
+  tieneInversas,
+} from "@/lib/inversas";
 import { ETIQUETAS_CORTAS, PASOS, type PasoId } from "@/lib/leccion/pasos";
 interface SelectorEjercicioProps {
   fonema: string;
@@ -13,6 +24,7 @@ interface SelectorEjercicioProps {
   onLeccion: (paso: PasoId) => void;
   onSecuencia: () => void;
   onPalabras: () => void;
+  onInversas?: (vista: VistaInversa) => void;
   onAtras: () => void;
 }
 
@@ -38,11 +50,18 @@ const ESTILOS: Record<
     texto: "text-emerald-900",
     insignia: "bg-emerald-600",
   },
+  violet: {
+    borde: "border-violet-300",
+    fondo: "bg-violet-50",
+    texto: "text-violet-900",
+    insignia: "bg-violet-700",
+  },
 };
 
 /**
  * Menu por etapas (opcion C: por dificultad): Hasi, Finkatu, Erabili.
- * Todos los botones visibles; los pasos conservan su numeracion global 1..8.
+ * En n, l, r y s se anade un cuarto bloque independiente: Inbertsak.
+ * Los pasos conservan su numeracion global 1..10.
  */
 export function SelectorEjercicio({
   fonema,
@@ -53,9 +72,21 @@ export function SelectorEjercicio({
   onLeccion,
   onSecuencia,
   onPalabras,
+  onInversas,
   onAtras,
 }: SelectorEjercicioProps) {
   const sinPalabras = totalPalabras === 0;
+  const pasosLetraCompletados = PASOS.filter((paso) =>
+    pasosCompletados.includes(paso)
+  ).length;
+  const letraInversa = tieneInversas(fonema) ? fonema : null;
+  const inversasDisponibles: Record<VistaInversa, boolean> = {
+    presentacion: true,
+    entzun: letraInversa ? hayAudioInversas(letraInversa) : false,
+    irudia: letraInversa
+      ? palabrasConImagenDeLetra(letraInversa).length > 0
+      : false,
+  };
 
   return (
     <div className="mx-auto flex min-h-[100dvh] w-full max-w-5xl flex-col justify-center gap-5 p-4 sm:p-6">
@@ -63,7 +94,7 @@ export function SelectorEjercicio({
         <h1 className="text-lg font-semibold text-neutral-600">Aukeratu ariketa</h1>
         <p className="mt-1 font-lectura text-4xl font-bold text-primary-700">{fonema}</p>
         <p className="mt-1 text-xs font-semibold text-neutral-500">
-          {pasosCompletados.length}/{PASOS.length} ikasita
+          {pasosLetraCompletados}/{PASOS.length} ikasita
         </p>
       </header>
 
@@ -166,6 +197,64 @@ export function SelectorEjercicio({
           </section>
         );
       })}
+
+      {tieneInversas(fonema) && onInversas && (
+        <section aria-labelledby="etapa-inbertsak">
+          <h2
+            id="etapa-inbertsak"
+            className={`flex items-center gap-2 text-sm font-bold uppercase tracking-wide ${ESTILOS.violet.texto}`}
+          >
+            <span
+              className={`flex h-6 w-6 items-center justify-center rounded-full text-xs text-white ${ESTILOS.violet.insignia}`}
+            >
+              {ETAPAS.length + 1}
+            </span>
+            Inbertsak
+            <span className="ml-auto text-xs font-semibold normal-case text-neutral-500">
+              {VISTAS_INVERSAS.filter((vista) =>
+                pasosCompletados.includes(clavePasoInversa(vista))
+              ).length}/{VISTAS_INVERSAS.length}
+            </span>
+          </h2>
+          <p className="mb-2 text-xs text-neutral-500">
+            Bokala lehenengo, kontsonantea gero: {`${fonema}a`} / {`a${fonema}`}.
+          </p>
+
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+            {VISTAS_INVERSAS.map((vista, indice) => {
+              const hecho = pasosCompletados.includes(clavePasoInversa(vista));
+              const disponible = inversasDisponibles[vista];
+              return (
+                <button
+                  key={vista}
+                  type="button"
+                  onClick={() => onInversas(vista)}
+                  disabled={!disponible}
+                  className={`flex min-h-[88px] flex-col items-center justify-center gap-1 rounded-2xl border-2 p-2 text-center transition-colors active:scale-95 disabled:pointer-events-none disabled:opacity-50 ${ESTILOS.violet.borde} ${ESTILOS.violet.fondo} ${
+                    hecho ? "ring-1 ring-emerald-400" : ""
+                  }`}
+                >
+                  <span
+                    className={`flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold text-white ${
+                      hecho ? "bg-emerald-600" : ESTILOS.violet.insignia
+                    }`}
+                  >
+                    {hecho ? <IconoCheck className="h-4 w-4" /> : indice + 1}
+                  </span>
+                  <span className={`text-sm font-semibold leading-tight ${ESTILOS.violet.texto}`}>
+                    {ETIQUETAS_INVERSAS[vista]}
+                  </span>
+                  {!disponible && (
+                    <span className="text-[10px] font-semibold text-neutral-500">
+                      {vista === "entzun" ? "Audioa falta da" : "Irudiak falta dira"}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        </section>
+      )}
 
       <div className="flex justify-center">
         <Button variant="ghost" onClick={onAtras}>

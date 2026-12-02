@@ -7,9 +7,10 @@
 
 - **Modo invitado**: letra `m` completa (lección de 10 pasos + `Segida` + `Hitzak`).
 - **Vocales**: audio de `a, e, i, o, u` listo; sección `Bokalak`, con selector de formato de letra. Pendientes las grabaciones completas de las 20 palabras (ver `docs/AUDIO-VOCALES.md`); la cuarta de `i` es `ilargia`. La lista completa de grabación, con lo que ya existe y lo que falta, está en `docs/AUDIO-GRABACION.md`.
+- **Inbertsak**: módulo visual de sílabas inversas para `n`, `l`, `r` y `s`, con presentación, discriminación auditiva preparada e imagen + palabra. La discriminación queda pendiente de las grabaciones humanas; el ejercicio de imagen de `l` queda pendiente de vocabulario con imagen.
 - **Vista previa sin audio**: letras `t, k, l, b, p, d, n, f, g, r, rr, j` con dos ejercicios visuales (`Irakurri hitzak` y `Aukeratu irudia`). No marca progreso de la lección completa; las lecciones de 10 pasos se activan cuando exista el audio.
 - **Modo Gela**: no implementado. El esquema SQL (`supabase/migrations/0001_initial_schema.sql`) y las políticas RLS existen, pero **Supabase no está conectado** y `/login` todavía no existe.
-- **Tests**: 103 unitarios (Vitest) y 24 e2e (Playwright).
+- **Tests**: 108 unitarios (Vitest) y 25 e2e (Playwright).
 
 ## 2. Decisiones cerradas
 
@@ -60,6 +61,17 @@ Reglas:
 - En `Errepikatu`, `Hitza` y `Entzun pseudohitzak`, la velocidad **1x** se ha calibrado para que suene como antes sonaba **0,75x**. La velocidad sigue cambiando solo la pausa, nunca el audio.
 - En el constructor `Hitzak` hay selector de velocidad con **0,75x por defecto**; ajusta la espera de entrada, la pausa entre sílabas cuando no hay grabación completa y la espera tras acertar. Tampoco ralentiza el audio.
 - Al terminar: pantalla de cierre sin notas (`Berriz hasi` / `Menua`).
+
+### Inversas
+
+- **Letras:** `n`, `l`, `r` y `s`.
+- **Acceso doble:** cuarto bloque dentro de esas letras + módulo global `Inbertsak` junto a todas las letras.
+- **No se añaden a los 10 pasos:** la lección de la letra sigue intacta; el módulo tiene su propio progreso.
+- **Tres ejercicios:** `Aurkezpena`, `Entzun eta aukeratu` e `Irudia eta hitza`.
+- **Sin cuarto ejercicio** por ahora.
+- **Sin trabadas:** quedan fuera de este módulo.
+- El ejercicio auditivo no se abre hasta que existan las grabaciones humanas de `inversas/{silaba}.mp3`.
+- Contenido y estado: `docs/INVERSAS.md`.
 
 ### Menú de ejercicios (por etapas)
 
@@ -200,6 +212,8 @@ Mientras no existan las grabaciones, las letras sin audio tienen una vista previ
 | 12 | Contenido | Grabar una vez cada palabra de `docs/VOCABULARIO.md` en `public/audio/v2/palabras/{id}.mp3`. Faltan las fotos de `bikotea`, `jarabea` y `polita` | Equipo |
 | 13 | Contenido | Concretar los grupos de repaso `mtk`, `lbp` y `dnf`, y decidir qué palabras van al constructor | Equipo |
 | 14 | Producto | Sustituir la vista previa visual por la lección completa de 10 pasos cuando exista el audio de cada letra | Equipo |
+| 15 | Contenido | Grabar `public/audio/v2/inversas/{silaba}.mp3` para n, l, r y s; añadir palabras con imagen para `l` y completar el ejercicio de imagen | Equipo |
+| 16 | Producto | Validar el módulo Inbertsak con docente antes de ampliarlo a más letras o añadir trabadas | Equipo |
 
 ## 5. Fases
 

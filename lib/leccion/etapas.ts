@@ -2,7 +2,7 @@ import { PASOS, type PasoId } from "./pasos";
 
 /** Etapas del menu (opcion C: por dificultad). */
 export type EtapaId = "hasi" | "finkatu" | "erabili";
-export type ColorEtapa = "primary" | "amber" | "emerald";
+export type ColorEtapa = "primary" | "amber" | "emerald" | "violet";
 export type PracticaId = "segida" | "hitzak";
 
 export type ItemEtapa =
