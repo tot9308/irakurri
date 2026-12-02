@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { Articulema } from "@/components/fonema/Articulema";
 import { Button } from "@/components/ui/Button";
 import { IconoImagen } from "@/components/ui/Iconos";
 import { palabrasConImagen } from "@/lib/palabras";
@@ -46,6 +47,18 @@ export function LeccionVisual({ fonema, onAtras }: LeccionVisualProps) {
       <main className="flex flex-1 flex-col">
         {vista === "menu" && (
           <div className="flex flex-1 flex-col items-center justify-center gap-5">
+            <div className="flex items-center justify-center gap-3 rounded-3xl border-2 border-neutral-200 bg-white p-3">
+              <div className="aspect-square w-[min(28vw,110px)] shrink-0 overflow-hidden rounded-2xl">
+                <Articulema fonema={fonema} />
+              </div>
+              <div className="text-left">
+                <p className="font-lectura text-4xl font-bold text-primary-700">{fonema}</p>
+                <p className="text-xs font-semibold uppercase tracking-wide text-neutral-500">
+                  Ahoskera
+                </p>
+              </div>
+            </div>
+
             <div className="text-center">
               <h2 className="text-2xl font-bold text-neutral-800">Aukeratu ariketa</h2>
               <p className="mt-1 max-w-sm text-sm text-neutral-600">

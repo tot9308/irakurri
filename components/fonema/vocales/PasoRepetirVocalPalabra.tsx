@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { Articulema } from "@/components/fonema/Articulema";
 import { useProveedorAudio } from "@/lib/audio-provider/useProveedorAudio";
 import { formatearTexto, type FormatoTexto } from "@/lib/formato-texto";
 import { useReproductorPractica } from "@/lib/leccion/useReproductorPractica";
@@ -87,12 +88,17 @@ export function PasoRepetirVocalPalabra({
         <p className="text-xs font-semibold uppercase tracking-wide text-neutral-500">
           Letra + hitza
         </p>
-        <p
-          key={`letra-${actual.vocal}`}
-          className="font-lectura text-[clamp(4rem,14vw,7rem)] font-bold leading-none text-primary-700"
-        >
-          {formatearTexto(actual.vocal, formato)}
-        </p>
+        <div className="flex items-center gap-3 sm:gap-5">
+          <div className="aspect-square w-[min(28vw,110px)] shrink-0 overflow-hidden rounded-3xl border-2 border-neutral-200 bg-white">
+            <Articulema fonema={actual.vocal} />
+          </div>
+          <p
+            key={`letra-${actual.vocal}`}
+            className="font-lectura text-[clamp(4rem,14vw,7rem)] font-bold leading-none text-primary-700"
+          >
+            {formatearTexto(actual.vocal, formato)}
+          </p>
+        </div>
         <p
           key={`palabra-${actual.id}`}
           className="font-lectura text-[clamp(2rem,7vw,3.5rem)] font-bold leading-tight text-neutral-800"

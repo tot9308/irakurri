@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Articulema } from "../Articulema";
 import { Button } from "@/components/ui/Button";
 import { IconoSoinua } from "@/components/ui/Iconos";
 import { useProveedorAudio } from "@/lib/audio-provider/useProveedorAudio";
@@ -67,17 +68,22 @@ export function PasoLetrasVocales({ onSiguiente }: PasoLetrasVocalesProps) {
         {fase === "letra" ? (
           <div className="flex flex-col items-center gap-3">
             <div className="flex flex-col items-center gap-4 sm:flex-row sm:gap-8">
-              <div className="flex flex-col items-center gap-1">
-                <div className="aspect-square w-[min(38vw,170px)]">
-                  <TrazoVocal vocal={vocal} caso="mayuscula" className="h-full w-full" />
-                </div>
-                <span className="text-xs font-semibold text-neutral-500">Maiuskula</span>
+              <div className="aspect-square w-[min(28vw,120px)] shrink-0 overflow-hidden rounded-3xl border-2 border-neutral-200 bg-white">
+                <Articulema fonema={vocal} />
               </div>
-              <div className="flex flex-col items-center gap-1">
-                <div className="aspect-square w-[min(38vw,170px)]">
-                  <TrazoVocal vocal={vocal} className="h-full w-full" />
+              <div className="flex flex-col items-center gap-4 sm:flex-row sm:gap-8">
+                <div className="flex flex-col items-center gap-1">
+                  <div className="aspect-square w-[min(38vw,170px)]">
+                    <TrazoVocal vocal={vocal} caso="mayuscula" className="h-full w-full" />
+                  </div>
+                  <span className="text-xs font-semibold text-neutral-500">Maiuskula</span>
                 </div>
-                <span className="text-xs font-semibold text-neutral-500">Minuskula</span>
+                <div className="flex flex-col items-center gap-1">
+                  <div className="aspect-square w-[min(38vw,170px)]">
+                    <TrazoVocal vocal={vocal} className="h-full w-full" />
+                  </div>
+                  <span className="text-xs font-semibold text-neutral-500">Minuskula</span>
+                </div>
               </div>
             </div>
             <Button

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Articulema } from "@/components/fonema/Articulema";
 import { Escenario } from "@/components/fonema/Escenario";
 import { PizarraTrazo } from "@/components/fonema/vocales/PizarraTrazo";
 import { Button } from "@/components/ui/Button";
@@ -61,13 +62,18 @@ export function PasoGrafema({ fonema, onSiguiente }: PasoGrafemaProps) {
       <Escenario>
         {fase === "letra" ? (
           <div className="flex flex-col items-center gap-3">
-            <div className="flex flex-col items-center gap-1">
-              <span className="trazo-entrada font-lectura text-[clamp(4.5rem,15vw,9rem)] font-bold leading-none text-primary-700">
-                {mayuscula}
-              </span>
-              <span className="trazo-entrada font-lectura text-[clamp(4.5rem,15vw,9rem)] font-bold leading-none text-primary-700">
-                {minuscula}
-              </span>
+            <div className="flex flex-col items-center gap-4 sm:flex-row sm:gap-8">
+              <div className="aspect-square w-[min(30vw,130px)] shrink-0 overflow-hidden rounded-3xl border-2 border-neutral-200 bg-white">
+                <Articulema fonema={fonema} />
+              </div>
+              <div className="flex flex-col items-center gap-1">
+                <span className="trazo-entrada font-lectura text-[clamp(4.5rem,15vw,9rem)] font-bold leading-none text-primary-700">
+                  {mayuscula}
+                </span>
+                <span className="trazo-entrada font-lectura text-[clamp(4.5rem,15vw,9rem)] font-bold leading-none text-primary-700">
+                  {minuscula}
+                </span>
+              </div>
             </div>
             <Button
               variant="secondary"

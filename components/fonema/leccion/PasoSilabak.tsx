@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { Articulema } from "@/components/fonema/Articulema";
 import { claveAudio, claveSilaba } from "@/lib/audio-provider/manifest";
 import { useProveedorAudio } from "@/lib/audio-provider/useProveedorAudio";
 import { formatearTexto, type FormatoTexto } from "@/lib/formato-texto";
@@ -64,13 +65,25 @@ export function PasoSilabak({ fonema, silabas, onSiguiente, formato = "nahasia" 
       total={silabas.length}
     >
       <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-5">
-        <span className="font-lectura text-[clamp(3rem,10vw,6rem)] font-bold leading-none text-neutral-800">
-          {formatearTexto(partes?.consonante ?? "", formato)}
-        </span>
+        <div className="flex flex-col items-center gap-1">
+          <div className="aspect-square w-[clamp(52px,11vw,88px)] overflow-hidden rounded-2xl border-2 border-neutral-200 bg-white">
+            <Articulema fonema={fonema} />
+          </div>
+          <span className="font-lectura text-[clamp(3rem,10vw,6rem)] font-bold leading-none text-neutral-800">
+            {formatearTexto(partes?.consonante ?? "", formato)}
+          </span>
+        </div>
         <span className="text-[clamp(2rem,7vw,4rem)] leading-none text-neutral-400">+</span>
-        <span className="font-lectura text-[clamp(3rem,10vw,6rem)] font-bold leading-none text-neutral-800">
-          {formatearTexto(partes?.vocal ?? "", formato)}
-        </span>
+        <div className="flex flex-col items-center gap-1">
+          {partes?.vocal && (
+            <div className="aspect-square w-[clamp(52px,11vw,88px)] overflow-hidden rounded-2xl border-2 border-neutral-200 bg-white">
+              <Articulema fonema={partes.vocal} />
+            </div>
+          )}
+          <span className="font-lectura text-[clamp(3rem,10vw,6rem)] font-bold leading-none text-neutral-800">
+            {formatearTexto(partes?.vocal ?? "", formato)}
+          </span>
+        </div>
         <span className="text-[clamp(2rem,7vw,4rem)] leading-none text-neutral-400">=</span>
         <button
           type="button"

@@ -9,7 +9,7 @@
 - **Vocales**: audio de `a, e, i, o, u` listo; sección `Bokalak`, con selector de formato de letra. Pendientes las grabaciones completas de las 20 palabras (ver `docs/AUDIO-VOCALES.md`); la cuarta de `i` es `ilargia`. La lista completa de grabación, con lo que ya existe y lo que falta, está en `docs/AUDIO-GRABACION.md`.
 - **Vista previa sin audio**: letras `t, k, l, b, p, d, n, f, g, r, rr, j` con dos ejercicios visuales (`Irakurri hitzak` y `Aukeratu irudia`). No marca progreso de la lección completa; las lecciones de 10 pasos se activan cuando exista el audio.
 - **Modo Gela**: no implementado. El esquema SQL (`supabase/migrations/0001_initial_schema.sql`) y las políticas RLS existen, pero **Supabase no está conectado** y `/login` todavía no existe.
-- **Tests**: 100 unitarios (Vitest) y 24 e2e (Playwright).
+- **Tests**: 103 unitarios (Vitest) y 24 e2e (Playwright).
 
 ## 2. Decisiones cerradas
 
@@ -130,7 +130,7 @@ Mientras no existan las grabaciones, las letras sin audio tienen una vista previ
 | Palabras nuevas | `public/audio/v2/palabras/{palabra}.mp3` | **una sola grabación compartida** por palabra, aunque aparezca en varias lecciones |
 | Pseudopalabras | `public/audio/v2/pseudohitzak/{pseudopalabra}.mp3` | grabación completa o TTS pregenerado; normalizado |
 | Fotos | `public/img/v1/palabras/{palabra}.png` | también se aceptan webp/jpg/jpeg/svg |
-| Articulemas | `public/img/v1/articulemas/{fonema}.webp` | una imagen por sonido; `m` + `a` reutiliza `m` y `a` |
+| Articulemas | `public/img/v1/articulemas/{fonema}.png` | una imagen por sonido; `x`/`z` usan `s`, `ts`/`tz` usan `tx` |
 | Manifest | `lib/audio-provider/manifest.ts` | duraciones reales medidas con `ffprobe` |
 | Verificación | `npm run audio:check` | claves ↔ archivos, duración, silencios, formato |
 | Lista de grabación | `docs/AUDIO-GRABACION.md` | inventario completo de fonemas, sílabas, pseudopalabras y palabras, con estado actual |
