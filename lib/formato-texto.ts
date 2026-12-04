@@ -24,9 +24,11 @@ export function esFormatoTexto(valor: unknown): valor is FormatoTexto {
 
 /**
  * Aplica el formato a un texto.
- * - En `nahasia`, la primera palabra es minuscula y despues alterna por palabra.
- * - Los espacios, guiones y signos no cuentan para la alternancia.
- * - `semilla` permite desfasar la alternancia en listas de opciones.
+ * - En `nahasia`, cada palabra completa se muestra en mayuscula o minuscula.
+ *   La eleccion es pseudoaleatoria pero determinista: misma palabra y misma
+ *   semilla producen el mismo resultado, sin romper la hidratacion.
+ * - Los espacios, guiones y signos no cuentan como palabras.
+ * - `semilla` permite variar la mezcla en listas de opciones y cuadriculas.
  */
 export function formatearTexto(
   texto: string,
@@ -41,13 +43,31 @@ export function formatearTexto(
     .split(/(\p{L}+)/u)
     .map((parte) => {
       if (!/\p{L}/u.test(parte)) return parte;
-      const mayuscula = (posicionPalabra + semilla) % 2 === 1;
+      const mayuscula = mezclaMayuscula(parte, semilla, posicionPalabra);
       posicionPalabra += 1;
       return mayuscula
         ? parte.toLocaleUpperCase("eu")
         : parte.toLocaleLowerCase("eu");
     })
     .join("");
+}
+
+/**
+ * Hash estable (FNV-1a + avalancha) para elegir la caja de una palabra.
+ * Es determinista para que servidor y cliente pinten lo mismo.
+ */
+function mezclaMayuscula(texto: string, semilla: number, posicion: number): boolean {
+  let hash = 2166136261;
+  for (const caracter of texto.toLocaleLowerCase("eu")) {
+    hash ^= caracter.codePointAt(0) ?? 0;
+    hash = Math.imul(hash, 16777619) >>> 0;
+  }
+  const desplazamiento = (posicion * 0x9e3779b1) >>> 0;
+  hash ^= ((semilla >>> 0) + desplazamiento) >>> 0;
+  hash = Math.imul(hash ^ (hash >>> 16), 2246822507) >>> 0;
+  hash = Math.imul(hash ^ (hash >>> 13), 3266489909) >>> 0;
+  hash ^= hash >>> 16;
+  return ((hash >>> 1) & 1) === 1;
 }
 
 /** Lectura segura: SSR y almacenamiento no disponible devuelven nahasia. */

@@ -5,7 +5,7 @@ import { IconoSoinua } from "@/components/ui/Iconos";
 import { useProveedorAudio } from "@/lib/audio-provider/useProveedorAudio";
 import { formatearTexto, type FormatoTexto } from "@/lib/formato-texto";
 import { rondasDeBusqueda } from "@/lib/leccion/vocales";
-import { VOCALES, claveAudioVocal } from "@/lib/vocales";
+import { claveAudioVocal } from "@/lib/vocales";
 import { MarcoPaso } from "../leccion/MarcoPaso";
 import { PasoResultado } from "../leccion/PasoResultado";
 
@@ -20,7 +20,7 @@ const ESPERA_ERROR_MS = 550;
 
 /**
  * Actividad 5: cuadricula de 25 letras con cinco copias de la vocal que suena.
- * Al acertar una copia se resaltan todas las iguales, para reforzar la letra.
+ * Cada copia acertada se queda marcada; la ronda termina al encontrar las cinco.
  */
 export function PasoBuscarVocal({ formato, onSalir }: PasoBuscarVocalProps) {
   const proveedor = useProveedorAudio();
@@ -138,7 +138,7 @@ export function PasoBuscarVocal({ formato, onSalir }: PasoBuscarVocalProps) {
       hechos={indice + (completada ? 1 : 0)}
       total={rondas.length}
     >
-      <div className="flex flex-col items-center gap-4">
+      <div className="flex w-full max-w-lg flex-col items-center gap-4">
         <button
           type="button"
           onClick={reproducir}
@@ -177,7 +177,7 @@ export function PasoBuscarVocal({ formato, onSalir }: PasoBuscarVocalProps) {
                       : "border-neutral-300 bg-white text-neutral-800"
                 }`}
               >
-                {formatearTexto(vocal, formato, VOCALES.indexOf(vocal))}
+                {formatearTexto(vocal, formato, posicion)}
               </button>
             );
           })}

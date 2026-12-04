@@ -120,6 +120,7 @@ export function PasoElegirImagen({
       <div className="flex flex-col items-center gap-5">
         <p
           data-testid="palabra-objetivo"
+          data-palabra={ronda.objetivo.id}
           className="font-lectura text-[clamp(2.2rem,7vw,4rem)] font-bold tracking-tight text-neutral-800"
         >
           {formatearTexto(textoPalabra(ronda.objetivo), formato, indice)}

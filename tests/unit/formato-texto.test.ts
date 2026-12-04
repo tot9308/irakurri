@@ -15,22 +15,28 @@ describe("formato del texto", () => {
     expect(formatearTexto("aTeA", "maiuskula")).toBe("ATEA");
   });
 
-  it("en nahasia alterna palabras completas y respeta espacios y signos", () => {
-    expect(formatearTexto("a e i o u", "nahasia")).toBe("a E i O u");
-    expect(formatearTexto("ma me mi mo mu", "nahasia")).toBe("ma ME mi MO mu");
-    expect(formatearTexto("atea", "nahasia")).toBe("atea");
-    expect(formatearTexto("atea", "nahasia", 1)).toBe("ATEA");
-    expect(formatearTexto("a-b", "nahasia")).toBe("a-B");
+  it("en nahasia mezcla palabras completas y respeta espacios y signos", () => {
+    const vocales = formatearTexto("a e i o u", "nahasia");
+    expect(vocales).toMatch(/^[A-Za-z] [A-Za-z] [A-Za-z] [A-Za-z] [A-Za-z]$/);
+    expect(vocales).toMatch(/[A-Z]/);
+    expect(vocales).toMatch(/[a-z]/);
+    expect(formatearTexto("ma me mi mo mu", "nahasia")).toMatch(
+      /^(ma|MA) (me|ME) (mi|MI) (mo|MO) (mu|MU)$/
+    );
+    expect(formatearTexto("atea", "nahasia")).toMatch(/^(atea|ATEA)$/);
+    expect(formatearTexto("a-b", "nahasia")).toMatch(/^[Aa]-[Bb]$/);
   });
 
   it("no alterna letras dentro de una misma palabra", () => {
-    expect(formatearTexto("mamua", "nahasia")).toBe("mamua");
-    expect(formatearTexto("mamua", "nahasia", 1)).toBe("MAMUA");
+    expect(formatearTexto("mamua", "nahasia")).toMatch(/^(mamua|MAMUA)$/);
+    expect(formatearTexto("mamua", "nahasia", 1)).toMatch(/^(mamua|MAMUA)$/);
   });
 
-  it("la semilla desplaza la alternancia en listas de opciones", () => {
-    expect(formatearTexto("a", "nahasia", 0)).toBe("a");
-    expect(formatearTexto("a", "nahasia", 1)).toBe("A");
-    expect(formatearTexto("e", "nahasia", 1)).toBe("E");
+  it("la semilla mezcla listas de opciones de forma determinista", () => {
+    const primera = formatearTexto("a", "nahasia", 0);
+    const segunda = formatearTexto("a", "nahasia", 1);
+    expect(primera).not.toBe(segunda);
+    expect(formatearTexto("a", "nahasia", 0)).toBe(primera);
+    expect(formatearTexto("e", "nahasia", 1)).toMatch(/^(e|E)$/);
   });
 });

@@ -201,9 +201,14 @@ export function PasoMemoriaVocal({ formato, onSalir }: PasoMemoriaVocalProps) {
                 </span>
               ))}
             </div>
-            <p className="text-lg font-semibold text-primary-700" aria-hidden="true">
-              Desagertu arte: {cuentaAtras}
-            </p>
+            <div className="flex flex-col items-center gap-1" aria-hidden="true">
+              <p className="text-xs font-semibold uppercase tracking-wide text-neutral-500">
+                Desagertu arte
+              </p>
+              <p className="flex h-[clamp(72px,18vw,96px)] w-[clamp(72px,18vw,96px)] items-center justify-center rounded-full border-2 border-primary-300 bg-white text-[clamp(2.5rem,9vw,3.5rem)] font-bold tabular-nums leading-none text-primary-700">
+                {cuentaAtras}
+              </p>
+            </div>
           </div>
         ) : (
           <div
