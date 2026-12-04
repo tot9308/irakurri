@@ -30,8 +30,12 @@ export interface RondaMemoriaVocal {
 export const TOTAL_LETRAS_BUSQUEDA = 25;
 export const COPIAS_OBJETIVO_BUSQUEDA = 5;
 
-/** Niveles de memoria: 2, 3 y 4 vocales. */
-export const NIVELES_MEMORIA = [2, 3, 4] as const;
+/** Niveles de memoria: longitud, numero de rondas y tiempo de presentacion. */
+export const NIVELES_MEMORIA = [
+  { longitud: 2, rondas: 2, duracionMs: 3000 },
+  { longitud: 3, rondas: 4, duracionMs: 3500 },
+  { longitud: 4, rondas: 6, duracionMs: 4000 },
+] as const;
 
 /** Las cinco vocales barajadas; la correcta siempre esta entre ellas. */
 export function opcionesDeVocal(semilla: number): Vocal[] {
@@ -112,21 +116,23 @@ export function rondasDeBusqueda(
   }));
 }
 
-function duracionMemoria(longitud: number): number {
-  if (longitud <= 2) return 3000;
-  if (longitud === 3) return 3500;
-  return 4000;
-}
-
 /** Secuencia sin vocales repetidas: la memoria se centra en el orden. */
 export function secuenciaDeMemoria(longitud: number, semilla: number): Vocal[] {
   return barajar(VOCALES, semilla).slice(0, Math.min(longitud, VOCALES.length));
 }
 
-/** Tres rondas: 2, 3 y 4 vocales, con su duracion de presentacion. */
+/**
+ * Dos rondas de 2 vocales, cuatro de 3 y seis de 4.
+ * Se agrupan por nivel para que el nino practique varias veces antes de subir.
+ */
 export function rondasDeMemoria(semilla: number): RondaMemoriaVocal[] {
-  return NIVELES_MEMORIA.map((longitud, indice) => ({
-    secuencia: secuenciaDeMemoria(longitud, semilla + indice * 7),
-    duracionMs: duracionMemoria(longitud),
-  }));
+  return NIVELES_MEMORIA.flatMap((nivel, nivelIndice) =>
+    Array.from({ length: nivel.rondas }, (_, rondaIndice) => ({
+      secuencia: secuenciaDeMemoria(
+        nivel.longitud,
+        semilla + nivelIndice * 101 + rondaIndice * 7
+      ),
+      duracionMs: nivel.duracionMs,
+    }))
+  );
 }

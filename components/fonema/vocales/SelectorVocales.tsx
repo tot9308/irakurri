@@ -68,7 +68,7 @@ export function SelectorVocales({ onAbrir }: SelectorVocalesProps) {
     },
     {
       id: "memoria",
-      titulo: "Memorizatu bokalak",
+      titulo: "Gogoratu bokalak",
       descripcion: "Gogoratu eta osatu segida",
       habilitada: true,
     },

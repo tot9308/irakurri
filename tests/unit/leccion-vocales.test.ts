@@ -59,10 +59,14 @@ describe("actividades de vocales", () => {
     });
   });
 
-  it("la memoria empieza con 2, sigue con 3 y termina con 4 vocales", () => {
+  it("la memoria agrupa 2, 3 y 4 vocales con varias rondas por nivel", () => {
     const rondas = rondasDeMemoria(83);
-    expect(rondas.map((ronda) => ronda.secuencia.length)).toEqual([2, 3, 4]);
-    expect(rondas.map((ronda) => ronda.duracionMs)).toEqual([3000, 3500, 4000]);
+    expect(rondas.map((ronda) => ronda.secuencia.length)).toEqual([
+      2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4,
+    ]);
+    expect(rondas.map((ronda) => ronda.duracionMs)).toEqual([
+      3000, 3000, 3500, 3500, 3500, 3500, 4000, 4000, 4000, 4000, 4000, 4000,
+    ]);
     rondas.forEach((ronda) => {
       expect(new Set(ronda.secuencia).size).toBe(ronda.secuencia.length);
       ronda.secuencia.forEach((vocal) => expect(VOCALES).toContain(vocal));

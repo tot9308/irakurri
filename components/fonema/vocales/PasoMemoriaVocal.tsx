@@ -13,35 +13,53 @@ interface PasoMemoriaVocalProps {
   onSalir: () => void;
 }
 
-type FaseMemoria = "mostrando" | "respondiendo" | "correcto" | "error";
+type FaseMemoria = "preparado" | "mostrando" | "respondiendo" | "correcto" | "error";
 
 const ESPERA_ACIERTO_MS = 1000;
 const ESPERA_ERROR_MS = 700;
 
 /**
- * Actividad 6: se muestran 2, 3 o 4 vocales durante unos segundos y despues
- * desaparecen. El nino las reproduce en orden con los botones fijos a e i o u.
+ * Actividad 6: primero se pulsa Hasi; entonces se muestran 2, 3 o 4 vocales
+ * con una cuenta atras. Despues desaparecen y el nino las reproduce en orden
+ * con los botones fijos a e i o u.
  */
 export function PasoMemoriaVocal({ formato, onSalir }: PasoMemoriaVocalProps) {
   const [rondas] = useState(() => rondasDeMemoria(83));
   const [indice, setIndice] = useState(0);
-  const [fase, setFase] = useState<FaseMemoria>("mostrando");
+  const [fase, setFase] = useState<FaseMemoria>("preparado");
+  const [cuentaAtras, setCuentaAtras] = useState(0);
   const [respuesta, setRespuesta] = useState<Vocal[]>([]);
   const [aciertos, setAciertos] = useState(0);
   const [falloEnRonda, setFalloEnRonda] = useState(false);
   const [terminado, setTerminado] = useState(false);
-  const [intento, setIntento] = useState(0);
   const temporizadorRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const ronda = rondas[indice];
 
   useEffect(() => {
-    if (!ronda) return;
-    setFase("mostrando");
+    setFase("preparado");
+    setCuentaAtras(0);
     setRespuesta([]);
-    const temporizador = setTimeout(() => setFase("respondiendo"), ronda.duracionMs);
-    return () => clearTimeout(temporizador);
-  }, [indice, intento, ronda]);
+    setFalloEnRonda(false);
+  }, [indice]);
+
+  useEffect(() => {
+    if (!ronda || fase !== "mostrando") return;
+    const inicio = Date.now();
+    setCuentaAtras(Math.ceil(ronda.duracionMs / 1000));
+    const intervalo = setInterval(() => {
+      const restante = Math.max(0, ronda.duracionMs - (Date.now() - inicio));
+      setCuentaAtras(Math.ceil(restante / 1000));
+    }, 100);
+    const temporizador = setTimeout(() => {
+      setCuentaAtras(0);
+      setFase("respondiendo");
+    }, ronda.duracionMs);
+    return () => {
+      clearInterval(intervalo);
+      clearTimeout(temporizador);
+    };
+  }, [fase, ronda]);
 
   useEffect(
     () => () => {
@@ -50,10 +68,18 @@ export function PasoMemoriaVocal({ formato, onSalir }: PasoMemoriaVocalProps) {
     []
   );
 
+  const iniciarPresentacion = () => {
+    if (fase !== "preparado") return;
+    setRespuesta([]);
+    setFalloEnRonda(false);
+    setFase("mostrando");
+  };
+
   const avanzar = () => {
     if (temporizadorRef.current) clearTimeout(temporizadorRef.current);
     setRespuesta([]);
     setFalloEnRonda(false);
+    setCuentaAtras(0);
     if (indice + 1 >= rondas.length) setTerminado(true);
     else setIndice(indice + 1);
   };
@@ -63,7 +89,6 @@ export function PasoMemoriaVocal({ formato, onSalir }: PasoMemoriaVocalProps) {
     setRespuesta([]);
     setFalloEnRonda(false);
     setFase("mostrando");
-    setIntento((n) => n + 1);
   };
 
   const elegir = (vocal: Vocal) => {
@@ -91,18 +116,18 @@ export function PasoMemoriaVocal({ formato, onSalir }: PasoMemoriaVocalProps) {
   const reiniciar = () => {
     if (temporizadorRef.current) clearTimeout(temporizadorRef.current);
     setIndice(0);
-    setFase("mostrando");
+    setFase("preparado");
+    setCuentaAtras(0);
     setRespuesta([]);
     setAciertos(0);
     setFalloEnRonda(false);
     setTerminado(false);
-    setIntento(0);
   };
 
   if (terminado) {
     return (
       <PasoResultado
-        titulo="6 · Memorizatu bokalak"
+        titulo="6 · Gogoratu bokalak"
         aciertos={aciertos}
         total={rondas.length}
         esUltimo
@@ -116,7 +141,7 @@ export function PasoMemoriaVocal({ formato, onSalir }: PasoMemoriaVocalProps) {
   if (!ronda) {
     return (
       <MarcoPaso
-        titulo="6 · Memorizatu bokalak"
+        titulo="6 · Gogoratu bokalak"
         indicacion="Oraindik ez dago bokalen segidarik."
         onSiguiente={onSalir}
       >
@@ -129,11 +154,13 @@ export function PasoMemoriaVocal({ formato, onSalir }: PasoMemoriaVocalProps) {
 
   return (
     <MarcoPaso
-      titulo="6 · Memorizatu bokalak"
+      titulo="6 · Gogoratu bokalak"
       indicacion={
-        fase === "mostrando"
-          ? "Begiratu bokalak ondo. Laster desagertuko dira."
-          : "Sakatu bokalak ikusi dituzun orden berean."
+        fase === "preparado"
+          ? "Sakatu Hasi bokalak ikusteko."
+          : fase === "mostrando"
+            ? "Begiratu bokalak ondo. Kontagailua zero denean desagertuko dira."
+            : "Sakatu bokalak ikusi dituzun orden berean."
       }
       onSiguiente={avanzar}
       mostrarBotonSiguiente={false}
@@ -141,20 +168,40 @@ export function PasoMemoriaVocal({ formato, onSalir }: PasoMemoriaVocalProps) {
       total={rondas.length}
     >
       <div className="flex flex-col items-center gap-4">
-        {fase === "mostrando" ? (
+        {fase === "preparado" ? (
           <div
             role="group"
-            aria-label={`Memorizatu: ${ronda.secuencia.join(" ")}`}
+            aria-label="Bokalak ezkutuan"
             className="flex flex-wrap justify-center gap-2"
           >
-            {ronda.secuencia.map((vocal, posicion) => (
+            {ronda.secuencia.map((_, posicion) => (
               <span
-                key={`${vocal}-${posicion}`}
-                className="flex h-[clamp(54px,14vw,88px)] w-[clamp(54px,14vw,88px)] items-center justify-center rounded-2xl border-2 border-primary-300 bg-primary-50 font-lectura text-[clamp(1.7rem,5.5vw,3rem)] font-bold leading-none text-primary-800"
+                key={`prest-${posicion}`}
+                className="flex h-[clamp(54px,14vw,88px)] w-[clamp(54px,14vw,88px)] items-center justify-center rounded-2xl border-2 border-dashed border-neutral-300 bg-neutral-50 font-lectura text-[clamp(1.7rem,5.5vw,3rem)] font-bold leading-none text-neutral-300"
               >
-                {formatearTexto(vocal, formato, VOCALES.indexOf(vocal))}
+                ?
               </span>
             ))}
+          </div>
+        ) : fase === "mostrando" ? (
+          <div className="flex flex-col items-center gap-3">
+            <div
+              role="group"
+              aria-label={`Gogoratu: ${ronda.secuencia.join(" ")}`}
+              className="flex flex-wrap justify-center gap-2"
+            >
+              {ronda.secuencia.map((vocal, posicion) => (
+                <span
+                  key={`${vocal}-${posicion}`}
+                  className="flex h-[clamp(54px,14vw,88px)] w-[clamp(54px,14vw,88px)] items-center justify-center rounded-2xl border-2 border-primary-300 bg-primary-50 font-lectura text-[clamp(1.7rem,5.5vw,3rem)] font-bold leading-none text-primary-800"
+                >
+                  {formatearTexto(vocal, formato, VOCALES.indexOf(vocal))}
+                </span>
+              ))}
+            </div>
+            <p className="text-lg font-semibold text-primary-700" aria-hidden="true">
+              Desagertu arte: {cuentaAtras}
+            </p>
           </div>
         ) : (
           <div
@@ -180,6 +227,12 @@ export function PasoMemoriaVocal({ formato, onSalir }: PasoMemoriaVocalProps) {
           </div>
         )}
 
+        {fase === "preparado" && (
+          <Button size="lg" onClick={iniciarPresentacion}>
+            Hasi
+          </Button>
+        )}
+
         <div className="grid grid-cols-5 gap-1.5">
           {VOCALES.map((vocal, posicion) => (
             <button
@@ -200,7 +253,7 @@ export function PasoMemoriaVocal({ formato, onSalir }: PasoMemoriaVocalProps) {
           ))}
         </div>
 
-        {fase !== "mostrando" && fase !== "correcto" && (
+        {(fase === "respondiendo" || fase === "error") && (
           <Button variant="secondary" size="sm" onClick={repetirPresentacion}>
             Berriz ikusi
           </Button>
@@ -212,7 +265,7 @@ export function PasoMemoriaVocal({ formato, onSalir }: PasoMemoriaVocalProps) {
           ) : fase === "error" ? (
             <span className="text-rose-700">Saiatu berriro</span>
           ) : (
-            <span className="sr-only">Memorizatu eta osatu segida.</span>
+            <span className="sr-only">Gogoratu eta osatu segida.</span>
           )}
         </p>
       </div>

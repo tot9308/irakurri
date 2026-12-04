@@ -666,22 +666,29 @@ test("bokalek: aurkitu bokala entre veinticinco letras", async ({ page }) => {
   const objetivo = texto.match(/Entzun eta aurkitu ([aeiou]) bokala/)?.[1];
   expect(objetivo).toBeTruthy();
 
-  await cuadricula
-    .getByRole("button", { name: new RegExp(`^${objetivo} letra`) })
-    .first()
-    .click();
-  await expect(page.getByText(`Oso ondo! ${objetivo} aurkitu duzu.`)).toBeVisible();
+  const copias = cuadricula.getByRole("button", {
+    name: new RegExp(`^${objetivo} letra`),
+  });
+  await expect(copias).toHaveCount(5);
+  for (let i = 0; i < 5; i += 1) {
+    await copias.nth(i).click();
+  }
+  await expect(page.getByText("Oso ondo! 5 letra aurkitu dituzu.")).toBeVisible();
 });
 
-test("bokalek: memorizatu eta osatu segida", async ({ page }) => {
+test("bokalek: gogoratu eta osatu segida", async ({ page }) => {
   await page.goto("/invitado");
   await page.getByRole("button", { name: "Hasi bokalekin" }).click();
-  await page.getByRole("button", { name: /Memorizatu bokalak/ }).click();
+  await page.getByRole("button", { name: /Gogoratu bokalak/ }).click();
 
-  const presentacion = page.getByRole("group", { name: /^Memorizatu:/ });
+  await expect(page.getByRole("group", { name: "Bokalak ezkutuan" })).toBeVisible();
+  await page.getByRole("button", { name: "Hasi", exact: true }).click();
+
+  const presentacion = page.getByRole("group", { name: /^Gogoratu:/ });
   await expect(presentacion).toBeVisible();
+  await expect(page.getByText(/Desagertu arte: /)).toBeVisible();
   const etiqueta = (await presentacion.getAttribute("aria-label")) ?? "";
-  const secuencia = etiqueta.replace("Memorizatu: ", "").trim().split(/\s+/);
+  const secuencia = etiqueta.replace("Gogoratu: ", "").trim().split(/\s+/);
   expect(secuencia).toHaveLength(2);
 
   await expect(

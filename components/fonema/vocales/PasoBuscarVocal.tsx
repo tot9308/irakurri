@@ -26,14 +26,18 @@ export function PasoBuscarVocal({ formato, onSalir }: PasoBuscarVocalProps) {
   const proveedor = useProveedorAudio();
   const [rondas] = useState(() => rondasDeBusqueda(71, TOTAL_RONDAS));
   const [indice, setIndice] = useState(0);
-  const [elegida, setElegida] = useState<number | null>(null);
-  const [acierto, setAcierto] = useState<boolean | null>(null);
+  const [encontradas, setEncontradas] = useState<number[]>([]);
+  const [errorPosicion, setErrorPosicion] = useState<number | null>(null);
+  const [completada, setCompletada] = useState(false);
   const [aciertos, setAciertos] = useState(0);
   const [falloEnRonda, setFalloEnRonda] = useState(false);
   const [terminado, setTerminado] = useState(false);
   const temporizadorRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const ronda = rondas[indice];
+  const objetivoTotal = ronda
+    ? ronda.letras.filter((vocal) => vocal === ronda.objetivo).length
+    : 0;
   const disponible = ronda ? proveedor.disponible(claveAudioVocal(ronda.objetivo)) : false;
 
   const reproducir = useCallback(() => {
@@ -57,37 +61,41 @@ export function PasoBuscarVocal({ formato, onSalir }: PasoBuscarVocalProps) {
 
   const avanzar = () => {
     if (temporizadorRef.current) clearTimeout(temporizadorRef.current);
-    setElegida(null);
-    setAcierto(null);
+    setEncontradas([]);
+    setErrorPosicion(null);
+    setCompletada(false);
     setFalloEnRonda(false);
     if (indice + 1 >= rondas.length) setTerminado(true);
     else setIndice(indice + 1);
   };
 
   const elegir = (posicion: number) => {
-    if (!ronda || acierto) return;
+    if (!ronda || completada || encontradas.includes(posicion)) return;
     if (temporizadorRef.current) clearTimeout(temporizadorRef.current);
     const vocal = ronda.letras[posicion];
-    setElegida(posicion);
-    const correcto = vocal === ronda.objetivo;
-    setAcierto(correcto);
-    if (correcto) {
-      if (!falloEnRonda) setAciertos((total) => total + 1);
-      temporizadorRef.current = setTimeout(avanzar, ESPERA_ACIERTO_MS);
-    } else {
+    if (vocal !== ronda.objetivo) {
       setFalloEnRonda(true);
-      temporizadorRef.current = setTimeout(() => {
-        setElegida(null);
-        setAcierto(null);
-      }, ESPERA_ERROR_MS);
+      setErrorPosicion(posicion);
+      temporizadorRef.current = setTimeout(() => setErrorPosicion(null), ESPERA_ERROR_MS);
+      return;
+    }
+
+    const siguientes = [...encontradas, posicion];
+    setEncontradas(siguientes);
+    setErrorPosicion(null);
+    if (siguientes.length >= objetivoTotal) {
+      if (!falloEnRonda) setAciertos((total) => total + 1);
+      setCompletada(true);
+      temporizadorRef.current = setTimeout(avanzar, ESPERA_ACIERTO_MS);
     }
   };
 
   const reiniciar = () => {
     if (temporizadorRef.current) clearTimeout(temporizadorRef.current);
     setIndice(0);
-    setElegida(null);
-    setAcierto(null);
+    setEncontradas([]);
+    setErrorPosicion(null);
+    setCompletada(false);
     setAciertos(0);
     setFalloEnRonda(false);
     setTerminado(false);
@@ -124,10 +132,10 @@ export function PasoBuscarVocal({ formato, onSalir }: PasoBuscarVocalProps) {
   return (
     <MarcoPaso
       titulo="5 · Aurkitu bokala"
-      indicacion="Entzun bokala eta sakatu hura. Gero, berdinak direnak argituko dira."
+      indicacion="Entzun bokala eta sakatu bera diren guztiak."
       onSiguiente={avanzar}
       mostrarBotonSiguiente={false}
-      hechos={indice + (acierto ? 1 : 0)}
+      hechos={indice + (completada ? 1 : 0)}
       total={rondas.length}
     >
       <div className="flex flex-col items-center gap-4">
@@ -142,26 +150,25 @@ export function PasoBuscarVocal({ formato, onSalir }: PasoBuscarVocalProps) {
         </button>
 
         <div
-          className="grid w-full max-w-md grid-cols-5 gap-1.5"
+          className="grid w-full max-w-lg grid-cols-5 gap-2.5 sm:gap-3"
           role="group"
           aria-label="Bokalen aurkitzea"
         >
           {ronda.letras.map((vocal, posicion) => {
-            const esObjetivo = vocal === ronda.objetivo;
-            const estado =
-              esObjetivo && acierto
-                ? "correcta"
-                : elegida === posicion
-                  ? "incorrecta"
-                  : "neutra";
+            const encontrada = encontradas.includes(posicion);
+            const estado = encontrada
+              ? "correcta"
+              : errorPosicion === posicion
+                ? "incorrecta"
+                : "neutra";
             return (
               <button
                 key={`${ronda.objetivo}-${posicion}`}
                 type="button"
                 onClick={() => elegir(posicion)}
-                disabled={acierto === true}
+                disabled={completada || encontrada}
                 aria-label={`${vocal} letra ${posicion + 1}`}
-                aria-pressed={elegida === posicion}
+                aria-pressed={encontrada}
                 className={`flex aspect-square items-center justify-center rounded-xl border-2 font-lectura text-[clamp(1.35rem,5vw,2.2rem)] font-bold leading-none transition-colors active:scale-95 ${
                   estado === "correcta"
                     ? "border-emerald-500 bg-emerald-50 text-emerald-700"
@@ -176,13 +183,21 @@ export function PasoBuscarVocal({ formato, onSalir }: PasoBuscarVocalProps) {
           })}
         </div>
 
+        <p className="text-base font-semibold text-neutral-600" aria-live="polite">
+          Aurkituak: {encontradas.length}/{objetivoTotal}
+        </p>
+
         <p role="status" aria-live="polite" className="min-h-6 text-center text-lg font-semibold">
-          {acierto === true ? (
-            <span className="text-emerald-700">Oso ondo! {ronda.objetivo} aurkitu duzu.</span>
-          ) : acierto === false ? (
+          {completada ? (
+            <span className="text-emerald-700">
+              Oso ondo! {objetivoTotal} letra aurkitu dituzu.
+            </span>
+          ) : errorPosicion !== null ? (
             <span className="text-rose-700">Saiatu berriro</span>
           ) : (
-            <span className="sr-only">Entzun eta aurkitu {ronda.objetivo} bokala.</span>
+            <span className="sr-only">
+              Entzun eta aurkitu {ronda.objetivo} bokala. Sakatu {objetivoTotal} aldiz.
+            </span>
           )}
         </p>
       </div>

@@ -28,9 +28,9 @@
 
 ### Vocales
 
-- **Seis actividades**, en este orden: `Letra eta trazoa`, `Errepikatu: letra + hitza`, `Entzun letra eta aukeratu`, `Entzun hitza eta aukeratu bokala`, `Aurkitu bokala` y `Memorizatu bokalak`.
-- **Aurkitu bokala:** cuadrícula de **25 letras** (5×5) con **5 copias** de la vocal objetivo, repartidas entre las otras cuatro vocales. Son **5 rondas**, una por vocal. Al tocar una copia correcta se iluminan **todas** las copias iguales; después avanza sola. Si falla, se marca y se permite reintentar.
-- **Memorizatu bokalak:** tres rondas de **2, 3 y 4 vocales**, respectivamente; se muestran **3 s, 3,5 s y 4 s**. Las vocales de una ronda **no se repiten**, para centrar la tarea en el orden. Los botones de respuesta están siempre en orden `a e i o u`. Después de ocultarse, el niño las pulsa en orden; dispone de `Berriz ikusi` para repetir la presentación.
+- **Seis actividades**, en este orden: `Letra eta trazoa`, `Errepikatu: letra + hitza`, `Entzun letra eta aukeratu`, `Entzun hitza eta aukeratu bokala`, `Aurkitu bokala` y `Gogoratu bokalak`.
+- **Aurkitu bokala:** cuadrícula de **25 letras** (5×5) con **5 copias** de la vocal objetivo, repartidas entre las otras cuatro vocales. Son **5 rondas**, una por vocal. Hay que pulsar **las cinco copias**: cada acierto se queda marcado y, al completarlas todas, avanza sola. Si falla, se marca y se permite reintentar. La cuadrícula usa más separación entre letras para facilitar el toque.
+- **Gogoratu bokalak:** primero aparece `Hasi`; al pulsarlo se muestran las vocales con una **cuenta atrás** (3 s, 3,5 s o 4 s) y después se ocultan. Hay **2 rondas de 2 vocales**, **4 rondas de 3 vocales** y **6 rondas de 4 vocales**. Las vocales de una ronda **no se repiten**, para centrar la tarea en el orden. Los botones de respuesta están siempre en orden `a e i o u`; `Berriz ikusi` repite la presentación.
 - Ninguna de las dos actividades usa TTS: la primera reutiliza las grabaciones humanas de las vocales; la segunda es visual y no necesita audio.
 
 ### Pedagogía de una letra
