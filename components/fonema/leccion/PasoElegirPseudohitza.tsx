@@ -13,6 +13,7 @@ import {
   silabasDePseudopalabra,
 } from "@/lib/leccion/pasos";
 import { indiceGlobal } from "@/lib/leccion/etapas";
+import type { ResultadoEjercicio } from "@/lib/leccion/resultado";
 import { MarcoPaso } from "./MarcoPaso";
 import { PasoResultado } from "./PasoResultado";
 
@@ -23,6 +24,7 @@ interface PasoElegirPseudohitzaProps {
   onSiguiente: () => void;
   onMenu: () => void;
   onRepetir: () => void;
+  onResultado?: (resultado: ResultadoEjercicio) => void;
 }
 
 const TOTAL_RONDAS = 6;
@@ -37,6 +39,7 @@ export function PasoElegirPseudohitza({
   onSiguiente,
   onMenu,
   onRepetir,
+  onResultado,
 }: PasoElegirPseudohitzaProps) {
   const proveedor = useProveedorAudio();
   const [rondas] = useState(() => rondasDePseudopalabras(TOTAL_RONDAS, 53, 4));
@@ -113,6 +116,7 @@ export function PasoElegirPseudohitza({
         onSiguiente={onSiguiente}
         onMenu={onMenu}
         onRepetir={onRepetir}
+        onResultado={onResultado}
       />
     );
   }

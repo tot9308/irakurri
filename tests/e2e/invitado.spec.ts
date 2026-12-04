@@ -691,6 +691,32 @@ test("bokalek: aurkitu bokala entre veinticinco letras", async ({ page }) => {
   expect(cajaDespues?.width).toBeCloseTo(cajaAntes?.width ?? 0);
   expect(cajaDespues?.height).toBeCloseTo(cajaAntes?.height ?? 0);
   await expect(page.getByText("Oso ondo! 5 letra aurkitu dituzu.")).toBeVisible();
+
+  for (let ronda = 1; ronda < 5; ronda += 1) {
+    await expect(estado).toContainText(/Entzun eta aurkitu [aeiou] bokala/);
+    const objetivoRonda = ((await estado.textContent()) ?? "").match(
+      /Entzun eta aurkitu ([aeiou]) bokala/
+    )?.[1];
+    expect(objetivoRonda).toBeTruthy();
+    const copiasRonda = cuadricula.getByRole("button", {
+      name: new RegExp(`^${objetivoRonda} letra`),
+    });
+    await expect(copiasRonda).toHaveCount(5);
+    for (let i = 0; i < 5; i += 1) {
+      await copiasRonda.nth(i).click();
+    }
+    await expect(page.getByText("Oso ondo! 5 letra aurkitu dituzu.")).toBeVisible();
+  }
+
+  await expect(page.getByRole("button", { name: "Menua" })).toBeVisible({
+    timeout: 5000,
+  });
+  await page.getByRole("button", { name: "Menua" }).click();
+  await expect(
+    page.getByRole("button", { name: /5\. Aurkitu bokala/ }).getByRole("img", {
+      name: "3 izar",
+    })
+  ).toBeVisible();
 });
 
 test("bokalek: gogoratu eta osatu segida", async ({ page }) => {

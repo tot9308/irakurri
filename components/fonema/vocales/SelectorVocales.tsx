@@ -1,7 +1,9 @@
 "use client";
 
 import { DURACIONES_MS } from "@/lib/audio-provider/manifest";
-import { pasosDeFonema } from "@/lib/progreso";
+import { Estrellas } from "@/components/ui/Estrellas";
+import { promedioEstrellas } from "@/lib/leccion/resultado";
+import { pasosDeFonema, resultadosDeFonema } from "@/lib/progreso";
 import {
   PALABRAS_VOCALES,
   VOCALES,
@@ -26,6 +28,10 @@ interface Actividad {
 /** Menu de las seis actividades de vocales, en el orden pedido. */
 export function SelectorVocales({ onAbrir }: SelectorVocalesProps) {
   const hechos = pasosDeFonema("vocales");
+  const resultados = resultadosDeFonema("vocales");
+  const media = promedioEstrellas(
+    Object.values(resultados).map((resultado) => resultado.estrellas)
+  );
   const conAudio = palabrasVocalesConAudio();
   const todasLasPalabras = conAudio.length === PALABRAS_VOCALES.length;
   const anclasDisponibles = anclasVocales().every((ancla) =>
@@ -77,10 +83,12 @@ export function SelectorVocales({ onAbrir }: SelectorVocalesProps) {
   return (
     <div className="flex w-full flex-1 flex-col items-center gap-5">
       <p className="text-sm font-semibold text-neutral-600">Aukeratu ariketa bat.</p>
+      {media > 0 && <Estrellas valor={media} className="h-5 w-5" />}
 
       <div className="grid w-full gap-3 sm:grid-cols-2">
         {actividades.map((actividad, indice) => {
           const hecho = hechos.includes(actividad.id);
+          const resultado = resultados[actividad.id];
           return (
             <button
               key={actividad.id}
@@ -104,6 +112,7 @@ export function SelectorVocales({ onAbrir }: SelectorVocalesProps) {
               {hecho && (
                 <span className="text-[11px] font-semibold text-emerald-700">Eginda</span>
               )}
+              {resultado && <Estrellas valor={resultado.estrellas} className="h-4 w-4" />}
               {!actividad.habilitada && (
                 <span className="text-[11px] font-semibold text-neutral-500">
                   Grabazioak falta dira

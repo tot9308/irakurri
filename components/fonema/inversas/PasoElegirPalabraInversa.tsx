@@ -8,6 +8,7 @@ import {
 } from "@/lib/inversas";
 import { rondasDePalabrasInversas } from "@/lib/leccion/inversas";
 import { formatearTexto, type FormatoTexto } from "@/lib/formato-texto";
+import type { ResultadoEjercicio } from "@/lib/leccion/resultado";
 import { MarcoPaso } from "../leccion/MarcoPaso";
 import { PasoResultado } from "../leccion/PasoResultado";
 
@@ -17,6 +18,7 @@ interface PasoElegirPalabraInversaProps {
   onSiguiente: () => void;
   onMenu: () => void;
   onRepetir: () => void;
+  onResultado?: (resultado: ResultadoEjercicio) => void;
 }
 
 const ESPERA_ACIERTO_MS = 1000;
@@ -29,6 +31,7 @@ export function PasoElegirPalabraInversa({
   onSiguiente,
   onMenu,
   onRepetir,
+  onResultado,
 }: PasoElegirPalabraInversaProps) {
   const [rondas] = useState(() =>
     rondasDePalabrasInversas(objetivos, PALABRAS_INVERSAS, 6, 73)
@@ -86,6 +89,7 @@ export function PasoElegirPalabraInversa({
         onSiguiente={onSiguiente}
         onMenu={onMenu}
         onRepetir={onRepetir}
+        onResultado={onResultado}
       />
     );
   }

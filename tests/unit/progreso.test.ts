@@ -8,6 +8,9 @@ import {
   marcarPasoCompletado,
   marcarSecuenciaCompletada,
   pasosDeFonema,
+  promedioEstrellasDeFonema,
+  registrarResultado,
+  resultadosDeFonema,
 } from "@/lib/progreso";
 
 type AlmacenFalso = Pick<Storage, "getItem" | "setItem"> & {
@@ -71,6 +74,7 @@ describe("progreso", () => {
       secuenciaCompletada: false,
       palabrasCompletadas: ["mamu"],
       pasosCompletados: [],
+      resultados: {},
     });
     expect(progreso.k).toBeUndefined();
   });
@@ -79,7 +83,14 @@ describe("progreso", () => {
     almacen.fallarAlGuardar = true;
     expect(() =>
       guardarProgreso(
-        { m: { secuenciaCompletada: true, palabrasCompletadas: [], pasosCompletados: [] } },
+        {
+          m: {
+            secuenciaCompletada: true,
+            palabrasCompletadas: [],
+            pasosCompletados: [],
+            resultados: {},
+          },
+        },
         almacen
       )
     ).not.toThrow();
@@ -98,5 +109,75 @@ describe("progreso", () => {
     marcarPasoCompletado("m", "silabak", almacen);
     expect(pasosDeFonema("m", almacen)).toEqual(["grafema", "silabak"]);
     expect(pasosDeFonema("k", almacen)).toEqual([]);
+  });
+
+  it("guarda el mejor resultado y el ultimo de un ejercicio", () => {
+    registrarResultado(
+      "m",
+      "entzun",
+      { aciertos: 10, total: 12, estrellas: 2 },
+      almacen,
+      1000
+    );
+    registrarResultado(
+      "m",
+      "entzun",
+      { aciertos: 12, total: 12, estrellas: 3 },
+      almacen,
+      2000
+    );
+    registrarResultado(
+      "m",
+      "entzun",
+      { aciertos: 4, total: 12, estrellas: 1 },
+      almacen,
+      3000
+    );
+
+    expect(resultadosDeFonema("m", almacen).entzun).toEqual({
+      estrellas: 3,
+      ultimo: 1,
+      aciertos: 4,
+      total: 12,
+      actualizado: 3000,
+    });
+    expect(promedioEstrellasDeFonema("m", almacen)).toBe(3);
+  });
+
+  it("calcula la media de las mejores estrellas de cada actividad", () => {
+    registrarResultado("m", "entzun", { aciertos: 12, total: 12, estrellas: 3 }, almacen);
+    registrarResultado("m", "irudia", { aciertos: 3, total: 6, estrellas: 2 }, almacen);
+    registrarResultado("m", "irudiaHitza", { aciertos: 1, total: 6, estrellas: 1 }, almacen);
+
+    expect(promedioEstrellasDeFonema("m", almacen)).toBe(2);
+    expect(resultadosDeFonema("k", almacen)).toEqual({});
+  });
+
+  it("sanea resultados corruptos sin perder el resto del progreso", () => {
+    almacen.datos.set(
+      CLAVE_PROGRESO,
+      JSON.stringify({
+        m: {
+          secuenciaCompletada: true,
+          resultados: {
+            entzun: { estrellas: 9 },
+            irudia: { estrellas: 2, ultimo: 1, aciertos: "tres", total: 6 },
+            otra: null,
+          },
+        },
+      })
+    );
+
+    const progreso = leerProgreso(almacen);
+    expect(progreso.m.secuenciaCompletada).toBe(true);
+    expect(progreso.m.resultados).toEqual({
+      irudia: {
+        estrellas: 2,
+        ultimo: 1,
+        aciertos: 0,
+        total: 6,
+        actualizado: 0,
+      },
+    });
   });
 });

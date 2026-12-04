@@ -10,6 +10,7 @@ import {
 } from "@/lib/leccion/inversas";
 import type { ContrasteInversa } from "@/lib/inversas";
 import { formatearTexto, type FormatoTexto } from "@/lib/formato-texto";
+import type { ResultadoEjercicio } from "@/lib/leccion/resultado";
 import { MarcoPaso } from "../leccion/MarcoPaso";
 import { PasoResultado } from "../leccion/PasoResultado";
 
@@ -19,6 +20,7 @@ interface PasoElegirInversaProps {
   onSiguiente: () => void;
   onMenu: () => void;
   onRepetir: () => void;
+  onResultado?: (resultado: ResultadoEjercicio) => void;
 }
 
 const TOTAL_RONDAS = 10;
@@ -32,6 +34,7 @@ export function PasoElegirInversa({
   onSiguiente,
   onMenu,
   onRepetir,
+  onResultado,
 }: PasoElegirInversaProps) {
   const proveedor = useProveedorAudio();
   const [rondas] = useState(() =>
@@ -107,6 +110,7 @@ export function PasoElegirInversa({
         onSiguiente={onSiguiente}
         onMenu={onMenu}
         onRepetir={onRepetir}
+        onResultado={onResultado}
       />
     );
   }

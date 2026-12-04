@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { estrellas, mensajeResultado } from "@/lib/leccion/resultado";
+import { estrellas, mensajeResultado, promedioEstrellas } from "@/lib/leccion/resultado";
 
 describe("resultado del ejercicio", () => {
   it("da tres estrellas si todo esta bien", () => {
@@ -20,6 +20,13 @@ describe("resultado del ejercicio", () => {
 
   it("no rompe sin rondas", () => {
     expect(estrellas(0, 0)).toBe(1);
+  });
+
+  it("calcula la media de estrellas en medias estrellas", () => {
+    expect(promedioEstrellas([])).toBe(0);
+    expect(promedioEstrellas([3, 2])).toBe(2.5);
+    expect(promedioEstrellas([3, 2, 1])).toBe(2);
+    expect(promedioEstrellas([1, 1, 1])).toBe(1);
   });
 
   it("mensajes cualitativos, nunca numericos", () => {

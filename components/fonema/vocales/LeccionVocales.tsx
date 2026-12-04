@@ -8,7 +8,8 @@ import {
   leerFormatoTexto,
   type FormatoTexto,
 } from "@/lib/formato-texto";
-import { marcarPasoCompletado, pasosDeFonema } from "@/lib/progreso";
+import { marcarPasoCompletado, pasosDeFonema, registrarResultado } from "@/lib/progreso";
+import type { ResultadoEjercicio } from "@/lib/leccion/resultado";
 import { anclasVocales, palabrasVocalesConAudio } from "@/lib/vocales";
 import { PasoBuscarVocal } from "./PasoBuscarVocal";
 import { PasoElegirVocalInicial } from "./PasoElegirVocalInicial";
@@ -45,6 +46,10 @@ export function LeccionVocales({ onAtras }: LeccionVocalesProps) {
   const completar = (id: string) => {
     marcarPasoCompletado("vocales", id);
     volver();
+  };
+
+  const registrar = (actividad: string) => (resultado: ResultadoEjercicio) => {
+    registrarResultado("vocales", actividad, resultado);
   };
 
   return (
@@ -89,20 +94,33 @@ export function LeccionVocales({ onAtras }: LeccionVocalesProps) {
           />
         )}
         {vista === "escuchar" && (
-          <PasoEscucharVocal formato={formato} onSalir={() => completar("escuchar")} />
+          <PasoEscucharVocal
+            formato={formato}
+            onSalir={() => completar("escuchar")}
+            onResultado={registrar("escuchar")}
+          />
         )}
         {vista === "inicial" && (
           <PasoElegirVocalInicial
             palabras={conAudio}
             formato={formato}
             onSalir={() => completar("inicial")}
+            onResultado={registrar("inicial")}
           />
         )}
         {vista === "buscar" && (
-          <PasoBuscarVocal formato={formato} onSalir={() => completar("buscar")} />
+          <PasoBuscarVocal
+            formato={formato}
+            onSalir={() => completar("buscar")}
+            onResultado={registrar("buscar")}
+          />
         )}
         {vista === "memoria" && (
-          <PasoMemoriaVocal formato={formato} onSalir={() => completar("memoria")} />
+          <PasoMemoriaVocal
+            formato={formato}
+            onSalir={() => completar("memoria")}
+            onResultado={registrar("memoria")}
+          />
         )}
       </main>
     </div>

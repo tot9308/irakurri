@@ -6,12 +6,14 @@ import { useProveedorAudio } from "@/lib/audio-provider/useProveedorAudio";
 import { formatearTexto, type FormatoTexto } from "@/lib/formato-texto";
 import { opcionesDeVocal, rondasDeVocales } from "@/lib/leccion/vocales";
 import { VOCALES, claveAudioVocal, type Vocal } from "@/lib/vocales";
+import type { ResultadoEjercicio } from "@/lib/leccion/resultado";
 import { MarcoPaso } from "../leccion/MarcoPaso";
 import { PasoResultado } from "../leccion/PasoResultado";
 
 interface PasoEscucharVocalProps {
   formato: FormatoTexto;
   onSalir: () => void;
+  onResultado?: (resultado: ResultadoEjercicio) => void;
 }
 
 const TOTAL_RONDAS = 10;
@@ -19,7 +21,7 @@ const ESPERA_ACIERTO_MS = 1000;
 const ESPERA_ERROR_MS = 500;
 
 /** Actividad 3: suena una vocal y hay que elegir su grafia entre las cinco. */
-export function PasoEscucharVocal({ formato, onSalir }: PasoEscucharVocalProps) {
+export function PasoEscucharVocal({ formato, onSalir, onResultado }: PasoEscucharVocalProps) {
   const proveedor = useProveedorAudio();
   const [rondas] = useState(() => rondasDeVocales(TOTAL_RONDAS, 31));
   const [indice, setIndice] = useState(0);
@@ -95,6 +97,7 @@ export function PasoEscucharVocal({ formato, onSalir }: PasoEscucharVocalProps) 
         onSiguiente={onSalir}
         onMenu={onSalir}
         onRepetir={reiniciar}
+        onResultado={onResultado}
       />
     );
   }

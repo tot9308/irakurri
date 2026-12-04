@@ -5,12 +5,14 @@ import { Button } from "@/components/ui/Button";
 import { formatearTexto, type FormatoTexto } from "@/lib/formato-texto";
 import { rondasDeMemoria } from "@/lib/leccion/vocales";
 import { VOCALES, type Vocal } from "@/lib/vocales";
+import type { ResultadoEjercicio } from "@/lib/leccion/resultado";
 import { MarcoPaso } from "../leccion/MarcoPaso";
 import { PasoResultado } from "../leccion/PasoResultado";
 
 interface PasoMemoriaVocalProps {
   formato: FormatoTexto;
   onSalir: () => void;
+  onResultado?: (resultado: ResultadoEjercicio) => void;
 }
 
 type FaseMemoria = "preparado" | "mostrando" | "respondiendo" | "correcto" | "error";
@@ -23,7 +25,7 @@ const ESPERA_ERROR_MS = 700;
  * con una cuenta atras. Despues desaparecen y el nino las reproduce en orden
  * con los botones fijos a e i o u.
  */
-export function PasoMemoriaVocal({ formato, onSalir }: PasoMemoriaVocalProps) {
+export function PasoMemoriaVocal({ formato, onSalir, onResultado }: PasoMemoriaVocalProps) {
   const [rondas] = useState(() => rondasDeMemoria(83));
   const [indice, setIndice] = useState(0);
   const [fase, setFase] = useState<FaseMemoria>("preparado");
@@ -136,6 +138,7 @@ export function PasoMemoriaVocal({ formato, onSalir }: PasoMemoriaVocalProps) {
         onSiguiente={onSalir}
         onMenu={onSalir}
         onRepetir={reiniciar}
+        onResultado={onResultado}
       />
     );
   }

@@ -9,13 +9,19 @@ import { SecuenciaLetra } from "@/components/fonema/SecuenciaLetra";
 import { SelectorEjercicio } from "@/components/fonema/SelectorEjercicio";
 import { LeccionVocales } from "@/components/fonema/vocales/LeccionVocales";
 import { Button } from "@/components/ui/Button";
+import { Estrellas } from "@/components/ui/Estrellas";
 import { fonemasConAudio } from "@/lib/audio-provider/manifest";
 import type { LetraInversa } from "@/lib/inversas";
 import { LETRAS_INVERSAS, tieneInversas } from "@/lib/inversas";
 import type { VistaInversa } from "@/lib/leccion/inversas";
 import type { PasoId } from "@/lib/leccion/pasos";
 import { fonemasConImagen, palabrasParaConstruir } from "@/lib/palabras";
-import { fonemasCompletados, leerProgreso } from "@/lib/progreso";
+import {
+  fonemasCompletados,
+  leerProgreso,
+  promedioEstrellasDeFonema,
+  type ResultadoProgreso,
+} from "@/lib/progreso";
 
 // Solo aparecen los fonemas con audio grabado en public/audio/v2.
 const FONEMAS_CON_AUDIO = fonemasConAudio();
@@ -32,10 +38,16 @@ export default function InvitadoPage() {
   const [fonema, setFonema] = useState("");
   const [fonemaVisual, setFonemaVisual] = useState("");
   const [completados, setCompletados] = useState<Record<string, boolean>>({});
-  const [resumen, setResumen] = useState<{ pasos: string[]; palabras: number }>({
+  const [resumen, setResumen] = useState<{
+    pasos: string[];
+    palabras: number;
+    resultados: Record<string, ResultadoProgreso>;
+  }>({
     pasos: [],
     palabras: 0,
+    resultados: {},
   });
+  const [medias, setMedias] = useState<Record<string, number>>({});
   const [pasoInicial, setPasoInicial] = useState<PasoId | undefined>(undefined);
   const [inversasLetra, setInversasLetra] = useState<LetraInversa | undefined>(
     undefined
@@ -46,13 +58,24 @@ export default function InvitadoPage() {
   const [origenInversas, setOrigenInversas] =
     useState<OrigenInversas>("fonema");
 
+  const mediaVocales = medias.vocales ?? 0;
+
   const refrescarProgreso = useCallback(() => {
     setCompletados(fonemasCompletados());
     const registro = leerProgreso()[fonema];
     setResumen({
       pasos: registro?.pasosCompletados ?? [],
       palabras: registro?.palabrasCompletadas.length ?? 0,
+      resultados: registro?.resultados ?? {},
     });
+    setMedias(
+      Object.fromEntries(
+        ["vocales", ...FONEMAS_CON_AUDIO].map((clave) => [
+          clave,
+          promedioEstrellasDeFonema(clave),
+        ])
+      )
+    );
   }, [fonema]);
 
   // Se relee al volver de un ejercicio para refrescar el progreso.
@@ -131,6 +154,7 @@ export default function InvitadoPage() {
         secuenciaCompletada={completados[fonema] === true}
         palabrasHechas={resumen.palabras}
         totalPalabras={palabrasParaConstruir(fonema).length}
+        resultados={resumen.resultados}
         onLeccion={(pasoLeccion) => {
           setPasoInicial(pasoLeccion);
           setPaso("leccion");
@@ -163,6 +187,11 @@ export default function InvitadoPage() {
             <p className="mt-1 text-sm text-neutral-600">
               Minuskula eta maiuskula, soinua eta trazoa.
             </p>
+            {mediaVocales > 0 && (
+              <div className="mt-2">
+                <Estrellas valor={mediaVocales} className="h-5 w-5" />
+              </div>
+            )}
           </div>
           <Button size="lg" onClick={() => setPaso("bokalek")}>
             Hasi bokalekin
@@ -176,28 +205,32 @@ export default function InvitadoPage() {
           Oraingoz <strong>m</strong> da audio osoa duen fonema bakarra. Sakatu hasteko.
         </p>
         <div className="grid grid-cols-3 gap-3 sm:grid-cols-6">
-          {FONEMAS_CON_AUDIO.map((p) => (
-            <div key={p} className="flex flex-col items-center gap-1">
-              <button
-                type="button"
-                onClick={() => {
-                  setFonema(p);
-                  setPaso("menu");
-                }}
-                className="touch-target-lg w-full rounded-2xl border-2 border-neutral-300 bg-white font-lectura text-3xl font-bold text-neutral-800 transition-colors hover:border-primary-400 hover:bg-primary-50 active:scale-95"
-              >
-                {p}
-              </button>
-              <span
-                aria-hidden={!completados[p]}
-                className={`h-4 text-[11px] font-semibold ${
-                  completados[p] ? "text-emerald-700" : "invisible"
-                }`}
-              >
-                Eginda
-              </span>
-            </div>
-          ))}
+          {FONEMAS_CON_AUDIO.map((p) => {
+            const media = medias[p] ?? 0;
+            return (
+              <div key={p} className="flex flex-col items-center gap-1">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setFonema(p);
+                    setPaso("menu");
+                  }}
+                  className="touch-target-lg w-full rounded-2xl border-2 border-neutral-300 bg-white font-lectura text-3xl font-bold text-neutral-800 transition-colors hover:border-primary-400 hover:bg-primary-50 active:scale-95"
+                >
+                  {p}
+                </button>
+                <span
+                  aria-hidden={!completados[p]}
+                  className={`h-4 text-[11px] font-semibold ${
+                    completados[p] ? "text-emerald-700" : "invisible"
+                  }`}
+                >
+                  Eginda
+                </span>
+                {media > 0 && <Estrellas valor={media} className="h-4 w-4" />}
+              </div>
+            );
+          })}
         </div>
       </section>
 

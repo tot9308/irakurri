@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { Estrellas } from "@/components/ui/Estrellas";
 import { SelectorFormato } from "@/components/ui/SelectorFormato";
 import {
   ETIQUETAS_INVERSAS,
@@ -20,7 +21,8 @@ import {
   leerFormatoTexto,
   type FormatoTexto,
 } from "@/lib/formato-texto";
-import { marcarPasoCompletado, pasosDeFonema } from "@/lib/progreso";
+import { marcarPasoCompletado, pasosDeFonema, registrarResultado, resultadosDeFonema } from "@/lib/progreso";
+import { promedioEstrellas, type ResultadoEjercicio } from "@/lib/leccion/resultado";
 import { PasoElegirInversa } from "./PasoElegirInversa";
 import { PasoElegirPalabraInversa } from "./PasoElegirPalabraInversa";
 import { PasoPresentacionInversa } from "./PasoPresentacionInversa";
@@ -55,6 +57,10 @@ export function LeccionInversas({
   const [intento, setIntento] = useState(0);
 
   const letraActual = letra ?? letraSeleccionada;
+  const resultados = letraActual ? resultadosDeFonema(letraActual) : {};
+  const media = promedioEstrellas(
+    Object.values(resultados).map((resultado) => resultado.estrellas)
+  );
 
   useEffect(() => {
     setFormato(leerFormatoTexto());
@@ -97,6 +103,14 @@ export function LeccionInversas({
   const elegirLetra = (elegida: LetraInversa) => {
     setLetraSeleccionada(elegida);
     setVista("menu");
+  };
+
+  const registrar = (vistaCompletada: VistaInversa) => (
+    resultado: ResultadoEjercicio
+  ) => {
+    if (letraActual) {
+      registrarResultado(letraActual, clavePasoInversa(vistaCompletada), resultado);
+    }
   };
 
   const empezar = (siguiente: VistaInversa) => {
@@ -177,6 +191,7 @@ export function LeccionInversas({
           onSiguiente={() => completar("entzun")}
           onMenu={() => completar("entzun")}
           onRepetir={() => setIntento((n) => n + 1)}
+          onResultado={registrar("entzun")}
         />
       );
     }
@@ -188,6 +203,7 @@ export function LeccionInversas({
         onSiguiente={() => completar("irudia")}
         onMenu={() => completar("irudia")}
         onRepetir={() => setIntento((n) => n + 1)}
+        onResultado={registrar("irudia")}
       />
     );
   };
@@ -227,6 +243,11 @@ export function LeccionInversas({
                 {formatearTexto(contrastes[0]?.inversa ?? "", formato)} /{" "}
                 {formatearTexto(contrastes[0]?.directa ?? "", formato)}
               </p>
+              {media > 0 && (
+                <div className="mt-2 flex justify-center">
+                  <Estrellas valor={media} className="h-5 w-5" />
+                </div>
+              )}
             </div>
 
             <div className="grid w-full max-w-xl gap-3 sm:grid-cols-3">
@@ -234,6 +255,7 @@ export function LeccionInversas({
                 const actividad = actividades.find((a) => a.id === id);
                 if (!actividad) return null;
                 const hecho = clave(id);
+                const resultado = resultados[clavePasoInversa(id)];
                 return (
                   <button
                     key={id}
@@ -260,6 +282,9 @@ export function LeccionInversas({
                       <span className="text-[11px] font-semibold text-emerald-700">
                         Eginda
                       </span>
+                    )}
+                    {resultado && (
+                      <Estrellas valor={resultado.estrellas} className="h-4 w-4" />
                     )}
                     {!actividad.habilitada && (
                       <span className="text-[11px] font-semibold text-neutral-500">

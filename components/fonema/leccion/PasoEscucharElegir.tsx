@@ -7,6 +7,7 @@ import { useProveedorAudio } from "@/lib/audio-provider/useProveedorAudio";
 import { formatearTexto, type FormatoTexto } from "@/lib/formato-texto";
 import { opcionesDeSilaba, rondasDeSilabas } from "@/lib/leccion/pasos";
 import { indiceGlobal } from "@/lib/leccion/etapas";
+import type { ResultadoEjercicio } from "@/lib/leccion/resultado";
 import { MarcoPaso } from "./MarcoPaso";
 import { PasoResultado } from "./PasoResultado";
 
@@ -18,6 +19,7 @@ interface PasoEscucharElegirProps {
   onSiguiente: () => void;
   onMenu: () => void;
   onRepetir: () => void;
+  onResultado?: (resultado: ResultadoEjercicio) => void;
 }
 
 const TOTAL_RONDAS = 12;
@@ -33,6 +35,7 @@ export function PasoEscucharElegir({
   onSiguiente,
   onMenu,
   onRepetir,
+  onResultado,
 }: PasoEscucharElegirProps) {
   const proveedor = useProveedorAudio();
   const [rondas] = useState(() => rondasDeSilabas(silabas, TOTAL_RONDAS, 29));
@@ -100,6 +103,7 @@ export function PasoEscucharElegir({
         onSiguiente={onSiguiente}
         onMenu={onMenu}
         onRepetir={onRepetir}
+        onResultado={onResultado}
       />
     );
   }

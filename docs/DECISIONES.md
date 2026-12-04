@@ -1,7 +1,7 @@
 # Irakurri — decisiones, pendientes y fases
 
 > Documento de referencia del proyecto. Si algo aquí contradice `.clinerules`, manda `.clinerules`.
-> Última actualización: 2 de diciembre de 2026.
+> Última actualización: 4 de diciembre de 2026.
 
 ## 1. Estado actual
 
@@ -10,7 +10,7 @@
 - **Inbertsak**: módulo visual de sílabas inversas para `n`, `l`, `r` y `s`, con presentación, discriminación auditiva preparada e imagen + palabra. La discriminación queda pendiente de las grabaciones humanas; el ejercicio de imagen de `l` queda pendiente de vocabulario con imagen.
 - **Vista previa sin audio**: letras `t, k, l, b, p, d, n, f, g, r, rr, j` con tres ejercicios visuales (`Irakurri hitzak`, `Aukeratu irudia` y `Aukeratu hitza`). **Todos** los ejercicios de palabras filtran el vocabulario: solo usan palabras cuyos grafemas ya se han trabajado en la progresión. La presentación de la letra y los articulemas no pasan por ese filtro. No marca progreso de la lección completa; las lecciones de 10 pasos se activan cuando exista el audio.
 - **Modo Gela**: no implementado. El esquema SQL (`supabase/migrations/0001_initial_schema.sql`) y las políticas RLS existen, pero **Supabase no está conectado** y `/login` todavía no existe.
-- **Tests**: 118 unitarios (Vitest) y 28 e2e (Playwright).
+- **Tests**: 122 unitarios (Vitest) y 28 e2e (Playwright).
 
 ## 2. Decisiones cerradas
 
@@ -32,6 +32,14 @@
 - **Aurkitu bokala:** cuadrícula de **25 letras** (5×5) con **5 copias** de la vocal objetivo, repartidas entre las otras cuatro vocales. Son **5 rondas**, una por vocal. Hay que pulsar **las cinco copias**: cada acierto se queda marcado y, al completarlas todas, avanza sola. Si falla, se marca y se permite reintentar. La cuadrícula usa más separación entre letras para facilitar el toque.
 - **Gogoratu bokalak:** primero aparece `Hasi`; al pulsarlo se muestran las vocales con una **cuenta atrás** (3 s, 3,5 s o 4 s) y después se ocultan. Hay **2 rondas de 2 vocales**, **4 rondas de 3 vocales** y **6 rondas de 4 vocales**. Las vocales de una ronda **no se repiten**, para centrar la tarea en el orden. Los botones de respuesta están siempre en orden `a e i o u`; `Berriz ikusi` repite la presentación.
 - Ninguna de las dos actividades usa TTS: la primera reutiliza las grabaciones humanas de las vocales; la segunda es visual y no necesita audio.
+
+### Resultados y estrellas
+
+- Los ejercicios evaluables guardan en el progreso local `resultados[actividad]` con la **mejor** estrella histórica, la última, los aciertos y el total. Repetir un ejercicio no baja la mejor marca.
+- La media de una letra se calcula solo con los ejercicios evaluables y se muestra con estrellas (incluida media estrella), nunca con una nota numérica ni un ranking.
+- `Errepikatu`, `Segida`, `Hitzak` y las presentaciones no generan estrellas: no tienen corrección automática.
+- La vista previa visual sin audio no escribe resultados; cuando la letra tenga audio se activará su progreso completo.
+- La capa `registrarResultado` está separada del almacenamiento para poder sustituir `localStorage` por Supabase en Modo Gela.
 
 ### Pedagogía de una letra
 
@@ -113,12 +121,14 @@ Estructura elegida (**opción C, por dificultad**), con todos los botones visibl
 
 ### Vocales (F1.5)
 
-Sección `Bokalak`, antes de la `m`, con cuatro actividades:
+Sección `Bokalak`, antes de la `m`, con seis actividades:
 
 1. **Letra eta trazoa**: se muestran la mayúscula y la minúscula reales de **Edelfontmed**, seguidas y sin elegir, con su sonido; después se repasa libremente en una pizarra. **No se muestra un orden de trazo automático**: el orden lo enseña un adulto. No hay corrección automática del trazo.
 2. **Errepikatu: letra + hitza**: suena la letra y la palabra ancla de esa vocal; el niño repite en voz alta. Usa el reproductor de práctica (play/pausa, stop, repetir, saltar, velocidad).
 3. **Entzun letra eta aukeratu**: suena una vocal y se elige su grafía entre las cinco.
 4. **Entzun hitza eta aukeratu bokala**: suenan las palabras y se elige la vocal inicial; 20 rondas, una por palabra.
+5. **Aurkitu bokala**: cuadrícula de 25 letras con cinco copias de la vocal que suena; se deben encontrar las cinco.
+6. **Gogoratu bokalak**: secuencias de 2, 3 y 4 vocales que se muestran con cuenta atrás y después se reproducen con los botones fijos.
 
 - Las actividades 2 y 4 se habilitan cuando existen las **20 grabaciones completas** de palabras en `public/audio/v2/palabras/`. Hasta entonces aparecen deshabilitadas con `Grabazioak falta dira`.
 - En la pizarra se ve el glifo en gris para repasar; no se muestran flechas, números ni animación. La nota `Heldu batek lagundu dezake trazoa egiten` recuerda que el orden lo puede enseñar un adulto.

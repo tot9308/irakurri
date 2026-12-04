@@ -6,12 +6,14 @@ import { useProveedorAudio } from "@/lib/audio-provider/useProveedorAudio";
 import { formatearTexto, type FormatoTexto } from "@/lib/formato-texto";
 import { rondasDeBusqueda } from "@/lib/leccion/vocales";
 import { claveAudioVocal } from "@/lib/vocales";
+import type { ResultadoEjercicio } from "@/lib/leccion/resultado";
 import { MarcoPaso } from "../leccion/MarcoPaso";
 import { PasoResultado } from "../leccion/PasoResultado";
 
 interface PasoBuscarVocalProps {
   formato: FormatoTexto;
   onSalir: () => void;
+  onResultado?: (resultado: ResultadoEjercicio) => void;
 }
 
 const TOTAL_RONDAS = 5;
@@ -22,7 +24,7 @@ const ESPERA_ERROR_MS = 550;
  * Actividad 5: cuadricula de 25 letras con cinco copias de la vocal que suena.
  * Cada copia acertada se queda marcada; la ronda termina al encontrar las cinco.
  */
-export function PasoBuscarVocal({ formato, onSalir }: PasoBuscarVocalProps) {
+export function PasoBuscarVocal({ formato, onSalir, onResultado }: PasoBuscarVocalProps) {
   const proveedor = useProveedorAudio();
   const [rondas] = useState(() => rondasDeBusqueda(71, TOTAL_RONDAS));
   const [indice, setIndice] = useState(0);
@@ -111,6 +113,7 @@ export function PasoBuscarVocal({ formato, onSalir }: PasoBuscarVocalProps) {
         onSiguiente={onSalir}
         onMenu={onSalir}
         onRepetir={reiniciar}
+        onResultado={onResultado}
       />
     );
   }

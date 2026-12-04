@@ -6,6 +6,7 @@ import { formatearTexto, type FormatoTexto } from "@/lib/formato-texto";
 import { rondasDePalabras } from "@/lib/leccion/pasos";
 import { textoPalabra, type Palabra } from "@/lib/palabras";
 import { indiceGlobal } from "@/lib/leccion/etapas";
+import type { ResultadoEjercicio } from "@/lib/leccion/resultado";
 import { MarcoPaso } from "./MarcoPaso";
 import { PasoResultado } from "./PasoResultado";
 
@@ -16,6 +17,7 @@ interface PasoElegirPalabraProps {
   onSiguiente: () => void;
   onMenu: () => void;
   onRepetir: () => void;
+  onResultado?: (resultado: ResultadoEjercicio) => void;
   /** Vista previa sin audio: titulo propio, misma mecanica visual. */
   soloVisual?: boolean;
 }
@@ -31,6 +33,7 @@ export function PasoElegirPalabra({
   onSiguiente,
   onMenu,
   onRepetir,
+  onResultado,
   soloVisual = false,
 }: PasoElegirPalabraProps) {
   const [rondas] = useState(() => rondasDePalabras(palabras, 6, 53));
@@ -90,6 +93,7 @@ export function PasoElegirPalabra({
         onSiguiente={onSiguiente}
         onMenu={onMenu}
         onRepetir={onRepetir}
+        onResultado={onResultado}
       />
     );
   }

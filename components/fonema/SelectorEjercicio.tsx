@@ -1,8 +1,11 @@
 "use client";
 
 import { Button } from "@/components/ui/Button";
+import { Estrellas } from "@/components/ui/Estrellas";
 import { IconoCheck, IconoImagen, IconoRepetir } from "@/components/ui/Iconos";
 import { ETAPAS, indiceGlobal, type ColorEtapa } from "@/lib/leccion/etapas";
+import { promedioEstrellas } from "@/lib/leccion/resultado";
+import type { ResultadoProgreso } from "@/lib/progreso";
 import {
   ETIQUETAS_INVERSAS,
   VISTAS_INVERSAS,
@@ -21,6 +24,7 @@ interface SelectorEjercicioProps {
   secuenciaCompletada: boolean;
   palabrasHechas: number;
   totalPalabras: number;
+  resultados?: Record<string, ResultadoProgreso>;
   onLeccion: (paso: PasoId) => void;
   onSecuencia: () => void;
   onPalabras: () => void;
@@ -69,6 +73,7 @@ export function SelectorEjercicio({
   secuenciaCompletada,
   palabrasHechas,
   totalPalabras,
+  resultados = {},
   onLeccion,
   onSecuencia,
   onPalabras,
@@ -79,6 +84,9 @@ export function SelectorEjercicio({
   const pasosLetraCompletados = PASOS.filter((paso) =>
     pasosCompletados.includes(paso)
   ).length;
+  const mediaEstrellas = promedioEstrellas(
+    Object.values(resultados).map((resultado) => resultado.estrellas)
+  );
   const letraInversa = tieneInversas(fonema) ? fonema : null;
   const inversasDisponibles: Record<VistaInversa, boolean> = {
     presentacion: true,
@@ -96,6 +104,11 @@ export function SelectorEjercicio({
         <p className="mt-1 text-xs font-semibold text-neutral-500">
           {pasosLetraCompletados}/{PASOS.length} ikasita
         </p>
+        {mediaEstrellas > 0 && (
+          <div className="mt-1 flex justify-center">
+            <Estrellas valor={mediaEstrellas} className="h-5 w-5" />
+          </div>
+        )}
       </header>
 
       {ETAPAS.map((etapa, indiceEtapa) => {
@@ -170,6 +183,7 @@ export function SelectorEjercicio({
 
                 const paso = item.paso;
                 const hecho = pasosCompletados.includes(paso);
+                const resultado = resultados[paso];
                 return (
                   <button
                     key={paso}
@@ -190,6 +204,13 @@ export function SelectorEjercicio({
                     <span className={`text-sm font-semibold leading-tight ${estilos.texto}`}>
                       {ETIQUETAS_CORTAS[paso]}
                     </span>
+                    {resultado ? (
+                      <Estrellas valor={resultado.estrellas} className="h-4 w-4" />
+                    ) : hecho ? (
+                      <span className="text-[10px] font-semibold text-emerald-700">
+                        Eginda
+                      </span>
+                    ) : null}
                   </button>
                 );
               })}
@@ -224,6 +245,7 @@ export function SelectorEjercicio({
             {VISTAS_INVERSAS.map((vista, indice) => {
               const hecho = pasosCompletados.includes(clavePasoInversa(vista));
               const disponible = inversasDisponibles[vista];
+              const resultado = resultados[clavePasoInversa(vista)];
               return (
                 <button
                   key={vista}
@@ -244,6 +266,13 @@ export function SelectorEjercicio({
                   <span className={`text-sm font-semibold leading-tight ${ESTILOS.violet.texto}`}>
                     {ETIQUETAS_INVERSAS[vista]}
                   </span>
+                  {resultado ? (
+                    <Estrellas valor={resultado.estrellas} className="h-4 w-4" />
+                  ) : hecho ? (
+                    <span className="text-[10px] font-semibold text-emerald-700">
+                      Eginda
+                    </span>
+                  ) : null}
                   {!disponible && (
                     <span className="text-[10px] font-semibold text-neutral-500">
                       {vista === "entzun" ? "Audioa falta da" : "Irudiak falta dira"}

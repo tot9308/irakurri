@@ -6,8 +6,9 @@ import { itemsByPhoneme } from "@/lib/catalog";
 import { formatearTexto, guardarFormatoTexto, leerFormatoTexto, type FormatoTexto } from "@/lib/formato-texto";
 import { construirSecuencia } from "@/lib/fonema/secuencia";
 import { PASOS, type PasoId } from "@/lib/leccion/pasos";
+import { marcarPasoCompletado, pasosDeFonema, registrarResultado } from "@/lib/progreso";
+import type { ResultadoEjercicio } from "@/lib/leccion/resultado";
 import { palabrasConAudioPermitidas } from "@/lib/palabras";
-import { marcarPasoCompletado, pasosDeFonema } from "@/lib/progreso";
 import { PasoAnclas } from "./PasoAnclas";
 import { PasoElegirImagen } from "./PasoElegirImagen";
 import { PasoElegirPalabra } from "./PasoElegirPalabra";
@@ -84,6 +85,10 @@ export function Leccion({ fonema, onAtras, pasoInicial }: LeccionProps) {
   const repetirLeccion = () => {
     marcarPasoCompletado(fonema, paso);
     setPaso(PASOS[0]);
+  };
+
+  const registrarResultadoPaso = (resultado: ResultadoEjercicio) => {
+    registrarResultado(fonema, paso, resultado);
   };
 
   const esUltimo = indice === PASOS.length - 1;
@@ -165,6 +170,7 @@ export function Leccion({ fonema, onAtras, pasoInicial }: LeccionProps) {
                 onSiguiente={completar}
                 onMenu={salir}
                 onRepetir={repetirLeccion}
+                onResultado={registrarResultadoPaso}
               />
             )}
             {paso === "pseudo" && (
@@ -182,6 +188,7 @@ export function Leccion({ fonema, onAtras, pasoInicial }: LeccionProps) {
                 onSiguiente={completar}
                 onMenu={salir}
                 onRepetir={repetirLeccion}
+                onResultado={registrarResultadoPaso}
               />
             )}
             {paso === "hitzak" && (
@@ -199,6 +206,7 @@ export function Leccion({ fonema, onAtras, pasoInicial }: LeccionProps) {
                 onSiguiente={completar}
                 onMenu={salir}
                 onRepetir={repetirLeccion}
+                onResultado={registrarResultadoPaso}
               />
             )}
             {paso === "irudiaHitza" && (
@@ -209,6 +217,7 @@ export function Leccion({ fonema, onAtras, pasoInicial }: LeccionProps) {
                 onSiguiente={completar}
                 onMenu={salir}
                 onRepetir={repetirLeccion}
+                onResultado={registrarResultadoPaso}
               />
             )}
           </div>

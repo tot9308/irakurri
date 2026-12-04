@@ -6,6 +6,7 @@ import { formatearTexto, type FormatoTexto } from "@/lib/formato-texto";
 import { rondasDePalabras } from "@/lib/leccion/pasos";
 import { textoPalabra, type Palabra } from "@/lib/palabras";
 import { indiceGlobal } from "@/lib/leccion/etapas";
+import type { ResultadoEjercicio } from "@/lib/leccion/resultado";
 import { MarcoPaso } from "./MarcoPaso";
 import { PasoResultado } from "./PasoResultado";
 
@@ -15,6 +16,7 @@ interface PasoElegirImagenProps {
   onSiguiente: () => void;
   onMenu: () => void;
   onRepetir: () => void;
+  onResultado?: (resultado: ResultadoEjercicio) => void;
   formato?: FormatoTexto;
   /** Vista previa sin audio: titulo propio, misma mecanica visual. */
   soloVisual?: boolean;
@@ -30,6 +32,7 @@ export function PasoElegirImagen({
   onSiguiente,
   onMenu,
   onRepetir,
+  onResultado,
   formato = "minuskula",
   soloVisual = false,
 }: PasoElegirImagenProps) {
@@ -90,6 +93,7 @@ export function PasoElegirImagen({
         onSiguiente={onSiguiente}
         onMenu={onMenu}
         onRepetir={onRepetir}
+        onResultado={onResultado}
       />
     );
   }

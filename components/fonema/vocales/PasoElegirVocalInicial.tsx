@@ -6,6 +6,7 @@ import { useProveedorAudio } from "@/lib/audio-provider/useProveedorAudio";
 import { formatearTexto, type FormatoTexto } from "@/lib/formato-texto";
 import { rondasDePalabrasVocales } from "@/lib/leccion/vocales";
 import { claveAudioPalabraVocal, type PalabraVocal, type Vocal } from "@/lib/vocales";
+import type { ResultadoEjercicio } from "@/lib/leccion/resultado";
 import { MarcoPaso } from "../leccion/MarcoPaso";
 import { PasoResultado } from "../leccion/PasoResultado";
 
@@ -13,6 +14,7 @@ interface PasoElegirVocalInicialProps {
   palabras: readonly PalabraVocal[];
   formato: FormatoTexto;
   onSalir: () => void;
+  onResultado?: (resultado: ResultadoEjercicio) => void;
 }
 
 const TOTAL_RONDAS = 20;
@@ -24,6 +26,7 @@ export function PasoElegirVocalInicial({
   palabras,
   formato,
   onSalir,
+  onResultado,
 }: PasoElegirVocalInicialProps) {
   const proveedor = useProveedorAudio();
   const [rondas] = useState(() => rondasDePalabrasVocales(palabras, TOTAL_RONDAS, 41));
@@ -100,6 +103,7 @@ export function PasoElegirVocalInicial({
         onSiguiente={onSalir}
         onMenu={onSalir}
         onRepetir={reiniciar}
+        onResultado={onResultado}
       />
     );
   }

@@ -1,8 +1,13 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import { Button } from "@/components/ui/Button";
 import { IconoEstrella } from "@/components/ui/Iconos";
-import { estrellas, mensajeResultado } from "@/lib/leccion/resultado";
+import {
+  estrellas,
+  mensajeResultado,
+  type ResultadoEjercicio,
+} from "@/lib/leccion/resultado";
 
 interface PasoResultadoProps {
   titulo: string;
@@ -12,6 +17,8 @@ interface PasoResultadoProps {
   onSiguiente: () => void;
   onMenu: () => void;
   onRepetir: () => void;
+  /** Se emite una sola vez al mostrar el resultado. */
+  onResultado?: (resultado: ResultadoEjercicio) => void;
 }
 
 /** Pantalla de cierre de un ejercicio evaluado: estrellas + salida. */
@@ -23,8 +30,16 @@ export function PasoResultado({
   onSiguiente,
   onMenu,
   onRepetir,
+  onResultado,
 }: PasoResultadoProps) {
   const valor = estrellas(aciertos, total);
+  const yaEmitido = useRef(false);
+
+  useEffect(() => {
+    if (yaEmitido.current || !onResultado) return;
+    yaEmitido.current = true;
+    onResultado({ aciertos, total, estrellas: valor });
+  }, [aciertos, total, valor, onResultado]);
 
   return (
     <div className="flex flex-1 flex-col items-center justify-center gap-5 text-center">
