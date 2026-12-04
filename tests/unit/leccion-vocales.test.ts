@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest";
 import {
+  COPIAS_OBJETIVO_BUSQUEDA,
+  TOTAL_LETRAS_BUSQUEDA,
+  cuadriculaDeVocal,
   opcionesDeVocal,
+  rondasDeBusqueda,
+  rondasDeMemoria,
   rondasDePalabrasVocales,
   rondasDeVocales,
 } from "@/lib/leccion/vocales";
@@ -29,6 +34,38 @@ describe("actividades de vocales", () => {
     rondas.forEach((ronda) => {
       expect(ronda.opciones).toHaveLength(5);
       expect(ronda.opciones).toContain(ronda.objetivo.vocal);
+    });
+  });
+
+  it("la cuadricula de busqueda tiene 25 letras y cinco copias del objetivo", () => {
+    const letras = cuadriculaDeVocal("a", 71);
+    expect(letras).toHaveLength(TOTAL_LETRAS_BUSQUEDA);
+    expect(letras.filter((letra) => letra === "a")).toHaveLength(
+      COPIAS_OBJETIVO_BUSQUEDA
+    );
+    VOCALES.filter((vocal) => vocal !== "a").forEach((vocal) => {
+      expect(letras.filter((letra) => letra === vocal)).toHaveLength(5);
+    });
+    expect(cuadriculaDeVocal("a", 71)).toEqual(letras);
+  });
+
+  it("prepara cinco rondas de busqueda, una por vocal", () => {
+    const rondas = rondasDeBusqueda(71);
+    expect(rondas).toHaveLength(5);
+    expect(new Set(rondas.map((ronda) => ronda.objetivo)).size).toBe(5);
+    rondas.forEach((ronda) => {
+      expect(ronda.letras).toHaveLength(TOTAL_LETRAS_BUSQUEDA);
+      expect(ronda.letras).toContain(ronda.objetivo);
+    });
+  });
+
+  it("la memoria empieza con 2, sigue con 3 y termina con 4 vocales", () => {
+    const rondas = rondasDeMemoria(83);
+    expect(rondas.map((ronda) => ronda.secuencia.length)).toEqual([2, 3, 4]);
+    expect(rondas.map((ronda) => ronda.duracionMs)).toEqual([3000, 3500, 4000]);
+    rondas.forEach((ronda) => {
+      expect(new Set(ronda.secuencia).size).toBe(ronda.secuencia.length);
+      ronda.secuencia.forEach((vocal) => expect(VOCALES).toContain(vocal));
     });
   });
 });

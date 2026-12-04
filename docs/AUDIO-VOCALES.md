@@ -43,6 +43,11 @@ public/audio/v2/vocales/u.mp3
 
 Son grabaciones humanas entregadas el 1/12/2026, en mono 44,1 kHz y normalizadas. Sustituyen al TTS anterior; los recortes antiguos quedan en `vocales/originales/`.
 
+## Actividades que usan estos audios
+
+- `Aurkitu bokala` reutiliza `vocales/{a,e,i,o,u}.mp3`; no crea archivos nuevos.
+- `Memorizatu bokalak` es visual y no usa audio.
+
 ## Después de grabarlas
 
 1. Se mide cada archivo con `ffprobe` (solo lectura, sin tocarlo).

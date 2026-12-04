@@ -10,9 +10,11 @@ import {
 } from "@/lib/formato-texto";
 import { marcarPasoCompletado, pasosDeFonema } from "@/lib/progreso";
 import { anclasVocales, palabrasVocalesConAudio } from "@/lib/vocales";
+import { PasoBuscarVocal } from "./PasoBuscarVocal";
 import { PasoElegirVocalInicial } from "./PasoElegirVocalInicial";
 import { PasoEscucharVocal } from "./PasoEscucharVocal";
 import { PasoLetrasVocales } from "./PasoLetrasVocales";
+import { PasoMemoriaVocal } from "./PasoMemoriaVocal";
 import { PasoRepetirVocalPalabra } from "./PasoRepetirVocalPalabra";
 import { SelectorVocales, type VistaVocales } from "./SelectorVocales";
 
@@ -22,7 +24,7 @@ interface LeccionVocalesProps {
 
 type Vista = "menu" | VistaVocales;
 
-/** Seccion de vocales: menu de cuatro actividades + pantallas de practica. */
+/** Seccion de vocales: menu de seis actividades + pantallas de practica. */
 export function LeccionVocales({ onAtras }: LeccionVocalesProps) {
   const [vista, setVista] = useState<Vista>("menu");
   const [formato, setFormato] = useState<FormatoTexto>("nahasia");
@@ -62,7 +64,7 @@ export function LeccionVocales({ onAtras }: LeccionVocalesProps) {
           </p>
         </div>
         <span className="text-sm font-semibold text-neutral-500">
-          {vista === "menu" ? `${hechos.length}/4` : ""}
+          {vista === "menu" ? `${hechos.length}/6` : ""}
         </span>
       </header>
 
@@ -95,6 +97,12 @@ export function LeccionVocales({ onAtras }: LeccionVocalesProps) {
             formato={formato}
             onSalir={() => completar("inicial")}
           />
+        )}
+        {vista === "buscar" && (
+          <PasoBuscarVocal formato={formato} onSalir={() => completar("buscar")} />
+        )}
+        {vista === "memoria" && (
+          <PasoMemoriaVocal formato={formato} onSalir={() => completar("memoria")} />
         )}
       </main>
     </div>

@@ -1,16 +1,16 @@
 # Irakurri — decisiones, pendientes y fases
 
 > Documento de referencia del proyecto. Si algo aquí contradice `.clinerules`, manda `.clinerules`.
-> Última actualización: 30 de noviembre de 2026.
+> Última actualización: 2 de diciembre de 2026.
 
 ## 1. Estado actual
 
 - **Modo invitado**: letra `m` completa (lección de 10 pasos + `Segida` + `Hitzak`).
-- **Vocales**: audio de `a, e, i, o, u` listo; sección `Bokalak`, con selector de formato de letra. Pendientes las grabaciones completas de las 20 palabras (ver `docs/AUDIO-VOCALES.md`); la cuarta de `i` es `ilargia`. La lista completa de grabación, con lo que ya existe y lo que falta, está en `docs/AUDIO-GRABACION.md`.
+- **Vocales**: audio de `a, e, i, o, u` listo; sección `Bokalak`, con selector de formato de letra y **seis actividades**: letra/trazo, repetir letra + palabra, escuchar letra, vocal inicial, buscar la vocal y memoria de secuencia. Pendientes las grabaciones completas de las 20 palabras (ver `docs/AUDIO-VOCALES.md`); la cuarta de `i` es `ilargia`. La lista completa de grabación, con lo que ya existe y lo que falta, está en `docs/AUDIO-GRABACION.md`.
 - **Inbertsak**: módulo visual de sílabas inversas para `n`, `l`, `r` y `s`, con presentación, discriminación auditiva preparada e imagen + palabra. La discriminación queda pendiente de las grabaciones humanas; el ejercicio de imagen de `l` queda pendiente de vocabulario con imagen.
 - **Vista previa sin audio**: letras `t, k, l, b, p, d, n, f, g, r, rr, j` con tres ejercicios visuales (`Irakurri hitzak`, `Aukeratu irudia` y `Aukeratu hitza`). **Todos** los ejercicios de palabras filtran el vocabulario: solo usan palabras cuyos grafemas ya se han trabajado en la progresión. La presentación de la letra y los articulemas no pasan por ese filtro. No marca progreso de la lección completa; las lecciones de 10 pasos se activan cuando exista el audio.
 - **Modo Gela**: no implementado. El esquema SQL (`supabase/migrations/0001_initial_schema.sql`) y las políticas RLS existen, pero **Supabase no está conectado** y `/login` todavía no existe.
-- **Tests**: 115 unitarios (Vitest) y 26 e2e (Playwright).
+- **Tests**: 118 unitarios (Vitest) y 28 e2e (Playwright).
 
 ## 2. Decisiones cerradas
 
@@ -25,6 +25,13 @@
 | Orden fonológico | `m, k, t, l, b, p, d, n, f, g, r, rr, j, s, x, z, ts, tx, tz`. |
 | Vocales | Sección propia antes de la `m`; palabras grabadas completas, nunca concatenadas (ver `docs/AUDIO-VOCALES.md`). |
 | Alcance actual | La `m` sigue siendo la única lección completa. Las demás letras pueden tener **vista previa visual** (palabra + imagen) sin audio, pero no lección de 10 pasos hasta que existan sus grabaciones. |
+
+### Vocales
+
+- **Seis actividades**, en este orden: `Letra eta trazoa`, `Errepikatu: letra + hitza`, `Entzun letra eta aukeratu`, `Entzun hitza eta aukeratu bokala`, `Aurkitu bokala` y `Memorizatu bokalak`.
+- **Aurkitu bokala:** cuadrícula de **25 letras** (5×5) con **5 copias** de la vocal objetivo, repartidas entre las otras cuatro vocales. Son **5 rondas**, una por vocal. Al tocar una copia correcta se iluminan **todas** las copias iguales; después avanza sola. Si falla, se marca y se permite reintentar.
+- **Memorizatu bokalak:** tres rondas de **2, 3 y 4 vocales**, respectivamente; se muestran **3 s, 3,5 s y 4 s**. Las vocales de una ronda **no se repiten**, para centrar la tarea en el orden. Los botones de respuesta están siempre en orden `a e i o u`. Después de ocultarse, el niño las pulsa en orden; dispone de `Berriz ikusi` para repetir la presentación.
+- Ninguna de las dos actividades usa TTS: la primera reutiliza las grabaciones humanas de las vocales; la segunda es visual y no necesita audio.
 
 ### Pedagogía de una letra
 

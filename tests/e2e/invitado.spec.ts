@@ -651,3 +651,45 @@ test("vista visual: imagen y tres palabras solo con fonemas trabajados", async (
   await page.getByRole("button", { name: `Hitza ${palabra}` }).click();
   await expect(page.getByText("Oso ondo!")).toBeVisible();
 });
+
+test("bokalek: aurkitu bokala entre veinticinco letras", async ({ page }) => {
+  await page.goto("/invitado");
+  await page.getByRole("button", { name: "Hasi bokalekin" }).click();
+  await page.getByRole("button", { name: /Aurkitu bokala/ }).click();
+
+  const cuadricula = page.getByRole("group", { name: "Bokalen aurkitzea" });
+  await expect(cuadricula.getByRole("button")).toHaveCount(25);
+
+  const estado = page.getByRole("status");
+  await expect(estado).toContainText(/Entzun eta aurkitu [aeiou] bokala/);
+  const texto = (await estado.textContent()) ?? "";
+  const objetivo = texto.match(/Entzun eta aurkitu ([aeiou]) bokala/)?.[1];
+  expect(objetivo).toBeTruthy();
+
+  await cuadricula
+    .getByRole("button", { name: new RegExp(`^${objetivo} letra`) })
+    .first()
+    .click();
+  await expect(page.getByText(`Oso ondo! ${objetivo} aurkitu duzu.`)).toBeVisible();
+});
+
+test("bokalek: memorizatu eta osatu segida", async ({ page }) => {
+  await page.goto("/invitado");
+  await page.getByRole("button", { name: "Hasi bokalekin" }).click();
+  await page.getByRole("button", { name: /Memorizatu bokalak/ }).click();
+
+  const presentacion = page.getByRole("group", { name: /^Memorizatu:/ });
+  await expect(presentacion).toBeVisible();
+  const etiqueta = (await presentacion.getAttribute("aria-label")) ?? "";
+  const secuencia = etiqueta.replace("Memorizatu: ", "").trim().split(/\s+/);
+  expect(secuencia).toHaveLength(2);
+
+  await expect(
+    page.getByRole("group", { name: "Osatu segida ikusi duzun ordenan" })
+  ).toBeVisible({ timeout: 5000 });
+
+  for (const vocal of secuencia) {
+    await page.getByRole("button", { name: `Bokala ${vocal}` }).click();
+  }
+  await expect(page.getByText("Oso ondo! Segida osatu duzu.")).toBeVisible();
+});

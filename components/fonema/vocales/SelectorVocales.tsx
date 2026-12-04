@@ -10,7 +10,7 @@ import {
   palabrasVocalesConAudio,
 } from "@/lib/vocales";
 
-export type VistaVocales = "letras" | "repetir" | "escuchar" | "inicial";
+export type VistaVocales = "letras" | "repetir" | "escuchar" | "inicial" | "buscar" | "memoria";
 
 interface SelectorVocalesProps {
   onAbrir: (vista: VistaVocales) => void;
@@ -23,7 +23,7 @@ interface Actividad {
   habilitada: boolean;
 }
 
-/** Menu de las cuatro actividades de vocales, en el orden pedido. */
+/** Menu de las seis actividades de vocales, en el orden pedido. */
 export function SelectorVocales({ onAbrir }: SelectorVocalesProps) {
   const hechos = pasosDeFonema("vocales");
   const conAudio = palabrasVocalesConAudio();
@@ -59,6 +59,18 @@ export function SelectorVocales({ onAbrir }: SelectorVocalesProps) {
       titulo: "Entzun hitza eta aukeratu bokala",
       descripcion: "Hasierako letra",
       habilitada: todasLasPalabras,
+    },
+    {
+      id: "buscar",
+      titulo: "Aurkitu bokala",
+      descripcion: "Entzun eta aurkitu letren artean",
+      habilitada: letrasDisponibles,
+    },
+    {
+      id: "memoria",
+      titulo: "Memorizatu bokalak",
+      descripcion: "Gogoratu eta osatu segida",
+      habilitada: true,
     },
   ];
 
