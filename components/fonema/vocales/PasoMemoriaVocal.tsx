@@ -69,9 +69,10 @@ export function PasoMemoriaVocal({ formato, onSalir }: PasoMemoriaVocalProps) {
   );
 
   const iniciarPresentacion = () => {
-    if (fase !== "preparado") return;
+    if (fase !== "preparado" || !ronda) return;
     setRespuesta([]);
     setFalloEnRonda(false);
+    setCuentaAtras(Math.ceil(ronda.duracionMs / 1000));
     setFase("mostrando");
   };
 
@@ -88,6 +89,7 @@ export function PasoMemoriaVocal({ formato, onSalir }: PasoMemoriaVocalProps) {
     if (temporizadorRef.current) clearTimeout(temporizadorRef.current);
     setRespuesta([]);
     setFalloEnRonda(false);
+    if (ronda) setCuentaAtras(Math.ceil(ronda.duracionMs / 1000));
     setFase("mostrando");
   };
 

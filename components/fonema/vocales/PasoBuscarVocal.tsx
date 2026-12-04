@@ -132,7 +132,7 @@ export function PasoBuscarVocal({ formato, onSalir }: PasoBuscarVocalProps) {
   return (
     <MarcoPaso
       titulo="5 · Aurkitu bokala"
-      indicacion="Entzun bokala eta sakatu bera diren guztiak."
+      indicacion="Entzun bokala eta sakatu letra berdin guztiak."
       onSiguiente={avanzar}
       mostrarBotonSiguiente={false}
       hechos={indice + (completada ? 1 : 0)}
