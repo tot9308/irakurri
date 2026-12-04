@@ -6,6 +6,7 @@ import { SelectorFormato } from "@/components/ui/SelectorFormato";
 import {
   ETIQUETAS_INVERSAS,
   VISTAS_INVERSAS,
+  VISTAS_INVERSAS_PUNTUABLES,
   clavePasoInversa,
   type VistaInversa,
 } from "@/lib/leccion/inversas";
@@ -23,6 +24,7 @@ import {
 } from "@/lib/formato-texto";
 import { marcarPasoCompletado, pasosDeFonema, registrarResultado, resultadosDeFonema } from "@/lib/progreso";
 import { promedioEstrellas, type ResultadoEjercicio } from "@/lib/leccion/resultado";
+import { tieneResultadosCompletos } from "@/lib/progreso";
 import { PasoElegirInversa } from "./PasoElegirInversa";
 import { PasoElegirPalabraInversa } from "./PasoElegirPalabraInversa";
 import { PasoPresentacionInversa } from "./PasoPresentacionInversa";
@@ -58,9 +60,6 @@ export function LeccionInversas({
 
   const letraActual = letra ?? letraSeleccionada;
   const resultados = letraActual ? resultadosDeFonema(letraActual) : {};
-  const media = promedioEstrellas(
-    Object.values(resultados).map((resultado) => resultado.estrellas)
-  );
 
   useEffect(() => {
     setFormato(leerFormatoTexto());
@@ -171,6 +170,21 @@ export function LeccionInversas({
     },
   ];
 
+  const actividadesPuntuables = actividades.filter(
+    (actividad) =>
+      actividad.habilitada &&
+      (VISTAS_INVERSAS_PUNTUABLES as readonly string[]).includes(actividad.id)
+  );
+  const resultadosCompletos = tieneResultadosCompletos(
+    resultados,
+    actividadesPuntuables.map((actividad) =>
+      clavePasoInversa(actividad.id)
+    )
+  );
+  const media = promedioEstrellas(
+    Object.values(resultados).map((resultado) => resultado.estrellas)
+  );
+
   const renderActividad = () => {
     if (vista === "presentacion") {
       return (
@@ -243,7 +257,7 @@ export function LeccionInversas({
                 {formatearTexto(contrastes[0]?.inversa ?? "", formato)} /{" "}
                 {formatearTexto(contrastes[0]?.directa ?? "", formato)}
               </p>
-              {media > 0 && (
+              {resultadosCompletos && (
                 <div className="mt-2 flex justify-center">
                   <Estrellas valor={media} className="h-5 w-5" />
                 </div>

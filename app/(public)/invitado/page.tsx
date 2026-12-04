@@ -14,14 +14,18 @@ import { fonemasConAudio } from "@/lib/audio-provider/manifest";
 import type { LetraInversa } from "@/lib/inversas";
 import { LETRAS_INVERSAS, tieneInversas } from "@/lib/inversas";
 import type { VistaInversa } from "@/lib/leccion/inversas";
-import type { PasoId } from "@/lib/leccion/pasos";
+import { PASOS_PUNTUABLES, type PasoId } from "@/lib/leccion/pasos";
+import { ACTIVIDADES_VOCALES_PUNTUABLES } from "@/lib/leccion/vocales";
 import { fonemasConImagen, palabrasParaConstruir } from "@/lib/palabras";
 import {
   fonemasCompletados,
   leerProgreso,
   promedioEstrellasDeFonema,
+  resultadosDeFonema,
+  tieneResultadosCompletos,
   type ResultadoProgreso,
 } from "@/lib/progreso";
+import { PALABRAS_VOCALES, palabrasVocalesConAudio } from "@/lib/vocales";
 
 // Solo aparecen los fonemas con audio grabado en public/audio/v2.
 const FONEMAS_CON_AUDIO = fonemasConAudio();
@@ -68,13 +72,25 @@ export default function InvitadoPage() {
       palabras: registro?.palabrasCompletadas.length ?? 0,
       resultados: registro?.resultados ?? {},
     });
+
+    const palabrasVocales = palabrasVocalesConAudio();
+    const inicialDisponible = palabrasVocales.length === PALABRAS_VOCALES.length;
+    const actividadesVocales = ACTIVIDADES_VOCALES_PUNTUABLES.filter(
+      (actividad) => actividad !== "inicial" || inicialDisponible
+    );
+    const mediaCompleta = (clave: string, actividades: readonly string[]) =>
+      tieneResultadosCompletos(resultadosDeFonema(clave), actividades)
+        ? promedioEstrellasDeFonema(clave)
+        : 0;
+
     setMedias(
-      Object.fromEntries(
-        ["vocales", ...FONEMAS_CON_AUDIO].map((clave) => [
+      Object.fromEntries([
+        ["vocales", mediaCompleta("vocales", actividadesVocales)],
+        ...FONEMAS_CON_AUDIO.map((clave) => [
           clave,
-          promedioEstrellasDeFonema(clave),
-        ])
-      )
+          mediaCompleta(clave, PASOS_PUNTUABLES),
+        ]),
+      ])
     );
   }, [fonema]);
 

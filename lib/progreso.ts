@@ -227,6 +227,17 @@ export function promedioEstrellasDeFonema(
   );
 }
 
+/** Solo devuelve la media si ya hay resultado en todas las actividades puntuables. */
+export function tieneResultadosCompletos(
+  resultados: Record<string, ResultadoProgreso>,
+  actividades: readonly string[]
+): boolean {
+  return (
+    actividades.length > 0 &&
+    actividades.every((actividad) => resultados[actividad] !== undefined)
+  );
+}
+
 export function pasosDeFonema(
   fonema: string,
   almacen: Almacen | null = almacenPorDefecto()

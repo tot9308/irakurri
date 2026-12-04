@@ -3,7 +3,12 @@
 import { DURACIONES_MS } from "@/lib/audio-provider/manifest";
 import { Estrellas } from "@/components/ui/Estrellas";
 import { promedioEstrellas } from "@/lib/leccion/resultado";
-import { pasosDeFonema, resultadosDeFonema } from "@/lib/progreso";
+import { ACTIVIDADES_VOCALES_PUNTUABLES } from "@/lib/leccion/vocales";
+import {
+  pasosDeFonema,
+  resultadosDeFonema,
+  tieneResultadosCompletos,
+} from "@/lib/progreso";
 import {
   PALABRAS_VOCALES,
   VOCALES,
@@ -29,9 +34,6 @@ interface Actividad {
 export function SelectorVocales({ onAbrir }: SelectorVocalesProps) {
   const hechos = pasosDeFonema("vocales");
   const resultados = resultadosDeFonema("vocales");
-  const media = promedioEstrellas(
-    Object.values(resultados).map((resultado) => resultado.estrellas)
-  );
   const conAudio = palabrasVocalesConAudio();
   const todasLasPalabras = conAudio.length === PALABRAS_VOCALES.length;
   const anclasDisponibles = anclasVocales().every((ancla) =>
@@ -80,10 +82,23 @@ export function SelectorVocales({ onAbrir }: SelectorVocalesProps) {
     },
   ];
 
+  const actividadesPuntuables = actividades.filter(
+    (actividad) =>
+      actividad.habilitada &&
+      (ACTIVIDADES_VOCALES_PUNTUABLES as readonly string[]).includes(actividad.id)
+  );
+  const resultadosCompletos = tieneResultadosCompletos(
+    resultados,
+    actividadesPuntuables.map((actividad) => actividad.id)
+  );
+  const media = promedioEstrellas(
+    Object.values(resultados).map((resultado) => resultado.estrellas)
+  );
+
   return (
     <div className="flex w-full flex-1 flex-col items-center gap-5">
       <p className="text-sm font-semibold text-neutral-600">Aukeratu ariketa bat.</p>
-      {media > 0 && <Estrellas valor={media} className="h-5 w-5" />}
+      {resultadosCompletos && <Estrellas valor={media} className="h-5 w-5" />}
 
       <div className="grid w-full gap-3 sm:grid-cols-2">
         {actividades.map((actividad, indice) => {

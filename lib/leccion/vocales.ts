@@ -30,6 +30,14 @@ export interface RondaMemoriaVocal {
 export const TOTAL_LETRAS_BUSQUEDA = 25;
 export const COPIAS_OBJETIVO_BUSQUEDA = 5;
 
+/** Actividades de vocales con correccion automatica. */
+export const ACTIVIDADES_VOCALES_PUNTUABLES = [
+  "escuchar",
+  "inicial",
+  "buscar",
+  "memoria",
+] as const;
+
 /** Niveles de memoria: longitud, numero de rondas y tiempo de presentacion. */
 export const NIVELES_MEMORIA = [
   { longitud: 2, rondas: 2, duracionMs: 3000 },

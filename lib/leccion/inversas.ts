@@ -12,6 +12,12 @@ export const VISTAS_INVERSAS: readonly VistaInversa[] = [
   "irudia",
 ];
 
+/** Solo las actividades con correccion automatica. */
+export const VISTAS_INVERSAS_PUNTUABLES = [
+  "entzun",
+  "irudia",
+] as const satisfies readonly VistaInversa[];
+
 export const ETIQUETAS_INVERSAS: Record<VistaInversa, string> = {
   presentacion: "Aurkezpena",
   entzun: "Entzun eta aukeratu",

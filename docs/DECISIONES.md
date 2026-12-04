@@ -10,7 +10,7 @@
 - **Inbertsak**: módulo visual de sílabas inversas para `n`, `l`, `r` y `s`, con presentación, discriminación auditiva preparada e imagen + palabra. La discriminación queda pendiente de las grabaciones humanas; el ejercicio de imagen de `l` queda pendiente de vocabulario con imagen.
 - **Vista previa sin audio**: letras `t, k, l, b, p, d, n, f, g, r, rr, j` con tres ejercicios visuales (`Irakurri hitzak`, `Aukeratu irudia` y `Aukeratu hitza`). **Todos** los ejercicios de palabras filtran el vocabulario: solo usan palabras cuyos grafemas ya se han trabajado en la progresión. La presentación de la letra y los articulemas no pasan por ese filtro. No marca progreso de la lección completa; las lecciones de 10 pasos se activan cuando exista el audio.
 - **Modo Gela**: no implementado. El esquema SQL (`supabase/migrations/0001_initial_schema.sql`) y las políticas RLS existen, pero **Supabase no está conectado** y `/login` todavía no existe.
-- **Tests**: 122 unitarios (Vitest) y 28 e2e (Playwright).
+- **Tests**: 123 unitarios (Vitest) y 28 e2e (Playwright).
 
 ## 2. Decisiones cerradas
 
@@ -36,7 +36,7 @@
 ### Resultados y estrellas
 
 - Los ejercicios evaluables guardan en el progreso local `resultados[actividad]` con la **mejor** estrella histórica, la última, los aciertos y el total. Repetir un ejercicio no baja la mejor marca.
-- La media de una letra se calcula solo con los ejercicios evaluables y se muestra con estrellas (incluida media estrella), nunca con una nota numérica ni un ranking.
+- La media de una letra se calcula solo con los ejercicios evaluables y **solo se muestra cuando están completados todos los puntuables disponibles de esa sección**. Se representa con estrellas (incluida media estrella), nunca con una nota numérica ni un ranking. Las estrellas individuales de cada ejercicio sí se ven en cuanto termina ese ejercicio.
 - `Errepikatu`, `Segida`, `Hitzak` y las presentaciones no generan estrellas: no tienen corrección automática.
 - La vista previa visual sin audio no escribe resultados; cuando la letra tenga audio se activará su progreso completo.
 - La capa `registrarResultado` está separada del almacenamiento para poder sustituir `localStorage` por Supabase en Modo Gela.

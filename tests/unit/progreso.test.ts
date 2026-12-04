@@ -11,6 +11,7 @@ import {
   promedioEstrellasDeFonema,
   registrarResultado,
   resultadosDeFonema,
+  tieneResultadosCompletos,
 } from "@/lib/progreso";
 
 type AlmacenFalso = Pick<Storage, "getItem" | "setItem"> & {
@@ -151,6 +152,22 @@ describe("progreso", () => {
 
     expect(promedioEstrellasDeFonema("m", almacen)).toBe(2);
     expect(resultadosDeFonema("k", almacen)).toEqual({});
+  });
+
+  it("solo considera completa una seccion con todas sus actividades puntuables", () => {
+    expect(tieneResultadosCompletos({}, ["entzun"])).toBe(false);
+    expect(
+      tieneResultadosCompletos(
+        { entzun: { estrellas: 3 } as never },
+        ["entzun"]
+      )
+    ).toBe(true);
+    expect(
+      tieneResultadosCompletos(
+        { entzun: { estrellas: 3 } as never },
+        ["entzun", "irudia"]
+      )
+    ).toBe(false);
   });
 
   it("sanea resultados corruptos sin perder el resto del progreso", () => {

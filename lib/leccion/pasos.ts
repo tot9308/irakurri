@@ -20,6 +20,14 @@ export const PASOS = [
 
 export type PasoId = (typeof PASOS)[number];
 
+/** Pasos con correccion automatica; solo estos pueden mostrar estrellas. */
+export const PASOS_PUNTUABLES = [
+  "entzun",
+  "pseudoElegir",
+  "irudia",
+  "irudiaHitza",
+] as const satisfies readonly PasoId[];
+
 export const ETIQUETAS: Record<PasoId, string> = {
   grafema: "Grafema",
   silabak: "Silaba: m + a = ma",

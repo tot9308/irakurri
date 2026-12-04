@@ -1,11 +1,11 @@
 "use client";
 
-import { Button } from "@/components/ui/Button";
 import { Estrellas } from "@/components/ui/Estrellas";
 import { IconoCheck, IconoImagen, IconoRepetir } from "@/components/ui/Iconos";
 import { ETAPAS, indiceGlobal, type ColorEtapa } from "@/lib/leccion/etapas";
 import { promedioEstrellas } from "@/lib/leccion/resultado";
 import type { ResultadoProgreso } from "@/lib/progreso";
+import { tieneResultadosCompletos } from "@/lib/progreso";
 import {
   ETIQUETAS_INVERSAS,
   VISTAS_INVERSAS,
@@ -17,7 +17,7 @@ import {
   palabrasConImagenDeLetra,
   tieneInversas,
 } from "@/lib/inversas";
-import { ETIQUETAS_CORTAS, PASOS, type PasoId } from "@/lib/leccion/pasos";
+import { ETIQUETAS_CORTAS, PASOS, PASOS_PUNTUABLES, type PasoId } from "@/lib/leccion/pasos";
 interface SelectorEjercicioProps {
   fonema: string;
   pasosCompletados: string[];
@@ -87,6 +87,10 @@ export function SelectorEjercicio({
   const mediaEstrellas = promedioEstrellas(
     Object.values(resultados).map((resultado) => resultado.estrellas)
   );
+  const resultadosCompletos = tieneResultadosCompletos(
+    resultados,
+    PASOS_PUNTUABLES
+  );
   const letraInversa = tieneInversas(fonema) ? fonema : null;
   const inversasDisponibles: Record<VistaInversa, boolean> = {
     presentacion: true,
@@ -98,13 +102,20 @@ export function SelectorEjercicio({
 
   return (
     <div className="mx-auto flex min-h-[100dvh] w-full max-w-5xl flex-col justify-center gap-5 p-4 sm:p-6">
-      <header className="text-center">
+      <header className="relative text-center">
+        <button
+          type="button"
+          onClick={onAtras}
+          className="touch-target absolute left-0 top-0 flex items-center gap-1 rounded-xl px-2 text-sm font-semibold text-neutral-600"
+        >
+          <span aria-hidden="true">←</span> Atzera
+        </button>
         <h1 className="text-lg font-semibold text-neutral-600">Aukeratu ariketa</h1>
         <p className="mt-1 font-lectura text-4xl font-bold text-primary-700">{fonema}</p>
         <p className="mt-1 text-xs font-semibold text-neutral-500">
           {pasosLetraCompletados}/{PASOS.length} ikasita
         </p>
-        {mediaEstrellas > 0 && (
+        {resultadosCompletos && (
           <div className="mt-1 flex justify-center">
             <Estrellas valor={mediaEstrellas} className="h-5 w-5" />
           </div>
@@ -284,12 +295,6 @@ export function SelectorEjercicio({
           </div>
         </section>
       )}
-
-      <div className="flex justify-center">
-        <Button variant="ghost" onClick={onAtras}>
-          Atzera
-        </Button>
-      </div>
     </div>
   );
 }
