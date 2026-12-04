@@ -189,4 +189,3 @@ export function PasoBuscarVocal({ formato, onSalir }: PasoBuscarVocalProps) {
     </MarcoPaso>
   );
 }
-

@@ -219,4 +219,3 @@ export function PasoMemoriaVocal({ formato, onSalir }: PasoMemoriaVocalProps) {
     </MarcoPaso>
   );
 }
-
