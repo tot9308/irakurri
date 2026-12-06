@@ -29,6 +29,7 @@ export const ETAPAS: readonly Etapa[] = [
       { tipo: "practica", practica: "segida" },
       { tipo: "paso", paso: "errepikatu" },
       { tipo: "paso", paso: "anclas" },
+      { tipo: "paso", paso: "pres" },
     ],
   },
   {
@@ -38,6 +39,7 @@ export const ETAPAS: readonly Etapa[] = [
     color: "amber",
     items: [
       { tipo: "paso", paso: "entzun" },
+      { tipo: "paso", paso: "silabaInicial" },
       { tipo: "paso", paso: "pseudo" },
       { tipo: "paso", paso: "pseudoElegir" },
     ],

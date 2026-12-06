@@ -5,6 +5,7 @@ import { ConstructorPalabras } from "@/components/fonema/ConstructorPalabras";
 import { LeccionInversas } from "@/components/fonema/inversas/LeccionInversas";
 import { Leccion } from "@/components/fonema/leccion/Leccion";
 import { LeccionVisual } from "@/components/fonema/leccion/LeccionVisual";
+import { LeccionRepaso } from "@/components/fonema/repaso/LeccionRepaso";
 import { SecuenciaLetra } from "@/components/fonema/SecuenciaLetra";
 import { SelectorEjercicio } from "@/components/fonema/SelectorEjercicio";
 import { LeccionVocales } from "@/components/fonema/vocales/LeccionVocales";
@@ -16,7 +17,7 @@ import { LETRAS_INVERSAS, tieneInversas } from "@/lib/inversas";
 import type { VistaInversa } from "@/lib/leccion/inversas";
 import { PASOS_PUNTUABLES, type PasoId } from "@/lib/leccion/pasos";
 import { ACTIVIDADES_VOCALES_PUNTUABLES } from "@/lib/leccion/vocales";
-import { fonemasConImagen, palabrasParaConstruir } from "@/lib/palabras";
+import { fonemasConImagen, palabrasDeRepaso, palabrasParaConstruir, REPASOS } from "@/lib/palabras";
 import {
   fonemasCompletados,
   leerProgreso,
@@ -33,8 +34,11 @@ const FONEMAS_CON_AUDIO = fonemasConAudio();
 const FONEMAS_VISUALES = fonemasConImagen().filter(
   (fonema) => !FONEMAS_CON_AUDIO.includes(fonema)
 );
+const REPASOS_DISPONIBLES = REPASOS.filter(
+  (repaso) => palabrasDeRepaso(repaso.id).filter((palabra) => palabra.imagenKey).length >= 3
+);
 
-type Paso = "fonema" | "menu" | "leccion" | "secuencia" | "palabras" | "bokalek" | "visual" | "inversas";
+type Paso = "fonema" | "menu" | "leccion" | "secuencia" | "palabras" | "bokalek" | "visual" | "inversas" | "repaso";
 type OrigenInversas = "fonema" | "menu" | "visual";
 
 export default function InvitadoPage() {
@@ -61,6 +65,7 @@ export default function InvitadoPage() {
   );
   const [origenInversas, setOrigenInversas] =
     useState<OrigenInversas>("fonema");
+  const [repasoId, setRepasoId] = useState("");
 
   const mediaVocales = medias.vocales ?? 0;
 
@@ -128,6 +133,15 @@ export default function InvitadoPage() {
           setOrigenInversas("visual");
           setPaso("inversas");
         }}
+      />
+    );
+  }
+
+  if (paso === "repaso") {
+    return (
+      <LeccionRepaso
+        repasoId={repasoId}
+        onAtras={() => setPaso("fonema")}
       />
     );
   }
@@ -218,7 +232,7 @@ export default function InvitadoPage() {
       <section className="card">
         <h1 className="mb-2 text-3xl font-bold">Kontsonanteak</h1>
         <p className="mb-8 text-neutral-600">
-          Oraingoz <strong>m</strong> da audio osoa duen fonema bakarra. Sakatu hasteko.
+          Audio osoa duten letrak: <strong>{FONEMAS_CON_AUDIO.join(", ")}</strong>. Sakatu hasteko.
         </p>
         <div className="grid grid-cols-3 gap-3 sm:grid-cols-6">
           {FONEMAS_CON_AUDIO.map((p) => {
@@ -272,6 +286,32 @@ export default function InvitadoPage() {
               >
                 {p}
               </button>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {REPASOS_DISPONIBLES.length > 0 && (
+        <section className="card border-violet-200 bg-violet-50">
+          <p className="text-xs font-semibold uppercase tracking-wide text-violet-700">
+            Errepasoa
+          </p>
+          <h2 className="text-2xl font-bold text-violet-900">Hiru letrako multzoak</h2>
+          <p className="mb-5 mt-1 text-sm text-neutral-600">
+            Irakurri eta lotu aurretik landutako hitzak.
+          </p>
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {REPASOS_DISPONIBLES.map((repaso) => (
+              <Button
+                key={repaso.id}
+                variant="secondary"
+                onClick={() => {
+                  setRepasoId(repaso.id);
+                  setPaso("repaso");
+                }}
+              >
+                {repaso.etiqueta}
+              </Button>
             ))}
           </div>
         </section>

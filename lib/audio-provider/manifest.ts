@@ -4,6 +4,8 @@
  * Al regrabar: subir VERSION_AUDIO a "v2" y actualizar duraciones.
  */
 
+import { ORDEN_FONEMAS } from "@/lib/fonologia";
+
 export const VERSION_AUDIO = "v2";
 
 /** clave (fonema/grafo) -> duracion real en ms */
@@ -27,16 +29,94 @@ export const DURACIONES_MS: Record<string, number> = {
   "vocales/i": 129,
   "vocales/o": 135,
   "vocales/u": 158,
+  "b/b": 362,
+  "b/ba": 344,
+  "b/balea": 613,
+  "b/baloia": 732,
+  "b/be": 262,
+  "b/begia": 602,
+  "b/bi": 255,
+  "b/bibotea": 753,
+  "b/bikotea": 799,
+  "b/bo": 377,
+  "b/bota": 470,
+  "b/botika": 724,
+  "b/botoia": 728,
+  "b/bu": 275,
+  "b/burua": 605,
+  "k/k": 194,
+  "k/ka": 227,
+  "k/kamioia": 786,
+  "k/katea": 722,
+  "k/katua": 722,
+  "k/ke": 165,
+  "k/kea": 396,
+  "k/ki": 191,
+  "k/kirola": 618,
+  "k/ko": 194,
+  "k/kometa": 678,
+  "k/komikia": 800,
+  "k/kotoia": 757,
+  "k/ku": 246,
+  "k/kuadernoa": 910,
+  "l/kaiola": 568,
+  "l/l": 619,
+  "l/la": 381,
+  "l/lamia": 782,
+  "l/le": 370,
+  "l/lehoia": 838,
+  "l/li": 383,
+  "l/limoia": 949,
+  "l/lo": 383,
+  "l/lu": 326,
+  "l/luma": 568,
+  "l/mailua": 811,
+  "l/meloia": 879,
+  "t/aita": 556,
+  "t/aitite": 673,
+  "t/atea": 614,
+  "t/autoa": 613,
+  "t/mateo": 662,
+  "t/mitoa": 514,
+  "t/ta": 205,
+  "t/tarta": 475,
+  "t/te": 159,
+  "t/telefonoa": 718,
+  "t/ti": 185,
+  "t/tirita": 537,
+  "t/to": 201,
+  "t/tomatea": 678,
+  "t/tu": 155,
+  "t/tutua": 575,
+  "pseudohitzak/kako": 564,
+  "pseudohitzak/keki": 468,
+  "pseudohitzak/keku": 543,
+  "pseudohitzak/kiku": 493,
+  "pseudohitzak/kuke": 460,
+  "pseudohitzak/kuko": 458,
+  "pseudohitzak/leli": 763,
   "pseudohitzak/memi": 459,
-  "pseudohitzak/mimu": 502,
-  "pseudohitzak/mumo": 517,
-  "pseudohitzak/moma": 537,
   "pseudohitzak/memu": 492,
+  "pseudohitzak/mimu": 502,
+  "pseudohitzak/moma": 537,
   "pseudohitzak/mume": 537,
+  "pseudohitzak/mumo": 517,
+  "pseudohitzak/teti": 409,
+  "pseudohitzak/tetu": 358,
+  "pseudohitzak/titu": 358,
+  "pseudohitzak/tota": 376,
+  "pseudohitzak/tute": 360,
+  "pseudohitzak/tuto": 464,
 };
 
 /** Fonemas con audio aislado grabado. */
-export const FONEMAS_CON_AUDIO_AISLADO: ReadonlySet<string> = new Set(["m"]);
+export const FONEMAS_CON_AUDIO_AISLADO: ReadonlySet<string> = new Set([
+  "m",
+  "b",
+  "k",
+  "l",
+  "t",
+]);
 
 const VOCALES = new Set(["a", "e", "i", "o", "u"]);
 
@@ -72,5 +152,7 @@ export function fonemasConAudio(): string[] {
     const [primero] = clave.split("/");
     if (primero && !compartidas.has(primero)) fonemas.add(primero);
   }
-  return [...fonemas];
+  return [...fonemas].sort(
+    (a, b) => ORDEN_FONEMAS.indexOf(a as (typeof ORDEN_FONEMAS)[number]) - ORDEN_FONEMAS.indexOf(b as (typeof ORDEN_FONEMAS)[number])
+  );
 }

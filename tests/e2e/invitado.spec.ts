@@ -153,7 +153,7 @@ test("el progreso de la secuencia sobrevive a una recarga", async ({ page }) => 
   await expect(page.getByText("Eginda")).toBeVisible();
 
   await page.reload();
-  await expect(page.getByText("Eginda")).toBeVisible();
+  await expect(page.getByText("Eginda").first()).toBeVisible();
 });
 
 test("construye mimo sin verla escrita y la revela al acertar", async ({ page }) => {
@@ -300,8 +300,8 @@ test("Errepikatu hace una pausa antes de las silabas desordenadas", async ({ pag
 
 test("la discriminacion auditiva acepta la silaba correcta", async ({ page }) => {
   await sembrarPasos(page, ["grafema", "silabak", "errepikatu", "anclas"]);
-  await entrarEnLeccion(page, "5. Entzun eta aukeratu");
-  await expect(page.getByText("5 · Entzun eta aukeratu")).toBeVisible();
+  await entrarEnLeccion(page, "6. Entzun eta aukeratu");
+  await expect(page.getByText("6 · Entzun eta aukeratu")).toBeVisible();
 
   const opciones = page.locator('main button[aria-label^="Silaba "]');
   const total = await opciones.count();
@@ -317,10 +317,10 @@ test("la discriminacion auditiva acepta la silaba correcta", async ({ page }) =>
 });
 
 test("entzun pseudohitzak recorre las seis y lleva a elegir", async ({ page }) => {
-  await sembrarPasos(page, ["grafema", "silabak", "errepikatu", "anclas", "entzun"]);
-  await entrarEnLeccion(page, "6. Entzun pseudohitzak");
+  await sembrarPasos(page, ["grafema", "silabak", "errepikatu", "anclas", "pres", "entzun", "silabaInicial"]);
+  await entrarEnLeccion(page, "8. Entzun pseudohitzak");
 
-  await expect(page.getByText("6 · Entzun pseudohitzak")).toBeVisible();
+  await expect(page.getByText("8 · Entzun pseudohitzak")).toBeVisible();
   await expect(page.getByText(/^memi$/i)).toBeVisible();
   await expect(page.getByRole("button", { name: "Hasi sekuentzia" })).toBeVisible();
   await expect(page.locator('main button[aria-label^="Pseudohitza "]')).toHaveCount(0);
@@ -331,7 +331,7 @@ test("entzun pseudohitzak recorre las seis y lleva a elegir", async ({ page }) =
   });
   await page.getByRole("button", { name: "Hurrengo ariketa" }).click();
 
-  await expect(page.getByText("7 · Aukeratu pseudohitza")).toBeVisible();
+  await expect(page.getByText("9 · Aukeratu pseudohitza")).toBeVisible();
   await expect(page.locator('main button[aria-label^="Pseudohitza "]')).toHaveCount(4);
 });
 
@@ -349,7 +349,41 @@ test("Hitza recorre las palabras y lleva a la siguiente actividad", async ({ pag
   });
   await page.getByRole("button", { name: "Hurrengo ariketa" }).click();
 
-  await expect(page.getByText("5 · Entzun eta aukeratu")).toBeVisible();
+  await expect(page.getByText("5 · Silaba hitzetan")).toBeVisible();
+});
+
+test("la palabra pres muestra la silaba clave en rojo", async ({ page }) => {
+  await sembrarPasos(page, ["grafema", "silabak", "errepikatu", "anclas"]);
+  await entrarEnLeccion(page, "5. Silaba hitzetan");
+
+  await expect(page.getByText("5 · Silaba hitzetan")).toBeVisible();
+  const palabra = page.getByTestId("palabra-pres");
+  await expect(palabra).toHaveAttribute("data-palabra", "mamua");
+  await expect(palabra).toHaveAttribute("data-silaba-clave", "ma");
+  await expect(palabra.locator(".text-rose-600")).toHaveText("ma");
+});
+
+test("la t usa las nuevas listas pres e irakurri", async ({ page }) => {
+  await page.goto("/invitado");
+  await page.getByRole("button", { name: "t", exact: true }).click();
+  await expect(page.getByText("Aukeratu ariketa")).toBeVisible();
+
+  await page.getByRole("button", { name: "5. Silaba hitzetan" }).click();
+  await page.getByRole("button", { name: "Minuskula" }).click();
+  const palabra = page.getByTestId("palabra-pres");
+  await expect(palabra).toHaveAttribute("data-palabra", "tarta");
+  await expect(palabra).toHaveAttribute("data-silaba-clave", "ta");
+});
+
+test("la silaba inicial elige entre las silabas trabajadas", async ({ page }) => {
+  await sembrarPasos(page, ["grafema", "silabak", "errepikatu", "anclas", "pres"]);
+  await entrarEnLeccion(page, "7. Lehen silaba");
+
+  const imagen = page.getByTestId("imagen-silaba-inicial");
+  const clave = await imagen.getAttribute("data-silaba-clave");
+  expect(clave).toBeTruthy();
+  await page.getByRole("button", { name: `Silaba ${clave}` }).click();
+  await expect(page.getByText("Oso ondo!")).toBeVisible();
 });
 
 test("elegir pseudohitza acepta la opcion correcta", async ({ page }) => {
@@ -361,8 +395,8 @@ test("elegir pseudohitza acepta la opcion correcta", async ({ page }) => {
     "entzun",
     "pseudo",
   ]);
-  await entrarEnLeccion(page, "7. Aukeratu pseudohitza");
-  await expect(page.getByText("7 · Aukeratu pseudohitza")).toBeVisible();
+  await entrarEnLeccion(page, "9. Aukeratu pseudohitza");
+  await expect(page.getByText("9 · Aukeratu pseudohitza")).toBeVisible();
 
   const opciones = page.locator('main button[aria-label^="Pseudohitza "]');
   expect(await opciones.count()).toBe(4);
@@ -382,20 +416,22 @@ test("lectura y eleccion de imagen cierran la leccion", async ({ page }) => {
     "silabak",
     "errepikatu",
     "anclas",
+    "pres",
     "entzun",
+    "silabaInicial",
     "pseudo",
     "pseudoElegir",
   ]);
-  await entrarEnLeccion(page, "8. Irakurri");
-  await expect(page.getByText("8 · Irakurri hitzak")).toBeVisible();
+  await entrarEnLeccion(page, "10. Irakurri");
+  await expect(page.getByText("10 · Irakurri hitzak")).toBeVisible();
 
   for (let i = 0; i < 12; i += 1) {
-    if (await page.getByText("9 · Aukeratu irudia").isVisible()) break;
+    if (await page.getByText("11 · Aukeratu irudia").isVisible()) break;
     await page.getByRole("button", { name: "Jarraitu" }).click();
     await page.waitForTimeout(60);
   }
 
-  await expect(page.getByText("9 · Aukeratu irudia")).toBeVisible();
+  await expect(page.getByText("11 · Aukeratu irudia")).toBeVisible();
   for (let i = 0; i < 6; i += 1) {
     const palabra = await page
       .getByTestId("palabra-objetivo")
@@ -409,7 +445,7 @@ test("lectura y eleccion de imagen cierran la leccion", async ({ page }) => {
   await expect(page.getByLabel("3 izar")).toBeVisible();
 
   await page.getByRole("button", { name: "Hurrengo ariketa" }).click();
-  await expect(page.getByText("10 · Aukeratu hitza")).toBeVisible();
+  await expect(page.getByText("12 · Aukeratu hitza")).toBeVisible();
 
   for (let i = 0; i < 6; i += 1) {
     const palabra = await page
@@ -425,7 +461,7 @@ test("lectura y eleccion de imagen cierran la leccion", async ({ page }) => {
 
   await page.getByRole("button", { name: "Menua" }).click();
   await expect(page.getByText("Aukeratu ariketa")).toBeVisible();
-  await expect(page.getByText("10/10")).toBeVisible();
+  await expect(page.getByText("12/12")).toBeVisible();
 });
 
 test("un fallo en la eleccion de imagen da dos estrellas", async ({ page }) => {
@@ -439,7 +475,7 @@ test("un fallo en la eleccion de imagen da dos estrellas", async ({ page }) => {
     "pseudoElegir",
     "hitzak",
   ]);
-  await entrarEnLeccion(page, "9. Aukeratu irudia");
+  await entrarEnLeccion(page, "11. Aukeratu irudia");
 
   const opciones = page.locator('main button[aria-label^="Irudia "]');
   const objetivo = await page
@@ -590,7 +626,10 @@ test("vista visual sin audio: lee palabras y elige imagen", async ({ page }) => 
   ).toBeVisible();
 
   await page.getByRole("button", { name: /Irakurri hitzak/ }).click();
-  await expect(page.getByText(/^dadoa$/i)).toBeVisible();
+  const primera = await page
+    .getByTestId("palabra-lectura")
+    .getAttribute("data-palabra");
+  expect(primera).toBeTruthy();
   await expect(page.getByRole("button", { name: "Entzun" })).toHaveCount(0);
 
   for (let i = 0; i < 10; i += 1) {
@@ -653,7 +692,7 @@ test("inbertsak: selector global, presentacion y imagen + palabra", async ({ pag
 test("vista visual: imagen y tres palabras solo con fonemas trabajados", async ({ page }) => {
   await page.goto("/invitado");
 
-  await page.getByRole("button", { name: "t", exact: true }).click();
+  await page.getByRole("button", { name: "p", exact: true }).click();
   await page.getByRole("button", { name: /Aukeratu hitza/ }).click();
 
   await expect(page.getByText("Irudia eta hitza · Aukeratu hitza")).toBeVisible();

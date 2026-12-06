@@ -137,9 +137,215 @@ export const PALABRAS: readonly Palabra[] = [
   { id: "jolasa", fonema: "j", silabas: ["jo", "la", "sa"], audioKey: "palabras/jolasa", imagenKey: "palabras/jolasa" },
   { id: "judo", fonema: "j", silabas: ["ju", "do"], audioKey: "palabras/judo", imagenKey: "palabras/judo" },
   { id: "jaia", fonema: "j", silabas: ["ja", "ia"], audioKey: "palabras/jaia", imagenKey: "palabras/jaia" },
+  { id: "jarabea", fonema: "j", silabas: ["ja", "ra", "be", "a"], audioKey: "palabras/jarabea" },
+  // T: lista actualizada de pres/irakurri.
+  { id: "tutua", fonema: "t", silabas: ["tu", "tu", "a"], audioKey: "palabras/tutua" },
+  { id: "mateo", fonema: "t", silabas: ["ma", "te", "o"], audioKey: "palabras/mateo" },
+  // K: lista actualizada de irakurri.
+  { id: "kometa", fonema: "k", silabas: ["ko", "me", "ta"], audioKey: "palabras/kometa" },
+  { id: "katua", fonema: "k", silabas: ["ka", "tu", "a"], audioKey: "palabras/katua" },
+  { id: "katea", fonema: "k", silabas: ["ka", "te", "a"], audioKey: "palabras/katea" },
+  { id: "kotoia", fonema: "k", silabas: ["ko", "toi", "a"], audioKey: "palabras/kotoia" },
+  // L: lista actualizada de pres/irakurri.
+  { id: "lo", fonema: "l", silabas: ["lo"], audioKey: "palabras/lo" },
+  { id: "meloia", fonema: "l", silabas: ["me", "loi", "a"], audioKey: "palabras/meloia" },
+  // B y P: palabras que faltaban en la lista de irakurri.
+  { id: "bikotea", fonema: "b", silabas: ["bi", "ko", "te", "a"], audioKey: "palabras/bikotea" },
+  { id: "polita", fonema: "p", silabas: ["po", "li", "ta"], audioKey: "palabras/polita" },
+  // SXZ: grupo de lectura s/x/z.
+  { id: "sagua", fonema: "sxz", silabas: ["sa", "gu", "a"], audioKey: "palabras/sagua", imagenKey: "palabras/sagua" },
+  { id: "semaforoa", fonema: "sxz", silabas: ["se", "ma", "fo", "ro", "a"], audioKey: "palabras/semaforoa", imagenKey: "palabras/semaforoa" },
+  { id: "xilofonoa", fonema: "sxz", silabas: ["xi", "lo", "fo", "no", "a"], audioKey: "palabras/xilofonoa", imagenKey: "palabras/xilofonoa" },
+  { id: "soka", fonema: "sxz", silabas: ["so", "ka"], audioKey: "palabras/soka", imagenKey: "palabras/soka" },
+  { id: "zubia", fonema: "sxz", silabas: ["zu", "bi", "a"], audioKey: "palabras/zubia", imagenKey: "palabras/zubia" },
+  { id: "xakea", fonema: "sxz", silabas: ["xa", "ke", "a"], audioKey: "palabras/xakea", imagenKey: "palabras/xakea" },
+  { id: "pailazoa", fonema: "sxz", silabas: ["pai", "la", "zo", "a"], audioKey: "palabras/pailazoa", imagenKey: "palabras/pailazoa" },
+  { id: "sabela", fonema: "sxz", silabas: ["sa", "be", "la"], audioKey: "palabras/sabela", imagenKey: "palabras/sabela" },
+  { id: "zarata", fonema: "sxz", silabas: ["za", "ra", "ta"], audioKey: "palabras/zarata", imagenKey: "palabras/zarata" },
+  // TSTXTZ: grupo de lectura ts/tx/tz.
+  { id: "bihotza", fonema: "tstxtz", silabas: ["bi", "ho", "tza"], audioKey: "palabras/bihotza", imagenKey: "palabras/bihotza" },
+  { id: "txerria", fonema: "tstxtz", silabas: ["txe", "rri", "a"], audioKey: "palabras/txerria", imagenKey: "palabras/txerria" },
+  { id: "tximeleta", fonema: "tstxtz", silabas: ["txi", "me", "le", "ta"], audioKey: "palabras/tximeleta", imagenKey: "palabras/tximeleta" },
+  { id: "otsoa", fonema: "tstxtz", silabas: ["o", "tso", "a"], audioKey: "palabras/otsoa", imagenKey: "palabras/otsoa" },
+  { id: "itsulapikoa", fonema: "tstxtz", silabas: ["i", "tsu", "la", "pi", "ko", "a"], audioKey: "palabras/itsulapikoa", imagenKey: "palabras/itsulapikoa" },
+  { id: "motxila", fonema: "tstxtz", silabas: ["mo", "txi", "la"], audioKey: "palabras/motxila", imagenKey: "palabras/motxila" },
+  { id: "txoria", fonema: "tstxtz", silabas: ["txo", "ri", "a"], audioKey: "palabras/txoria", imagenKey: "palabras/txoria" },
+  { id: "zuhaitza", fonema: "tstxtz", silabas: ["zu", "hai", "tza"], audioKey: "palabras/zuhaitza", imagenKey: "palabras/zuhaitza" },
+  { id: "itsasoa", fonema: "tstxtz", silabas: ["i", "tsa", "so", "a"], audioKey: "palabras/itsasoa", imagenKey: "palabras/itsasoa" },
+  // Inversas de lectura: ar, al, an y as/az.
+  { id: "ardia", fonema: "ar", silabas: ["ar", "di", "a"], audioKey: "palabras/ardia", imagenKey: "palabras/ardia" },
+  { id: "erdia", fonema: "ar", silabas: ["er", "di", "a"], audioKey: "palabras/erdia", imagenKey: "palabras/erdia" },
+  { id: "irteera", fonema: "ar", silabas: ["ir", "te", "e", "ra"], audioKey: "palabras/irteera", imagenKey: "palabras/irteera" },
+  { id: "ordua", fonema: "ar", silabas: ["or", "du", "a"], audioKey: "palabras/ordua", imagenKey: "palabras/ordua" },
+  { id: "urmaela", fonema: "ar", silabas: ["ur", "ma", "e", "la"], audioKey: "palabras/urmaela", imagenKey: "palabras/urmaela" },
+  { id: "aldaketa", fonema: "al", silabas: ["al", "da", "ke", "ta"], audioKey: "palabras/aldaketa", imagenKey: "palabras/aldaketa" },
+  { id: "landarea", fonema: "an", silabas: ["lan", "da", "re", "a"], audioKey: "palabras/landarea", imagenKey: "palabras/landarea" },
+  { id: "ondo", fonema: "an", silabas: ["on", "do"], audioKey: "palabras/ondo", imagenKey: "palabras/ondo" },
+  { id: "interesgarria", fonema: "an", silabas: ["in", "te", "res", "ga", "rri", "a"], audioKey: "palabras/interesgarria" },
+  { id: "azkena", fonema: "asaz", silabas: ["az", "ke", "na"], audioKey: "palabras/azkena", imagenKey: "palabras/azkena" },
+  { id: "eskua", fonema: "asaz", silabas: ["es", "ku", "a"], audioKey: "palabras/eskua", imagenKey: "palabras/eskua" },
+  { id: "izkina", fonema: "asaz", silabas: ["iz", "ki", "na"], audioKey: "palabras/izkina", imagenKey: "palabras/izkina" },
+  { id: "ostadarra", fonema: "asaz", silabas: ["os", "ta", "da", "rra"], audioKey: "palabras/ostadarra", imagenKey: "palabras/ostadarra" },
+  { id: "uztaila", fonema: "asaz", silabas: ["uz", "tai", "la"], audioKey: "palabras/uztaila", imagenKey: "palabras/uztaila" },
+  // Trabadak: r y l.
+  { id: "zebra", fonema: "trabadak-r", silabas: ["ze", "bra"], audioKey: "palabras/zebra", imagenKey: "palabras/zebra" },
+  { id: "trena", fonema: "trabadak-r", silabas: ["tre", "na"], audioKey: "palabras/trena", imagenKey: "palabras/trena" },
+  { id: "printzesa", fonema: "trabadak-r", silabas: ["prin", "tze", "sa"], audioKey: "palabras/printzesa", imagenKey: "palabras/printzesa" },
+  { id: "mikrofonoa", fonema: "trabadak-r", silabas: ["mi", "kro", "fo", "no", "a"], audioKey: "palabras/mikrofonoa", imagenKey: "palabras/mikrofonoa" },
+  { id: "deabrua", fonema: "trabadak-r", silabas: ["de", "a", "bru", "a"], audioKey: "palabras/deabrua", imagenKey: "palabras/deabrua" },
+  { id: "brokolia", fonema: "trabadak-r", silabas: ["bro", "ko", "li", "a"], audioKey: "palabras/brokolia", imagenKey: "palabras/brokolia" },
+  { id: "dragoia", fonema: "trabadak-r", silabas: ["dra", "goi", "a"], audioKey: "palabras/dragoia", imagenKey: "palabras/dragoia" },
+  { id: "platera", fonema: "trabadak-l", silabas: ["pla", "te", "ra"], audioKey: "palabras/platera", imagenKey: "palabras/platera" },
+  { id: "atleta", fonema: "trabadak-l", silabas: ["a", "tle", "ta"], audioKey: "palabras/atleta", imagenKey: "palabras/atleta" },
+  { id: "klipa", fonema: "trabadak-l", silabas: ["kli", "pa"], audioKey: "palabras/klipa", imagenKey: "palabras/klipa" },
+  { id: "blokea", fonema: "trabadak-l", silabas: ["blo", "ke", "a"], audioKey: "palabras/blokea", imagenKey: "palabras/blokea" },
+  { id: "kluba", fonema: "trabadak-l", silabas: ["klu", "ba"], audioKey: "palabras/kluba" },
+  { id: "flamenkoa", fonema: "trabadak-l", silabas: ["fla", "men", "ko", "a"], audioKey: "palabras/flamenkoa", imagenKey: "palabras/flamenkoa" },
 ];
 
-/** Extensiones aceptadas para las fotos, en orden de preferencia (hoy son png). */
+/**
+ * Categorias editoriales de cada letra.
+ * `pres` presenta silabas dentro de palabras reales y alimenta los dos
+ * ejercicios nuevos; `irakurri` alimenta el bloque Erabili.
+ * Una palabra puede estar en las dos categorias.
+ */
+export type CategoriaPalabra = "pres" | "irakurri";
+
+export const PALABRAS_PRES: Readonly<Record<string, readonly string[]>> = {
+  m: ["mamua", "meloi", "mimo", "momia", "musu"],
+  t: ["tarta", "telefonoa", "tirita", "tomatea", "tutua"],
+  k: ["kamioia", "kea", "kirola", "komikia", "kuadernoa"],
+  l: ["lamia", "lehoia", "limoia", "lo", "luma"],
+  b: ["baloia", "begia", "bi", "bota", "burua"],
+  p: ["patata", "pelikula", "pilota", "pozik", "puxika"],
+  d: ["dadoa", "denda", "dirua", "domino", "dutxa"],
+  n: ["natura", "neska", "ninia", "nota", "nuklearra"],
+  f: ["farola", "festa", "fideo", "foka", "futbola"],
+  g: ["gaileta", "gela", "gibela", "gorila", "gutuna"],
+  r: ["ura", "lorea", "haria", "loroa", "garuna"],
+  rr: ["arraina", "erregea", "iturria", "borrokatu", "errugbia"],
+  j: ["janaria", "jendea", "jirafa", "jolasa", "judo"],
+  sxz: ["sagua", "semaforoa", "xilofonoa", "soka", "zubia"],
+  tstxtz: ["bihotza", "txerria", "tximeleta", "otsoa", "itsulapikoa"],
+  ar: ["ardia", "erdia", "irteera", "ordua", "urmaela"],
+  al: ["aldaketa"],
+  an: ["landarea", "ondo", "interesgarria"],
+  asaz: ["azkena", "eskua", "izkina", "ostadarra", "uztaila"],
+  "trabadak-r": ["zebra", "trena", "printzesa", "mikrofonoa", "deabrua"],
+  "trabadak-l": ["platera", "atleta", "klipa", "blokea", "kluba"],
+};
+
+export const PALABRAS_IRAKURRI: Readonly<Record<string, readonly string[]>> = {
+  m: ["mamua", "umea", "mimo", "ama", "amama", "momia"],
+  t: ["autoa", "aita", "mateo", "atea", "tomatea", "tutua"],
+  k: ["kometa", "katua", "katea", "kotoia", "kamioia", "kea", "komikia"],
+  l: ["kaiola", "meloia", "mailua", "lamia", "lehoia", "limoia", "lo", "luma"],
+  b: ["balea", "bibotea", "botika", "bikotea", "botoia", "baloia", "bi", "bota"],
+  p: ["lapikoa", "tipula", "potolo", "polita", "patata", "pelikula", "pilota"],
+  d: ["diana", "diadema", "dadoa", "domino"],
+  n: ["kanoa", "pianoa", "nekatuta", "labana", "ninia", "nota"],
+  f: ["familia", "foku", "foka", "fideo"],
+  g: ["gaileta", "gela", "gibela", "gutuna", "negua"],
+  r: ["piramidea", "oreina", "haragia", "euria", "ura", "lorea", "haria", "loroa", "garuna"],
+  rr: ["arraina", "erregea", "iturria", "borrokatu"],
+  j: ["jaia", "jarabea", "janaria", "judo", "jirafa"],
+  sxz: ["sagua", "semaforoa", "xilofonoa", "soka", "zubia", "xakea", "pailazoa", "sabela", "zarata"],
+  tstxtz: ["bihotza", "txerria", "tximeleta", "otsoa", "itsulapikoa", "motxila", "txoria", "zuhaitza", "itsasoa"],
+  ar: ["ardia", "erdia", "irteera", "ordua", "urmaela"],
+  al: [],
+  an: [],
+  asaz: ["azkena", "eskua", "izkina", "ostadarra", "uztaila"],
+  "trabadak-r": ["zebra", "trena", "printzesa", "mikrofonoa", "deabrua", "brokolia", "dragoia"],
+  "trabadak-l": ["platera", "atleta", "klipa", "blokea", "kluba", "flamenkoa"],
+};
+
+/** Repasos de tres letras; se alimentan de las listas de `irakurri`. */
+export interface Repaso {
+  id: string;
+  letras: readonly string[];
+  etiqueta: string;
+}
+
+export const REPASOS: readonly Repaso[] = [
+  { id: "mtk", letras: ["m", "t", "k"], etiqueta: "m · t · k" },
+  { id: "lbp", letras: ["l", "b", "p"], etiqueta: "l · b · p" },
+  { id: "dnf", letras: ["d", "n", "f"], etiqueta: "d · n · f" },
+  { id: "grj", letras: ["g", "r", "j"], etiqueta: "g · r · j" },
+  { id: "sxz", letras: ["sxz"], etiqueta: "s · x · z" },
+  { id: "tstxtz", letras: ["tstxtz"], etiqueta: "ts · tx · tz" },
+];
+
+export function palabraPorId(id: string): Palabra | undefined {
+  return PALABRAS.find((palabra) => palabra.id === id);
+}
+
+export function palabrasDeCategoria(
+  fonema: string,
+  categoria: CategoriaPalabra
+): Palabra[] {
+  const lista = categoria === "pres" ? PALABRAS_PRES[fonema] : PALABRAS_IRAKURRI[fonema];
+  return (lista ?? []).flatMap((id) => {
+    const palabra = palabraPorId(id);
+    return palabra ? [palabra] : [];
+  });
+}
+
+export function palabrasPres(fonema: string): Palabra[] {
+  return palabrasDeCategoria(fonema, "pres");
+}
+
+export function palabrasIrakurri(fonema: string): Palabra[] {
+  return palabrasDeCategoria(fonema, "irakurri");
+}
+
+/** Repaso: union de las listas de irakurri de sus letras, sin duplicados. */
+export function palabrasDeRepaso(id: string): Palabra[] {
+  const repaso = REPASOS.find((candidato) => candidato.id === id);
+  if (!repaso) return [];
+  if (repaso.letras.length === 1) return palabrasIrakurri(repaso.letras[0]);
+  const vistas = new Set<string>();
+  return repaso.letras.flatMap((letra) =>
+    palabrasIrakurri(letra).filter((palabra) => {
+      if (vistas.has(palabra.id)) return false;
+      vistas.add(palabra.id);
+      return true;
+    })
+  );
+}
+
+function conAudio(palabras: readonly Palabra[]): Palabra[] {
+  return palabras.filter((palabra) => claveAudioPalabra(palabra) in DURACIONES_MS);
+}
+
+export function palabrasPresConAudio(fonema: string): Palabra[] {
+  return conAudio(palabrasPres(fonema));
+}
+
+export function palabrasIrakurriConAudio(fonema: string): Palabra[] {
+  return conAudio(palabrasIrakurri(fonema));
+}
+
+export function palabrasPresConAudioPermitidas(fonema: string): Palabra[] {
+  return palabrasPresConAudio(fonema).filter((palabra) =>
+    palabraUsaSoloFonemasTrabajados(textoPalabra(palabra), fonema)
+  );
+}
+
+export function palabrasIrakurriConAudioPermitidas(fonema: string): Palabra[] {
+  return palabrasIrakurriConAudio(fonema).filter((palabra) =>
+    palabraUsaSoloFonemasTrabajados(textoPalabra(palabra), fonema)
+  );
+}
+
+export function palabrasIrakurriConImagenPermitidas(fonema: string): Palabra[] {
+  return palabrasIrakurri(fonema).filter(
+    (palabra) =>
+      palabra.imagenKey !== undefined &&
+      palabraUsaSoloFonemasTrabajados(textoPalabra(palabra), fonema)
+  );
+}
+
+
 export const EXTENSIONES_IMAGEN = ["png", "webp", "jpg", "jpeg", "svg"] as const;
 
 export function palabrasDeFonema(fonema: string): Palabra[] {
@@ -154,7 +360,12 @@ export function rutaImagenPalabra(id: string, extension: string): string {
   return `/img/v1/palabras/${id}.${extension}`;
 }
 
+const FONEMAS_AUDIO_POR_LETRA = new Set(["b", "k", "l", "t"]);
+
 export function claveAudioPalabra(palabra: Palabra): string {
+  if (FONEMAS_AUDIO_POR_LETRA.has(palabra.fonema)) {
+    return claveAudio(palabra.fonema, textoPalabra(palabra));
+  }
   return palabra.audioKey ?? claveAudio(palabra.fonema, textoPalabra(palabra));
 }
 
@@ -208,7 +419,7 @@ export function fonemasConImagen(): string[] {
  * y todas sus silabas (cada ficha del banco suena al colocarla).
  */
 export function palabrasParaConstruir(fonema: string): Palabra[] {
-  return palabrasConAudioPermitidas(fonema).filter(
+  return palabrasIrakurriConAudioPermitidas(fonema).filter(
     (palabra) => palabra.silabas.every((silaba) => claveSilaba(palabra.fonema, silaba) in DURACIONES_MS)
   );
 }

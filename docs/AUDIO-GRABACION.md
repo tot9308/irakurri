@@ -1,6 +1,8 @@
 # Grabación de audio — lista completa
 
 > **Objetivo:** mantener el inventario de grabación completo y dejar constancia de lo que ya existe y de lo que falta.
+> **Nota de actualización:** además del lote de `m` y vocales, ya existen grabaciones de `b`, `k`, `l`, `t` y nuevas pseudopalabras (`kako…`, `teti…`, `leli`). El inventario detallado de abajo es histórico; la fuente vigente de duraciones es `lib/audio-provider/manifest.ts` y `npm run audio:check`.
+
 > **Fecha de referencia:** 1 de diciembre de 2026.
 
 **Leyenda:** ♻️ existe y está normalizado · ⬜ todavía no existe · 🧪 propuesta pendiente de validar.

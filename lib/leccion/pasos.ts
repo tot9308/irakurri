@@ -1,4 +1,5 @@
 import { textoPalabra, type Palabra } from "@/lib/palabras";
+import { VOCALES } from "@/lib/vocales";
 
 /**
  * Progresion didactica de la letra (10 pasos), en el orden acordado:
@@ -10,7 +11,9 @@ export const PASOS = [
   "silabak",
   "errepikatu",
   "anclas",
+  "pres",
   "entzun",
+  "silabaInicial",
   "pseudo",
   "pseudoElegir",
   "hitzak",
@@ -23,6 +26,7 @@ export type PasoId = (typeof PASOS)[number];
 /** Pasos con correccion automatica; solo estos pueden mostrar estrellas. */
 export const PASOS_PUNTUABLES = [
   "entzun",
+  "silabaInicial",
   "pseudoElegir",
   "irudia",
   "irudiaHitza",
@@ -33,7 +37,9 @@ export const ETIQUETAS: Record<PasoId, string> = {
   silabak: "Silaba: m + a = ma",
   errepikatu: "Errepikatu silabak",
   anclas: "Hitza lehenengoa",
+  pres: "Silaba hitzetan",
   entzun: "Entzun eta aukeratu",
+  silabaInicial: "Aukeratu lehen silaba",
   pseudo: "Entzun pseudohitzak",
   pseudoElegir: "Aukeratu pseudohitza",
   hitzak: "Irakurri hitzak",
@@ -47,7 +53,9 @@ export const ETIQUETAS_CORTAS: Record<PasoId, string> = {
   silabak: "Silabak",
   errepikatu: "Errepikatu",
   anclas: "Hitza",
+  pres: "Silaba hitzetan",
   entzun: "Entzun eta aukeratu",
+  silabaInicial: "Lehen silaba",
   pseudo: "Entzun pseudohitzak",
   pseudoElegir: "Aukeratu pseudohitza",
   hitzak: "Irakurri",
@@ -146,6 +154,19 @@ function rondasDePalabrasBase(
 /** Pseudopalabras CV construidas solo con silabas de la letra (a validar). */
 export const PSEUDOPALABRAS = ["memi", "mimu", "mumo", "moma", "memu", "mume"];
 
+/** Pseudopalabras con grabacion por fonema; no se mezclan entre letras. */
+export const PSEUDOPALABRAS_POR_FONEMA: Readonly<Record<string, readonly string[]>> = {
+  m: PSEUDOPALABRAS,
+  b: [],
+  k: ["kako", "keki", "keku", "kiku", "kuke", "kuko"],
+  l: ["leli"],
+  t: ["teti", "tetu", "titu", "tota", "tute", "tuto"],
+};
+
+export function pseudopalabrasDeFonema(fonema: string): readonly string[] {
+  return PSEUDOPALABRAS_POR_FONEMA[fonema] ?? [];
+}
+
 export interface RondaPseudopalabra {
   objetivo: string;
   opciones: string[];
@@ -155,12 +176,13 @@ export interface RondaPseudopalabra {
 export function rondasDePseudopalabras(
   total: number,
   semilla: number,
-  opcionesPorRonda = 4
+  opcionesPorRonda = 4,
+  disponibles: readonly string[] = PSEUDOPALABRAS
 ): RondaPseudopalabra[] {
   const objetivos: string[] = [];
   let vuelta = 0;
-  while (objetivos.length < total) {
-    for (const pseudopalabra of barajar(PSEUDOPALABRAS, semilla + vuelta)) {
+  while (objetivos.length < total && disponibles.length > 0) {
+    for (const pseudopalabra of barajar(disponibles, semilla + vuelta)) {
       objetivos.push(pseudopalabra);
       if (objetivos.length >= total) break;
     }
@@ -169,7 +191,7 @@ export function rondasDePseudopalabras(
 
   return objetivos.map((objetivo, indice) => {
     const otras = barajar(
-      PSEUDOPALABRAS.filter((p) => p !== objetivo),
+      disponibles.filter((p) => p !== objetivo),
       semilla + indice
     ).slice(0, Math.max(0, opcionesPorRonda - 1));
     return {
@@ -186,6 +208,42 @@ export function silabasDePseudopalabra(pseudopalabra: string): string[] {
     silabas.push(pseudopalabra.slice(i, i + 2));
   }
   return silabas;
+}
+
+/** Silaba clave que se trabaja en una palabra (la primera que contiene el fonema). */
+export function silabaClavePalabra(
+  palabra: Palabra,
+  fonema: string
+): string | undefined {
+  const texto = textoPalabra(palabra);
+  let elegida: { silaba: string; posicion: number } | undefined;
+
+  for (const vocal of VOCALES) {
+    const candidata = `${fonema}${vocal}`;
+    const posicion = texto.indexOf(candidata);
+    if (posicion === -1) continue;
+    if (!elegida || posicion < elegida.posicion) {
+      elegida = { silaba: candidata, posicion };
+    }
+  }
+
+  if (elegida) return elegida.silaba;
+  return palabra.silabas.find((silaba) => silaba.includes(fonema));
+}
+
+/** Silaba-ancla para la presentacion de palabras en la etapa Hasi. */
+export function partesDePalabraConSilaba(
+  palabra: Palabra,
+  silabaClave: string
+): { antes: string; clave: string; despues: string } | null {
+  const texto = textoPalabra(palabra);
+  const posicion = texto.indexOf(silabaClave);
+  if (posicion === -1) return null;
+  return {
+    antes: texto.slice(0, posicion),
+    clave: silabaClave,
+    despues: texto.slice(posicion + silabaClave.length),
+  };
 }
 
 /** Primera palabra disponible cuyo texto empieza por esa silaba (palabra-ancla). */

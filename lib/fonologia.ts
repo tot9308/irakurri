@@ -30,6 +30,16 @@ export type FonemaProgresion = (typeof ORDEN_FONEMAS)[number];
 
 const VOCALES = ["a", "e", "i", "o", "u"] as const;
 const DIGRAFOS = ["rr", "ts", "tx", "tz"] as const;
+const GRUPOS_FONEMAS: Record<string, readonly string[]> = {
+  sxz: ["s", "x", "z"],
+  tstxtz: ["ts", "tx", "tz"],
+  ar: ["r"],
+  al: ["l"],
+  an: ["n"],
+  asaz: ["z"],
+  "trabadak-r": ["rr"],
+  "trabadak-l": ["l"],
+};
 
 /** Separa una palabra en grafemas, respetando los digrafos. */
 export function segmentarGrafemas(texto: string): string[] {
@@ -52,7 +62,16 @@ export function segmentarGrafemas(texto: string): string[] {
 /** Fonemas permitidos hasta la letra indicada, incluida ella. */
 export function fonemasTrabajadosHasta(fonema: string): Set<string> {
   const posicion = (ORDEN_FONEMAS as readonly string[]).indexOf(fonema);
-  if (posicion === -1) return new Set(VOCALES);
+  if (posicion === -1) {
+    const grupo = GRUPOS_FONEMAS[fonema];
+    if (!grupo) return new Set(VOCALES);
+    const ultimo = grupo[grupo.length - 1] ?? "";
+    const posicionGrupo = (ORDEN_FONEMAS as readonly string[]).indexOf(ultimo);
+    return new Set([
+      ...VOCALES,
+      ...ORDEN_FONEMAS.slice(0, Math.max(0, posicionGrupo + 1)),
+    ]);
+  }
   return new Set([
     ...VOCALES,
     ...ORDEN_FONEMAS.slice(0, posicion + 1),

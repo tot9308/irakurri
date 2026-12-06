@@ -1,6 +1,8 @@
 import { describe, it, expect } from "vitest";
 import {
   PALABRAS,
+  PALABRAS_IRAKURRI,
+  PALABRAS_PRES,
   bancoDeSilabas,
   claveAudioPalabra,
   fonemasConImagen,
@@ -9,7 +11,10 @@ import {
   palabrasConImagen,
   palabrasConImagenPermitidas,
   palabrasDeFonema,
+  palabrasDeRepaso,
+  palabrasIrakurri,
   palabrasParaConstruir,
+  palabrasPres,
   rutaImagenPalabra,
   textoPalabra,
 } from "@/lib/palabras";
@@ -39,6 +44,8 @@ describe("palabras", () => {
       "autoa",
       "aita",
       "atea",
+      "tutua",
+      "mateo",
     ]);
     expect(palabrasDeFonema("k").map((p) => p.id)).toEqual([
       "kamioia",
@@ -46,6 +53,10 @@ describe("palabras", () => {
       "kirola",
       "komikia",
       "kuadernoa",
+      "kometa",
+      "katua",
+      "katea",
+      "kotoia",
     ]);
   });
 
@@ -60,6 +71,7 @@ describe("palabras", () => {
       "bibotea",
       "botika",
       "botoia",
+      "bikotea",
     ]);
     expect(palabrasDeFonema("p").map((p) => p.id)).toEqual([
       "patata",
@@ -70,21 +82,37 @@ describe("palabras", () => {
       "lapikoa",
       "tipula",
       "potolo",
+      "polita",
     ]);
   });
 
-  it("no ofrece b ni p hasta que exista su audio", () => {
-    expect(palabrasConAudio("b")).toEqual([]);
+  it("ofrece audio de b, k, l y t, y deja p pendiente", () => {
+    expect(palabrasConAudio("b").map((p) => p.id)).toContain("baloia");
+    expect(palabrasConAudio("t").map((p) => p.id)).toEqual([
+      "tarta",
+      "telefonoa",
+      "tirita",
+      "tomatea",
+      "autoa",
+      "aita",
+      "atea",
+      "tutua",
+      "mateo",
+    ]);
+    expect(palabrasConAudio("k").map((p) => p.id)).toEqual([
+      "kamioia",
+      "kea",
+      "kirola",
+      "komikia",
+      "kuadernoa",
+      "kometa",
+      "katua",
+      "katea",
+      "kotoia",
+    ]);
+    expect(palabrasConAudio("l").map((p) => p.id)).toContain("meloia");
     expect(palabrasConAudio("p")).toEqual([]);
-    expect(palabrasParaConstruir("b")).toEqual([]);
     expect(palabrasParaConstruir("p")).toEqual([]);
-  });
-
-  it("no ofrece t ni k hasta que exista su audio", () => {
-    expect(palabrasConAudio("t")).toEqual([]);
-    expect(palabrasConAudio("k")).toEqual([]);
-    expect(palabrasParaConstruir("t")).toEqual([]);
-    expect(palabrasParaConstruir("k")).toEqual([]);
   });
 
   it("ofrece palabras con imagen aunque todavia no tengan audio", () => {
@@ -130,13 +158,43 @@ describe("palabras", () => {
 
   it("solo abre la vista visual para letras con al menos tres fotos", () => {
     const visuales = fonemasConImagen();
-    expect(visuales).toEqual(["m", "t", "k", "l", "b", "p", "d", "n", "f", "g", "r", "rr", "j"]);
+    expect(visuales).toEqual([
+      "m",
+      "t",
+      "k",
+      "l",
+      "b",
+      "p",
+      "d",
+      "n",
+      "f",
+      "g",
+      "r",
+      "rr",
+      "j",
+      "sxz",
+      "tstxtz",
+      "ar",
+      "asaz",
+      "trabadak-r",
+      "trabadak-l",
+    ]);
     visuales.forEach((fonema) => {
       expect(palabrasConImagen(fonema).length).toBeGreaterThanOrEqual(3);
     });
   });
 
   it("descompone en silabas que reconstruyen la palabra", () => {
+    const grupos = new Set([
+      "sxz",
+      "tstxtz",
+      "ar",
+      "al",
+      "an",
+      "asaz",
+      "trabadak-r",
+      "trabadak-l",
+    ]);
     PALABRAS.forEach((palabra) => {
       expect(textoPalabra(palabra)).toBe(palabra.id);
       expect(palabra.silabas.length).toBeGreaterThan(0);
@@ -145,8 +203,49 @@ describe("palabras", () => {
         // Los grupos rr y algunos clusters pueden ocupar 4 caracteres.
         expect(silaba.length).toBeLessThanOrEqual(4);
       });
-      expect(palabra.silabas.some((silaba) => silaba.includes(palabra.fonema))).toBe(true);
+      if (!grupos.has(palabra.fonema)) {
+        expect(palabra.silabas.some((silaba) => silaba.includes(palabra.fonema))).toBe(true);
+      }
     });
+  });
+
+  it("mantiene separadas las listas pres e irakurri", () => {
+    expect(palabrasPres("m").map((p) => p.id)).toEqual([
+      "mamua",
+      "meloi",
+      "mimo",
+      "momia",
+      "musu",
+    ]);
+    expect(palabrasIrakurri("m").map((p) => p.id)).toEqual([
+      "mamua",
+      "umea",
+      "mimo",
+      "ama",
+      "amama",
+      "momia",
+    ]);
+    expect(palabrasIrakurri("t").map((p) => p.id)).toEqual([
+      ...PALABRAS_IRAKURRI.t,
+    ]);
+    expect(PALABRAS_PRES.k).toEqual([
+      "kamioia",
+      "kea",
+      "kirola",
+      "komikia",
+      "kuadernoa",
+    ]);
+    expect(PALABRAS_IRAKURRI.k).toContain("kometa");
+  });
+
+  it("construye los repasos con las listas de irakurri y sin duplicados", () => {
+    const mtk = palabrasDeRepaso("mtk").map((p) => p.id);
+    expect(mtk).toContain("mamua");
+    expect(mtk).toContain("atea");
+    expect(mtk).toContain("kometa");
+    expect(new Set(mtk).size).toBe(mtk.length);
+    expect(palabrasDeRepaso("sxz").map((p) => p.id)).toContain("xakea");
+    expect(palabrasDeRepaso("desconocido")).toEqual([]);
   });
 
   it("solo ofrece palabras con grabacion completa, nunca unidas por silabas", () => {
@@ -200,6 +299,6 @@ describe("palabras", () => {
   });
 
   it("deriva del manifest los fonemas disponibles", () => {
-    expect(fonemasConAudio()).toEqual(["m"]);
+    expect(fonemasConAudio()).toEqual(["m", "k", "t", "l", "b"]);
   });
 });

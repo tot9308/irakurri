@@ -8,7 +8,7 @@ import { reproducirSilabas } from "@/lib/audio-provider/reproduccion";
 import { useProveedorAudio } from "@/lib/audio-provider/useProveedorAudio";
 import { formatearTexto, type FormatoTexto } from "@/lib/formato-texto";
 import {
-  PSEUDOPALABRAS,
+  pseudopalabrasDeFonema,
   rondasDePseudopalabras,
   silabasDePseudopalabra,
 } from "@/lib/leccion/pasos";
@@ -42,7 +42,10 @@ export function PasoElegirPseudohitza({
   onResultado,
 }: PasoElegirPseudohitzaProps) {
   const proveedor = useProveedorAudio();
-  const [rondas] = useState(() => rondasDePseudopalabras(TOTAL_RONDAS, 53, 4));
+  const pseudos = pseudopalabrasDeFonema(fonema);
+  const [rondas] = useState(() =>
+    rondasDePseudopalabras(TOTAL_RONDAS, 53, 4, pseudos)
+  );
   const [indice, setIndice] = useState(0);
   const [elegida, setElegida] = useState<string | null>(null);
   const [acierto, setAcierto] = useState<boolean | null>(null);
@@ -65,8 +68,8 @@ export function PasoElegirPseudohitza({
   }, [proveedor, fonema, objetivo, clave]);
 
   useEffect(() => {
-    proveedor.precargar(PSEUDOPALABRAS.map((p) => claveAudio("pseudohitzak", p)));
-  }, [proveedor]);
+    proveedor.precargar(pseudos.map((p) => claveAudio("pseudohitzak", p)));
+  }, [proveedor, pseudos]);
 
   useEffect(() => {
     const temporizador = setTimeout(reproducir, 350);

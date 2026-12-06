@@ -7,9 +7,12 @@ import {
   barajar,
   combinacionSilaba,
   opcionesDeSilaba,
+  partesDePalabraConSilaba,
+  pseudopalabrasDeFonema,
   rondasDePalabras,
   rondasDePseudopalabras,
   rondasDeSilabas,
+  silabaClavePalabra,
   silabasDePseudopalabra,
 } from "@/lib/leccion/pasos";
 import { palabrasConAudio, palabrasDeFonema, textoPalabra } from "@/lib/palabras";
@@ -24,7 +27,9 @@ describe("leccion de la letra", () => {
       "silabak",
       "errepikatu",
       "anclas",
+      "pres",
       "entzun",
+      "silabaInicial",
       "pseudo",
       "pseudoElegir",
       "hitzak",
@@ -81,6 +86,25 @@ describe("leccion de la letra", () => {
     });
   });
 
+  it("no mezcla pseudopalabras entre fonemas", () => {
+    expect(pseudopalabrasDeFonema("k")).toEqual([
+      "kako",
+      "keki",
+      "keku",
+      "kiku",
+      "kuke",
+      "kuko",
+    ]);
+    expect(pseudopalabrasDeFonema("b")).toEqual([]);
+    const rondas = rondasDePseudopalabras(3, 5, 4, pseudopalabrasDeFonema("t"));
+    rondas.forEach((ronda) => {
+      expect(pseudopalabrasDeFonema("t")).toContain(ronda.objetivo);
+      expect(ronda.opciones.every((opcion) => pseudopalabrasDeFonema("t").includes(opcion))).toBe(
+        true
+      );
+    });
+  });
+
   it("encuentra la palabra-ancla por el inicio del texto", () => {
     const ancla = anclaDeSilaba("ma", PALABRAS);
     expect(ancla?.silabas[0]).toBe("ma");
@@ -89,6 +113,31 @@ describe("leccion de la letra", () => {
       const encontrada = anclaDeSilaba(silaba, PALABRAS);
       if (encontrada) expect(textoPalabra(encontrada).startsWith(silaba)).toBe(true);
     });
+  });
+
+  it("extrae la silaba clave que se trabaja en una palabra", () => {
+    const buscar = (id: string, fonema: string) => {
+      const palabra = palabrasDeFonema(fonema).find((candidata) => candidata.id === id);
+      expect(palabra).toBeDefined();
+      return palabra ? silabaClavePalabra(palabra, fonema) : undefined;
+    };
+
+    expect(buscar("mamua", "m")).toBe("ma");
+    expect(buscar("momia", "m")).toBe("mo");
+    expect(buscar("tarta", "t")).toBe("ta");
+    expect(buscar("kuadernoa", "k")).toBe("ku");
+    expect(buscar("ura", "r")).toBe("ra");
+    expect(buscar("arraina", "rr")).toBe("rra");
+
+    const mamua = palabrasDeFonema("m").find((palabra) => palabra.id === "mamua");
+    expect(mamua).toBeDefined();
+    if (mamua) {
+      expect(partesDePalabraConSilaba(mamua, "ma")).toEqual({
+        antes: "",
+        clave: "ma",
+        despues: "mua",
+      });
+    }
   });
 
   it("encuentra anclas de b y p por el inicio del texto", () => {

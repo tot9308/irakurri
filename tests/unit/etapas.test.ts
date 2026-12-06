@@ -5,8 +5,19 @@ import { PASOS } from "@/lib/leccion/pasos";
 describe("etapas del menu", () => {
   it("reparte los pasos en Hasi, Finkatu y Erabili", () => {
     expect(ETAPAS.map((e) => e.id)).toEqual(["hasi", "finkatu", "erabili"]);
-    expect(pasosDeEtapa("hasi")).toEqual(["grafema", "silabak", "errepikatu", "anclas"]);
-    expect(pasosDeEtapa("finkatu")).toEqual(["entzun", "pseudo", "pseudoElegir"]);
+    expect(pasosDeEtapa("hasi")).toEqual([
+      "grafema",
+      "silabak",
+      "errepikatu",
+      "anclas",
+      "pres",
+    ]);
+    expect(pasosDeEtapa("finkatu")).toEqual([
+      "entzun",
+      "silabaInicial",
+      "pseudo",
+      "pseudoElegir",
+    ]);
     expect(pasosDeEtapa("erabili")).toEqual(["hitzak", "irudia", "irudiaHitza"]);
   });
 
@@ -28,10 +39,13 @@ describe("etapas del menu", () => {
     expect(etapaDePaso("irudia")).toBe("erabili");
   });
 
-  it("mantiene la numeracion global 1..10", () => {
+  it("mantiene la numeracion global 1..12", () => {
     expect(indiceGlobal("grafema")).toBe(1);
-    expect(indiceGlobal("pseudoElegir")).toBe(7);
-    expect(indiceGlobal("irudia")).toBe(9);
-    expect(indiceGlobal("irudiaHitza")).toBe(10);
+    expect(indiceGlobal("pres")).toBe(5);
+    expect(indiceGlobal("entzun")).toBe(6);
+    expect(indiceGlobal("silabaInicial")).toBe(7);
+    expect(indiceGlobal("pseudoElegir")).toBe(9);
+    expect(indiceGlobal("irudia")).toBe(11);
+    expect(indiceGlobal("irudiaHitza")).toBe(12);
   });
 });

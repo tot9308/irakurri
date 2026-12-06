@@ -5,7 +5,7 @@ import { Articulema } from "@/components/fonema/Articulema";
 import { Button } from "@/components/ui/Button";
 import { IconoImagen } from "@/components/ui/Iconos";
 import { tieneInversas } from "@/lib/inversas";
-import { palabrasConImagenPermitidas } from "@/lib/palabras";
+import { palabrasIrakurriConImagenPermitidas } from "@/lib/palabras";
 import { PasoElegirImagen } from "./PasoElegirImagen";
 import { PasoElegirPalabra } from "./PasoElegirPalabra";
 import { PasoHitzak } from "./PasoHitzak";
@@ -24,7 +24,7 @@ type Vista = "menu" | "hitzak" | "irudia" | "irudiaHitza";
  */
 export function LeccionVisual({ fonema, onAtras, onInversas }: LeccionVisualProps) {
   const palabras = useMemo(
-    () => palabrasConImagenPermitidas(fonema),
+    () => palabrasIrakurriConImagenPermitidas(fonema),
     [fonema]
   );
   const puedeElegirPalabra = palabras.length >= 3;

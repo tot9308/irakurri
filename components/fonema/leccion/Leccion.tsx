@@ -8,15 +8,17 @@ import { construirSecuencia } from "@/lib/fonema/secuencia";
 import { PASOS, type PasoId } from "@/lib/leccion/pasos";
 import { marcarPasoCompletado, pasosDeFonema, registrarResultado } from "@/lib/progreso";
 import type { ResultadoEjercicio } from "@/lib/leccion/resultado";
-import { palabrasConAudioPermitidas } from "@/lib/palabras";
+import { palabrasPresConAudio, palabrasIrakurriConAudioPermitidas } from "@/lib/palabras";
 import { PasoAnclas } from "./PasoAnclas";
 import { PasoElegirImagen } from "./PasoElegirImagen";
 import { PasoElegirPalabra } from "./PasoElegirPalabra";
 import { PasoElegirPseudohitza } from "./PasoElegirPseudohitza";
+import { PasoElegirSilabaInicial } from "./PasoElegirSilabaInicial";
 import { PasoEscucharElegir } from "./PasoEscucharElegir";
 import { PasoEscucharPseudos } from "./PasoEscucharPseudos";
 import { PasoGrafema } from "./PasoGrafema";
 import { PasoHitzak } from "./PasoHitzak";
+import { PasoPalabrasPres } from "./PasoPalabrasPres";
 import { PasoRepetir } from "./PasoRepetir";
 import { PasoSilabak } from "./PasoSilabak";
 
@@ -36,10 +38,21 @@ export function Leccion({ fonema, onAtras, pasoInicial }: LeccionProps) {
     );
   }, [fonema]);
 
-  const palabras = useMemo(() => palabrasConAudioPermitidas(fonema), [fonema]);
+  const palabrasPres = useMemo(
+    () => palabrasPresConAudio(fonema),
+    [fonema]
+  );
+  const palabrasPresConImagen = useMemo(
+    () => palabrasPres.filter((palabra) => palabra.imagenKey !== undefined),
+    [palabrasPres]
+  );
+  const palabrasIrakurri = useMemo(
+    () => palabrasIrakurriConAudioPermitidas(fonema),
+    [fonema]
+  );
   const palabrasElegir = useMemo(
-    () => palabras.filter((palabra) => palabra.imagenKey !== undefined),
-    [palabras]
+    () => palabrasIrakurri.filter((palabra) => palabra.imagenKey !== undefined),
+    [palabrasIrakurri]
   );
 
   const [paso, setPaso] = useState<PasoId>("grafema");
@@ -94,7 +107,11 @@ export function Leccion({ fonema, onAtras, pasoInicial }: LeccionProps) {
   const esUltimo = indice === PASOS.length - 1;
   const progreso = indice / PASOS.length;
   const ancho =
-    paso === "errepikatu" || paso === "pseudo" || paso === "anclas"
+    paso === "errepikatu" ||
+    paso === "pseudo" ||
+    paso === "anclas" ||
+    paso === "pres" ||
+    paso === "silabaInicial"
       ? "max-w-5xl"
       : "max-w-3xl";
 
@@ -148,7 +165,15 @@ export function Leccion({ fonema, onAtras, pasoInicial }: LeccionProps) {
               <PasoAnclas
                 fonema={fonema}
                 silabas={silabas}
-                palabras={palabras}
+                palabras={palabrasPres}
+                formato={formato}
+                onSiguiente={completar}
+              />
+            )}
+            {paso === "pres" && (
+              <PasoPalabrasPres
+                fonema={fonema}
+                palabras={palabrasPresConImagen}
                 formato={formato}
                 onSiguiente={completar}
               />
@@ -164,6 +189,19 @@ export function Leccion({ fonema, onAtras, pasoInicial }: LeccionProps) {
             {paso === "entzun" && (
               <PasoEscucharElegir
                 fonema={fonema}
+                silabas={silabas}
+                formato={formato}
+                esUltimo={esUltimo}
+                onSiguiente={completar}
+                onMenu={salir}
+                onRepetir={repetirLeccion}
+                onResultado={registrarResultadoPaso}
+              />
+            )}
+            {paso === "silabaInicial" && (
+              <PasoElegirSilabaInicial
+                fonema={fonema}
+                palabras={palabrasPresConImagen}
                 silabas={silabas}
                 formato={formato}
                 esUltimo={esUltimo}
@@ -193,14 +231,14 @@ export function Leccion({ fonema, onAtras, pasoInicial }: LeccionProps) {
             )}
             {paso === "hitzak" && (
               <PasoHitzak
-                palabras={palabras}
+                palabras={palabrasElegir}
                 formato={formato}
                 onSiguiente={completar}
               />
             )}
             {paso === "irudia" && (
               <PasoElegirImagen
-                palabras={palabras}
+                palabras={palabrasElegir}
                 esUltimo={esUltimo}
                 formato={formato}
                 onSiguiente={completar}

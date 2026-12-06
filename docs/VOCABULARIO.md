@@ -4,6 +4,82 @@
 > Las palabras nuevas usan **una sola grabacion compartida** por palabra.
 > Lista completa de grabación (incluye lo ya grabado y lo pendiente): `docs/AUDIO-GRABACION.md`.
 
+## Lista actual por categorías (`pres` / `irakurri`)
+
+Esta es la lista vigente acordada con el equipo. `pres` presenta la sílaba en palabras reales; `irakurri` alimenta el bloque `Erabili`. Una palabra puede aparecer en las dos listas.
+
+```text
+A: atea, arraina, armiarma, astoa
+E: elefantea, erlea, etxea, eskua
+I: igela, iglu, izarra, ilargia
+O: oilarra, otsoa, ogia, oina
+U: untxia, urdina, ura, usoa
+
+M pres: mamua, meloi, mimo, momia, musu
+M irakurri: mamua, umea, mimo, ama, amama, momia
+
+T pres: tarta, telefonoa, tirita, tomatea, tutua
+T irakurri: autoa, aita, mateo, atea, tomatea, tutua
+
+K pres: kamioia, kea, kirola, komikia, kuadernoa
+K irakurri: kometa, katua, katea, kotoia, kamioia, kea, komikia
+
+L pres: lamia, lehoia, limoia, lo, luma
+L irakurri: kaiola, meloia, mailua, lamia, lehoia, limoia, lo, luma
+
+B pres: baloia, begia, bi, bota, burua
+B irakurri: balea, bibotea, botika, bikotea, botoia, baloia, bi, bota
+
+P pres: patata, pelikula, pilota, pozik, puxika
+P irakurri: lapikoa, tipula, potolo, polita, patata, pelikula, pilota
+
+D pres: dadoa, denda, dirua, domino, dutxa
+D irakurri: diana, diadema, dadoa, domino
+
+N pres: natura, neska, ninia, nota, nuklearra
+N irakurri: kanoa, pianoa, nekatuta, labana, ninia, nota
+
+F pres: farola, festa, fideo, foka, futbola
+F irakurri: familia, foku, foka, fideo
+
+G pres: gaileta, gela, gibela, gorila, gutuna
+G irakurri: gaileta, gela, gibela, gutuna, negua
+
+R pres: ura, lorea, haria, loroa, garuna
+R irakurri: piramidea, oreina, haragia, euria, ura, lorea, haria, loroa, garuna
+
+RR pres: arraina, erregea, iturria, borrokatu, errugbia
+RR irakurri: arraina, erregea, iturria, borrokatu
+
+J pres: janaria, jendea, jirafa, jolasa, judo
+J irakurri: jaia, jarabea, janaria, judo, jirafa
+
+SXZ pres: sagua, semaforoa, xilofonoa, soka, zubia
+SXZ irakurri: sagua, semaforoa, xilofonoa, soka, zubia, xakea, pailazoa, sabela, zarata
+
+TSTXTZ pres: bihotza, txerria, tximeleta, otsoa, itsulapikoa
+TSTXTZ irakurri: bihotza, txerria, tximeleta, otsoa, itsulapikoa, motxila, txoria, zuhaitza, itsasoa
+
+AR pres: ardia, erdia, irteera, ordua, urmaela
+AR irakurri: ardia, erdia, irteera, ordua, urmaela
+AL pres: aldaketa
+AL irakurri: —
+AN pres: landarea, ondo, interesgarria
+AN irakurri: —
+AS/AZ pres: azkena, eskua, izkina, ostadarra, uztaila
+AS/AZ irakurri: azkena, eskua, izkina, ostadarra, uztaila
+
+Trabadak R pres: zebra, trena, printzesa, mikrofonoa, deabrua
+Trabadak R irakurri: zebra, trena, printzesa, mikrofonoa, deabrua, brokolia, dragoia
+Trabadak L pres: platera, atleta, klipa, blokea, kluba
+Trabadak L irakurri: platera, atleta, klipa, blokea, kluba, flamenkoa
+```
+
+Notas de normalización: `xilifonoa` se usa como `xilofonoa` y `itsulapiko` como `itsulapikoa`, que son los nombres reales de los archivos gráficos. `meloia` mantiene su forma de lista; la imagen disponible es `meloi`.
+
+Repasos de tres letras: `mtk` (m+t+k), `lbp` (l+b+p), `dnf` (d+n+f) y `grj` (g+r+j), construidos con las listas `irakurri` de sus letras. `sxz` y `tstxtz` son además grupos de lectura propios.
+
+
 ## Convenciones
 
 | Recurso | Ruta prevista |
@@ -17,6 +93,8 @@
 - `repaso` no se usa como ancla.
 
 ## Resumen
+
+> Las tablas y el resumen siguientes son el inventario histórico de `docs/VOCABULARIO.md`; la lista vigente por categorías está arriba.
 
 - Entradas: **109**.
 - Palabras únicas: **106**.

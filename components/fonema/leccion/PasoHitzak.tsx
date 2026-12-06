@@ -79,7 +79,11 @@ export function PasoHitzak({
           <ImagenPalabra id={palabra.id} alt={textoPalabra(palabra)} />
         </div>
         <div className="flex flex-col items-center gap-3">
-          <p className="font-lectura text-[clamp(2rem,6vw,3.5rem)] font-bold tracking-tight text-neutral-800">
+          <p
+            data-testid="palabra-lectura"
+            data-palabra={palabra.id}
+            className="font-lectura text-[clamp(2rem,6vw,3.5rem)] font-bold tracking-tight text-neutral-800"
+          >
             {formatearTexto(textoPalabra(palabra), formato, indice)}
           </p>
           {!soloVisual && (

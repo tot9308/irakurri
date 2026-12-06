@@ -5,10 +5,14 @@ import { claveAudio } from "@/lib/audio-provider/manifest";
 import { reproducirSilabas } from "@/lib/audio-provider/reproduccion";
 import { useProveedorAudio } from "@/lib/audio-provider/useProveedorAudio";
 import { formatearTexto, type FormatoTexto } from "@/lib/formato-texto";
-import { PSEUDOPALABRAS, silabasDePseudopalabra } from "@/lib/leccion/pasos";
+import {
+  pseudopalabrasDeFonema,
+  silabasDePseudopalabra,
+} from "@/lib/leccion/pasos";
 import { indiceGlobal } from "@/lib/leccion/etapas";
 import { pausaBaseCalibrada } from "@/lib/leccion/reproductor";
 import { useReproductorPractica } from "@/lib/leccion/useReproductorPractica";
+import { MarcoPaso } from "./MarcoPaso";
 import { MarcoPractica } from "./MarcoPractica";
 
 interface PasoEscucharPseudosProps {
@@ -20,13 +24,14 @@ interface PasoEscucharPseudosProps {
 /** Paso 6: una pseudopalabra cada vez; suena, se lee y avanza sola. */
 export function PasoEscucharPseudos({ fonema, formato, onSiguiente }: PasoEscucharPseudosProps) {
   const proveedor = useProveedorAudio();
+  const pseudos = pseudopalabrasDeFonema(fonema);
 
   useEffect(() => {
-    proveedor.precargar(PSEUDOPALABRAS.map((p) => claveAudio("pseudohitzak", p)));
-  }, [proveedor]);
+    proveedor.precargar(pseudos.map((p) => claveAudio("pseudohitzak", p)));
+  }, [proveedor, pseudos]);
 
   const reproductor = useReproductorPractica({
-    elementos: PSEUDOPALABRAS,
+    elementos: pseudos,
     reproducir: async (p) => {
       const clave = claveAudio("pseudohitzak", p);
       if (proveedor.disponible(clave)) {
@@ -41,12 +46,26 @@ export function PasoEscucharPseudos({ fonema, formato, onSiguiente }: PasoEscuch
 
   const actual =
     reproductor.fase === "inactivo"
-      ? PSEUDOPALABRAS[0]
-      : (PSEUDOPALABRAS[reproductor.indice] ?? PSEUDOPALABRAS[0]);
+      ? pseudos[0]
+      : (pseudos[reproductor.indice] ?? pseudos[0]);
   const hechos =
     reproductor.fase === "inactivo"
       ? 0
-      : Math.min(reproductor.indice + 1, PSEUDOPALABRAS.length);
+      : Math.min(reproductor.indice + 1, pseudos.length);
+
+  if (!actual) {
+    return (
+      <MarcoPaso
+        titulo={`${indiceGlobal("pseudo")} · Entzun pseudohitzak`}
+        indicacion="Oraindik ez dago pseudohitzik fonema honetarako."
+        onSiguiente={onSiguiente}
+      >
+        <p className="max-w-sm text-center text-neutral-500">
+          Gehitu pseudohitzen audioak eta hemen agertuko dira.
+        </p>
+      </MarcoPaso>
+    );
+  }
 
   return (
     <MarcoPractica
@@ -65,7 +84,7 @@ export function PasoEscucharPseudos({ fonema, formato, onSiguiente }: PasoEscuch
       onSiguiente={onSiguiente}
       puedeAnterior={reproductor.puedeAnterior}
       hechos={hechos}
-      total={PSEUDOPALABRAS.length}
+      total={pseudos.length}
       etiquetaRepetir="pseudohitza"
       etiquetaSaltar="pseudohitzera"
       etiquetaTartea="Pseudohitzen arteko tartea"
