@@ -94,7 +94,13 @@ function silencios(ruta, duracion) {
   const fines = [...salida.matchAll(/silence_end:\s*([0-9.]+)/g)].map((m) => Number(m[1]));
   const inicial = inicios.length > 0 && inicios[0] <= 0.005 ? (fines[0] ?? 0) : 0;
   const ultimoInicio = inicios.length > 0 ? inicios[inicios.length - 1] : 0;
-  const cola = ultimoInicio > 0 ? Math.max(0, duracion - ultimoInicio) : 0;
+  const ultimoFin = fines.length > 0 ? fines[fines.length - 1] : 0;
+  // Un silencio interno (la separacion entre silabas) tiene silence_end;
+  // solo es cola si el ultimo silencio llega hasta el final del archivo.
+  const cola =
+    ultimoInicio > 0 && ultimoFin <= ultimoInicio
+      ? Math.max(0, duracion - ultimoInicio)
+      : 0;
   return { inicial, cola };
 }
 

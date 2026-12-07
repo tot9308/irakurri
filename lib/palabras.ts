@@ -1,4 +1,8 @@
-import { DURACIONES_MS, claveAudio, claveSilaba } from "@/lib/audio-provider/manifest";
+import {
+  DURACIONES_MS,
+  claveAudio,
+  claveSilabaDisponible,
+} from "@/lib/audio-provider/manifest";
 import { palabraUsaSoloFonemasTrabajados } from "@/lib/fonologia";
 
 /**
@@ -418,13 +422,25 @@ export function fonemasConImagen(): string[] {
 }
 
 /**
- * Para el constructor: la palabra debe tener grabacion completa (suena al entrar)
- * y todas sus silabas (cada ficha del banco suena al colocarla).
+ * Para el constructor: la palabra debe tener grabacion completa (suena al
+ * entrar). Las fichas usan la silaba propia o, si no existe, la misma silaba
+ * grabada en otra letra. Se ordenan primero las palabras con menos fichas
+ * pendientes y se ofrecen seis por sesion.
  */
+export const MAX_PALABRAS_CONSTRUIR = 6;
+
 export function palabrasParaConstruir(fonema: string): Palabra[] {
-  return palabrasIrakurriConAudioPermitidas(fonema).filter(
-    (palabra) => palabra.silabas.every((silaba) => claveSilaba(palabra.fonema, silaba) in DURACIONES_MS)
-  );
+  return palabrasIrakurriConAudio(fonema)
+    .map((palabra, orden) => ({
+      palabra,
+      orden,
+      faltantes: palabra.silabas.filter(
+        (silaba) => claveSilabaDisponible(palabra.fonema, silaba) === undefined
+      ).length,
+    }))
+    .sort((a, b) => a.faltantes - b.faltantes || a.orden - b.orden)
+    .slice(0, MAX_PALABRAS_CONSTRUIR)
+    .map(({ palabra }) => palabra);
 }
 
 /** Silabas para el banco: las de la palabra + hasta `maxExtras` distractoras. */

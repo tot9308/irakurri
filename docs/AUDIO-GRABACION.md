@@ -1,7 +1,7 @@
 # Grabación de audio — lista completa
 
 > **Objetivo:** mantener el inventario de grabación completo y dejar constancia de lo que ya existe y de lo que falta.
-> **Nota de actualización:** además del lote de `m` y vocales, ya existen grabaciones de `b`, `k`, `l`, `t` y las pseudopalabras de las cinco letras. Las pseudopalabras no se graban una a una: se generan offline uniendo las sílabas grabadas con `npm run audio:generar` (lista única en `lib/leccion/pseudopalabras.json`). El inventario detallado de abajo es histórico; la fuente vigente de duraciones es `lib/audio-provider/manifest.ts` y `npm run audio:check`.
+> **Nota de actualización:** además del lote de `m` y vocales, ya existen grabaciones de `b`, `k`, `l`, `t` y las pseudopalabras de las cinco letras. Las pseudopalabras no se graban una a una: se generan offline uniendo las sílabas grabadas con `npm run audio:generar` (lista única en `lib/leccion/pseudopalabras.json`) y una separación de 200 ms entre sílabas. El inventario detallado de abajo es histórico; la fuente vigente de duraciones es `lib/audio-provider/manifest.ts` y `npm run audio:check`.
 
 > **Fecha de referencia:** 1 de diciembre de 2026.
 

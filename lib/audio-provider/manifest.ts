@@ -88,36 +88,36 @@ export const DURACIONES_MS: Record<string, number> = {
   "t/tomatea": 678,
   "t/tu": 155,
   "t/tutua": 575,
-  "pseudohitzak/bebi": 367,
-  "pseudohitzak/bibu": 380,
-  "pseudohitzak/bubo": 467,
-  "pseudohitzak/boba": 536,
-  "pseudohitzak/bebu": 387,
-  "pseudohitzak/bube": 387,
-  "pseudohitzak/kako": 564,
-  "pseudohitzak/keki": 468,
-  "pseudohitzak/keku": 543,
-  "pseudohitzak/kiku": 493,
-  "pseudohitzak/kuke": 460,
-  "pseudohitzak/kuko": 458,
-  "pseudohitzak/leli": 763,
-  "pseudohitzak/lilu": 558,
-  "pseudohitzak/lulo": 545,
-  "pseudohitzak/lola": 600,
-  "pseudohitzak/lelu": 545,
-  "pseudohitzak/lule": 545,
-  "pseudohitzak/memi": 459,
-  "pseudohitzak/memu": 492,
-  "pseudohitzak/mimu": 502,
-  "pseudohitzak/moma": 537,
-  "pseudohitzak/mume": 537,
-  "pseudohitzak/mumo": 517,
-  "pseudohitzak/teti": 409,
-  "pseudohitzak/tetu": 358,
-  "pseudohitzak/titu": 358,
-  "pseudohitzak/tota": 376,
-  "pseudohitzak/tute": 360,
-  "pseudohitzak/tuto": 464,
+  "pseudohitzak/bebi": 717,
+  "pseudohitzak/bibu": 730,
+  "pseudohitzak/bubo": 817,
+  "pseudohitzak/boba": 886,
+  "pseudohitzak/bebu": 737,
+  "pseudohitzak/bube": 737,
+  "pseudohitzak/kako": 621,
+  "pseudohitzak/keki": 556,
+  "pseudohitzak/keku": 611,
+  "pseudohitzak/kiku": 637,
+  "pseudohitzak/kuke": 611,
+  "pseudohitzak/kuko": 640,
+  "pseudohitzak/leli": 952,
+  "pseudohitzak/lilu": 908,
+  "pseudohitzak/lulo": 895,
+  "pseudohitzak/lola": 950,
+  "pseudohitzak/lelu": 895,
+  "pseudohitzak/lule": 895,
+  "pseudohitzak/memi": 807,
+  "pseudohitzak/memu": 893,
+  "pseudohitzak/mimu": 808,
+  "pseudohitzak/moma": 935,
+  "pseudohitzak/mume": 893,
+  "pseudohitzak/mumo": 895,
+  "pseudohitzak/teti": 543,
+  "pseudohitzak/tetu": 513,
+  "pseudohitzak/titu": 539,
+  "pseudohitzak/tota": 606,
+  "pseudohitzak/tute": 513,
+  "pseudohitzak/tuto": 556,
 };
 
 /** Fonemas con audio aislado grabado. */
@@ -141,6 +141,32 @@ export function claveAudio(fonema: string, grafo: string): string {
  */
 export function claveSilaba(fonema: string, silaba: string): string {
   return VOCALES.has(silaba) ? `vocales/${silaba}` : `${fonema}/${silaba}`;
+}
+
+/**
+ * Clave de audio real para una silaba. Primero busca la grabacion propia del
+ * fonema y, si no existe, reutiliza la misma silaba grabada en otra letra
+ * (por ejemplo, `le` de la l para construir una palabra de la b).
+ */
+const PREFIJOS_COMPARTIDOS = new Set([
+  "vocales",
+  "pseudohitzak",
+  "inversas",
+  "palabras",
+]);
+
+export function claveSilabaDisponible(
+  fonema: string,
+  silaba: string
+): string | undefined {
+  const propia = claveSilaba(fonema, silaba);
+  if (propia in DURACIONES_MS) return propia;
+  for (const clave of Object.keys(DURACIONES_MS)) {
+    const [prefijo, grafo] = clave.split("/");
+    if (!prefijo || PREFIJOS_COMPARTIDOS.has(prefijo) || grafo !== silaba) continue;
+    return clave;
+  }
+  return undefined;
 }
 
 export function rutaAudio(clave: string): string {

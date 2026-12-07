@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { claveSilaba } from "@/lib/audio-provider/manifest";
+import { claveSilabaDisponible } from "@/lib/audio-provider/manifest";
 import { ProveedorEstatico } from "@/lib/audio-provider/proveedorEstatico";
 import type { Velocidad } from "@/lib/fonema/secuencia";
 import {
@@ -58,11 +58,11 @@ export function useConstructor(
   const palabra: Palabra | undefined = disponibles[indice];
   // El banco solo muestra silabas que pueden sonar (nada de fichas mudas).
   const banco = useMemo(() => {
-    const extrasConAudio = SILABAS_EXTRA.filter((silaba) =>
-      proveedor.disponible(claveSilaba(fonema, silaba))
+    const extrasConAudio = SILABAS_EXTRA.filter(
+      (silaba) => claveSilabaDisponible(fonema, silaba) !== undefined
     );
     return bancoDeSilabas(palabra?.silabas ?? [], extrasConAudio, 2);
-  }, [palabra, fonema, proveedor]);
+  }, [palabra, fonema]);
 
   useEffect(() => {
     estadoRef.current = estado;
@@ -73,9 +73,15 @@ export function useConstructor(
     const claves = new Set<string>();
     disponibles.forEach((p) => {
       claves.add(claveAudioPalabra(p));
-      p.silabas.forEach((s) => claves.add(claveSilaba(p.fonema, s)));
+      p.silabas.forEach((silaba) => {
+        const clave = claveSilabaDisponible(p.fonema, silaba);
+        if (clave) claves.add(clave);
+      });
     });
-    SILABAS_EXTRA.forEach((s) => claves.add(claveSilaba(fonema, s)));
+    SILABAS_EXTRA.forEach((silaba) => {
+      const clave = claveSilabaDisponible(fonema, silaba);
+      if (clave) claves.add(clave);
+    });
     proveedor.precargar([...claves]);
   }, [disponibles, fonema, proveedor]);
 
@@ -117,7 +123,8 @@ export function useConstructor(
     // Sin grabacion de la palabra: se oye silaba a silaba.
     for (const silaba of palabra.silabas) {
       if (token !== tokenRef.current) return;
-      await proveedor.play(claveSilaba(palabra.fonema, silaba));
+      const clave = claveSilabaDisponible(palabra.fonema, silaba);
+      if (clave) await proveedor.play(clave);
       if (token !== tokenRef.current) return;
       await esperar(pausaSilabasMs);
     }
@@ -132,7 +139,13 @@ export function useConstructor(
       estadoRef.current = siguiente;
       setEstado(siguiente);
 
-      void proveedor.play(claveSilaba(fonema, silaba));
+      const claveSilaba = claveSilabaDisponible(fonema, silaba);
+      if (claveSilaba) {
+        void proveedor.play(claveSilaba);
+      } else {
+        // La ficha no tiene grabacion propia: suena la palabra completa.
+        void proveedor.play(claveAudioPalabra(palabra));
+      }
 
       if (siguiente.fase === "correcto") {
         marcarPalabraCompletada(fonema, palabra.id);

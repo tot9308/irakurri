@@ -8,9 +8,9 @@
 - **Modo invitado**: letras `m, b, k, l, t` con audio y lección de 12 pasos + `Segida` + `Hitzak`. Las pseudopalabras de `b` y `l` ya están completas y se generan uniendo sus sílabas grabadas.
 - **Vocales**: audio de `a, e, i, o, u` listo; sección `Bokalak`, con selector de formato de letra y **seis actividades**: letra/trazo, repetir letra + palabra, escuchar letra, vocal inicial, buscar la vocal y memoria de secuencia. Pendientes las grabaciones completas de las 20 palabras (ver `docs/AUDIO-VOCALES.md`); la cuarta de `i` es `ilargia`. La lista completa de grabación, con lo que ya existe y lo que falta, está en `docs/AUDIO-GRABACION.md`.
 - **Inbertsak**: módulo visual de sílabas inversas para `n`, `l`, `r` y `s`, con presentación, discriminación auditiva preparada e imagen + palabra. La discriminación queda pendiente de las grabaciones humanas; el ejercicio de imagen de `l` queda pendiente de vocabulario con imagen.
-- **Vista previa sin audio**: letras y grupos que todavía no tienen lección completa (`p, d, n, f, g, r, rr, j, sxz, tstxtz, ar, asaz, trabadak-r, trabadak-l`) con tres ejercicios visuales (`Irakurri hitzak`, `Aukeratu irudia` y `Aukeratu hitza`). **Todos** los ejercicios de palabras filtran el vocabulario por progresión. La presentación de la letra y los articulemas no pasan por ese filtro. No marca progreso de la lección completa.
+- **Vista previa sin audio**: letras y grupos que todavía no tienen lección completa (`p, d, n, f, g, r, rr, j, sxz, tstxtz, ar, asaz, trabadak-r, trabadak-l`) con tres ejercicios visuales (`Irakurri hitzak`, `Aukeratu irudia` y `Aukeratu hitza`). `Aukeratu irudia` y `Aukeratu hitza` filtran por progresión; `Irakurri hitzak` usa hasta seis palabras con imagen para no quedarse en una sola. La presentación de la letra y los articulemas tampoco pasan por ese filtro. No marca progreso de la lección completa.
 - **Modo Gela**: no implementado. El esquema SQL (`supabase/migrations/0001_initial_schema.sql`) y las políticas RLS existen, pero **Supabase no está conectado** y `/login` todavía no existe.
-- **Tests**: 129 unitarios (Vitest) y 31 e2e (Playwright).
+- **Tests**: 130 unitarios (Vitest) y 32 e2e (Playwright).
 
 ## 2. Decisiones cerradas
 
@@ -176,9 +176,9 @@ Mientras no existan las grabaciones, las letras y grupos sin audio tienen una vi
 | Normalización | `node scripts/normalizar-audio.mjs` | recorta y unifica todo el audio; guarda copia en `originales/` |
 
 - **Versión activa:** `VERSION_AUDIO = "v2"`. Las URLs son `/audio/v2/...`; la `v1` queda como histórica para no romper cachés antiguas.
-- **Todo el audio de producción está normalizado**: mono 44,1 kHz, sin silencio inicial ni cola (sílabas 261–387 ms, palabras 286–692 ms, vocales 129–201 ms, pseudopalabras 367–763 ms).
+- **Todo el audio de producción está normalizado**: mono 44,1 kHz, sin silencio inicial ni cola (sílabas 261–387 ms, palabras 286–692 ms, vocales 129–201 ms, pseudopalabras 513–952 ms). Las pseudopalabras llevan una separación de 200 ms entre sílabas para que se distingan bien.
 - La fuente **Edelfontmed** está en `public/fonts/edelfontmed.ttf` y se sirve por `@font-face`.
-- Las palabras se ofrecen en la lección si existe su audio completo; en el **constructor** solo si **todas sus sílabas** tienen audio (evita fichas mudas).
+- Las palabras se ofrecen en la lección si existe su audio completo. En el **constructor** se ofrecen seis palabras por letra, ordenadas primero las que tienen más fichas con audio; si una sílaba no tiene grabación propia, se usa la misma sílaba grabada en otra letra y, como último recurso, suena la palabra completa.
 
 - **Las 8 palabras son grabaciones reales** (`ama`, `amama`, `mamua`, `mimo`, `momia`, `umea`, `meloi`, `musu`), normalizadas a 44,1 kHz y sin silencios de cola. Las tomas nuevas del 1/12/2026 están normalizadas; las versiones anteriores quedan en `public/audio/v1/m/originales/`.
 - **Ninguna palabra se construye uniendo sílabas**. Si falta la grabación completa, la palabra no se ofrece; se pide la grabación al equipo. El runtime tampoco hace fallback a sílabas para palabras.
@@ -204,7 +204,7 @@ Mientras no existan las grabaciones, las letras y grupos sin audio tienen una vi
 | Volumen | homogéneo entre sílabas (~−16 LUFS) |
 | Voz | misma persona y tono en todas las sílabas |
 
-- El generador recorta **ambos extremos** de cada sílaba antes de unirlas con `acrossfade` (150 ms por defecto, configurable con `--crossfade=<ms>`).
+- El generador recorta **ambos extremos** de cada sílaba y las une con un **silencio de separación** (200 ms por defecto, configurable con `--gap=<ms>`). No se usa `acrossfade`: las sílabas deben oírse separadas.
 - Herramientas: `node scripts/analizar-audio.mjs` (mide silencios) y `node scripts/probar-concatenacion.mjs` (genera variantes en `public/audio/v1/pruebas/`, excluida de la validación).
 
 ### Datos y privacidad

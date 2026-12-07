@@ -524,6 +524,15 @@ test("el constructor reproduce la palabra sola al entrar", async ({ page }) => {
 });
 
 
+test("el constructor ofrece seis palabras en la b", async ({ page }) => {
+  await page.goto("/invitado");
+  await page.getByRole("button", { name: "b", exact: true }).click();
+  await page.getByRole("button", { name: /^Hitzak/ }).click();
+
+  await expect(page.getByText("1/6", { exact: true })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Hurrengo hitza" })).toBeDisabled();
+});
+
 test("la fuente Edelfontmed carga en el navegador", async ({ page }) => {
   await page.goto("/invitado");
 

@@ -20,7 +20,12 @@ import {
   rutaImagenPalabra,
   textoPalabra,
 } from "@/lib/palabras";
-import { DURACIONES_MS, claveSilaba, fonemasConAudio } from "@/lib/audio-provider/manifest";
+import {
+  DURACIONES_MS,
+  claveSilaba,
+  claveSilabaDisponible,
+  fonemasConAudio,
+} from "@/lib/audio-provider/manifest";
 
 describe("palabras", () => {
   it("incluye las palabras validadas de la m", () => {
@@ -293,17 +298,21 @@ describe("palabras", () => {
     expect(claveSilaba("m", "ma")).toBe("m/ma");
   });
 
-  it("el constructor solo usa palabras con todas sus silabas grabadas", () => {
-    const construir = palabrasParaConstruir("m").map((p) => p.id);
-    expect(construir).toContain("mimo");
-    expect(construir).not.toContain("meloi");
-    expect(construir).not.toContain("musu");
-    construir.forEach((id) => {
-      const palabra = palabrasDeFonema("m").find((p) => p.id === id);
-      expect(palabra).toBeDefined();
-      if (!palabra) return;
-      expect(claveAudioPalabra(palabra) in DURACIONES_MS).toBe(true);
+  it("el constructor ofrece seis palabras por letra con audio", () => {
+    (["m", "b", "k", "l", "t"] as const).forEach((fonema) => {
+      const construir = palabrasParaConstruir(fonema);
+      expect(construir, `${fonema} debe tener seis palabras`).toHaveLength(6);
+      construir.forEach((palabra) => {
+        expect(claveAudioPalabra(palabra) in DURACIONES_MS).toBe(true);
+      });
     });
+    expect(palabrasParaConstruir("p")).toEqual([]);
+  });
+
+  it("reutiliza silabas grabadas de otra letra para construir", () => {
+    expect(claveSilabaDisponible("b", "le")).toBe("l/le");
+    expect(claveSilabaDisponible("b", "ta")).toBe("t/ta");
+    expect(claveSilabaDisponible("b", "zz")).toBeUndefined();
   });
 
   it("deriva del manifest los fonemas disponibles", () => {

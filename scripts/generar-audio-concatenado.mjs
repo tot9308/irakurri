@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * Genera audio concatenado (offline) uniendo silabas ya grabadas con un crossfade
- * corto y recortando el silencio inicial de cada una:
+ * Genera audio concatenado (offline) uniendo silabas ya grabadas con un
+ * silencio corto entre ellas y recortando el silencio inicial de cada una:
  *
  *  - Pseudopalabras de cualquier fonema -> public/audio/v2/pseudohitzak/{pseudo}.mp3
  *
@@ -12,7 +12,7 @@
  * Nunca sobrescribe una grabacion existente salvo con --forzar.
  * El resultado es audio estatico: no hay TTS ni sintesis en runtime.
  *
- * Uso: npm run audio:generar [-- --forzar] [--solo=pseudohitzak]
+ * Uso: npm run audio:generar [-- --forzar] [--solo=pseudohitzak] [--gap=200]
  */
 import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync } from "node:fs";
@@ -35,9 +35,9 @@ if (!GENERAR_PSEUDOS) {
   console.error("--solo solo admite 'pseudohitzak'; las palabras se graban, no se generan");
   process.exit(1);
 }
-/** Solape entre silabas en ms. Mas solape = menos sensacion de corte. */
-const CRUCE_MS = Number(
-  process.argv.find((arg) => arg.startsWith("--crossfade="))?.split("=")[1] ?? 150
+/** Silencio de separacion entre silabas en ms. */
+const SEPARACION_MS = Number(
+  process.argv.find((arg) => arg.startsWith("--gap="))?.split("=")[1] ?? 200
 );
 
 const rutaSilaba = (fonema, silaba) =>
@@ -51,7 +51,7 @@ const silabasDePseudopalabra = (pseudopalabra) =>
     pseudopalabra.slice(indice * 2, indice * 2 + 2)
   );
 
-/** Recorta silencio al principio Y al final: la union solo debe aportar el crossfade. */
+/** Recorta silencio al principio Y al final para controlar la separacion. */
 const RECORTAR =
   "silenceremove=start_periods=1:start_threshold=-45dB," +
   "areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse";
@@ -75,14 +75,19 @@ function generar(fonema, silabas, salida) {
   const filtros = entradas.map(
     (_, indice) => `[${indice}:a]${RECORTAR}[a${indice}]`
   );
-  let ultimo = "a0";
-  for (let i = 1; i < entradas.length; i += 1) {
-    const destino = i === entradas.length - 1 ? "a" : `mix${i}`;
-    filtros.push(
-      `[${ultimo}][a${i}]acrossfade=d=${(CRUCE_MS / 1000).toFixed(3)}:c1=tri:c2=tri[${destino}]`
-    );
-    ultimo = destino;
+  const trozos = [];
+  for (let i = 0; i < entradas.length; i += 1) {
+    const esUltima = i === entradas.length - 1;
+    if (esUltima) {
+      trozos.push(`[a${i}]`);
+    } else {
+      filtros.push(
+        `[a${i}]apad=pad_dur=${(SEPARACION_MS / 1000).toFixed(3)}[a${i}p]`
+      );
+      trozos.push(`[a${i}p]`);
+    }
   }
+  filtros.push(`${trozos.join("")}concat=n=${entradas.length}:v=0:a=1[a]`);
 
   mkdirSync(dirname(salida), { recursive: true });
   const argumentos = [
