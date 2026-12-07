@@ -13,6 +13,8 @@ import {
   palabrasDeFonema,
   palabrasDeRepaso,
   palabrasIrakurri,
+  palabrasIrakurriConAudio,
+  palabrasIrakurriConImagen,
   palabrasParaConstruir,
   palabrasPres,
   rutaImagenPalabra,
@@ -236,6 +238,12 @@ describe("palabras", () => {
       "kuadernoa",
     ]);
     expect(PALABRAS_IRAKURRI.k).toContain("kometa");
+  });
+
+  it("tiene palabras suficientes para Hitzak aunque no todas tengan foto", () => {
+    expect(palabrasIrakurriConAudio("k").length).toBeGreaterThanOrEqual(6);
+    expect(palabrasIrakurriConAudio("t").length).toBeGreaterThanOrEqual(6);
+    expect(palabrasIrakurriConImagen("trabadak-l").length).toBeGreaterThanOrEqual(5);
   });
 
   it("construye los repasos con las listas de irakurri y sin duplicados", () => {

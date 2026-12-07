@@ -147,7 +147,7 @@ export const PALABRAS: readonly Palabra[] = [
   { id: "katea", fonema: "k", silabas: ["ka", "te", "a"], audioKey: "palabras/katea" },
   { id: "kotoia", fonema: "k", silabas: ["ko", "toi", "a"], audioKey: "palabras/kotoia" },
   // L: lista actualizada de pres/irakurri.
-  { id: "lo", fonema: "l", silabas: ["lo"], audioKey: "palabras/lo" },
+  { id: "lo", fonema: "l", silabas: ["lo"], audioKey: "palabras/lo", imagenKey: "palabras/lo" },
   { id: "meloia", fonema: "l", silabas: ["me", "loi", "a"], audioKey: "palabras/meloia" },
   // B y P: palabras que faltaban en la lista de irakurri.
   { id: "bikotea", fonema: "b", silabas: ["bi", "ko", "te", "a"], audioKey: "palabras/bikotea" },
@@ -337,11 +337,14 @@ export function palabrasIrakurriConAudioPermitidas(fonema: string): Palabra[] {
   );
 }
 
+/** Palabras de `irakurri` con foto, sin filtrar por progresion. */
+export function palabrasIrakurriConImagen(fonema: string): Palabra[] {
+  return palabrasIrakurri(fonema).filter((palabra) => palabra.imagenKey !== undefined);
+}
+
 export function palabrasIrakurriConImagenPermitidas(fonema: string): Palabra[] {
-  return palabrasIrakurri(fonema).filter(
-    (palabra) =>
-      palabra.imagenKey !== undefined &&
-      palabraUsaSoloFonemasTrabajados(textoPalabra(palabra), fonema)
+  return palabrasIrakurriConImagen(fonema).filter((palabra) =>
+    palabraUsaSoloFonemasTrabajados(textoPalabra(palabra), fonema)
   );
 }
 

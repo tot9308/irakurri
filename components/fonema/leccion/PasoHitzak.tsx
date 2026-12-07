@@ -9,7 +9,9 @@ import { useProveedorAudio } from "@/lib/audio-provider/useProveedorAudio";
 import { formatearTexto, type FormatoTexto } from "@/lib/formato-texto";
 import { textoPalabra, type Palabra } from "@/lib/palabras";
 import { indiceGlobal } from "@/lib/leccion/etapas";
+import type { ResultadoEjercicio } from "@/lib/leccion/resultado";
 import { MarcoPaso } from "./MarcoPaso";
+import { PasoResultado } from "./PasoResultado";
 
 interface PasoHitzakProps {
   palabras: readonly Palabra[];
@@ -17,18 +19,35 @@ interface PasoHitzakProps {
   formato?: FormatoTexto;
   /** Vista previa sin audio: muestra palabra + foto y oculta "Entzun". */
   soloVisual?: boolean;
+  esUltimo?: boolean;
+  onMenu?: () => void;
+  onRepetir?: () => void;
+  onResultado?: (resultado: ResultadoEjercicio) => void;
 }
 
-/** Paso 8: palabra escrita + foto + audio; el nino la lee en voz alta. */
+/** Maximo de palabras por sesion: una lectura corta y repetible. */
+const MAX_PALABRAS = 6;
+
+/**
+ * Paso 10: palabra escrita + foto opcional + audio; el nino la lee en voz alta.
+ * Al recorrer las seis palabras el ejercicio se da por completado y cierra
+ * con estrellas, igual que los demas pasos del bloque Erabili.
+ */
 export function PasoHitzak({
   palabras,
   onSiguiente,
   formato = "minuskula",
   soloVisual = false,
+  esUltimo = false,
+  onMenu,
+  onRepetir,
+  onResultado,
 }: PasoHitzakProps) {
   const proveedor = useProveedorAudio();
+  const visibles = palabras.slice(0, MAX_PALABRAS);
   const [indice, setIndice] = useState(0);
-  const palabra = palabras[indice];
+  const [terminado, setTerminado] = useState(false);
+  const palabra = visibles[indice];
   const titulo = soloVisual
     ? "Irudia eta hitza · Irakurri"
     : `${indiceGlobal("hitzak")} · Irakurri hitzak`;
@@ -42,8 +61,14 @@ export function PasoHitzak({
   }, [palabra, proveedor, soloVisual]);
 
   const avanzar = () => {
-    if (indice + 1 >= palabras.length) onSiguiente();
-    else setIndice(indice + 1);
+    if (indice + 1 >= visibles.length) {
+      // La vista previa visual no puntua. Los repasos pueden mostrar el
+      // cierre con estrellas sin persistir progreso.
+      if ((soloVisual && !onResultado) || !onMenu || !onRepetir) onSiguiente();
+      else setTerminado(true);
+    } else {
+      setIndice(indice + 1);
+    }
   };
 
   if (!palabra) {
@@ -62,6 +87,21 @@ export function PasoHitzak({
     );
   }
 
+  if (terminado) {
+    return (
+      <PasoResultado
+        titulo={titulo}
+        aciertos={visibles.length}
+        total={visibles.length}
+        esUltimo={esUltimo}
+        onSiguiente={onSiguiente}
+        onMenu={onMenu ?? onSiguiente}
+        onRepetir={onRepetir ?? onSiguiente}
+        onResultado={onResultado}
+      />
+    );
+  }
+
   return (
     <MarcoPaso
       titulo={titulo}
@@ -72,12 +112,14 @@ export function PasoHitzak({
       }
       onSiguiente={avanzar}
       hechos={indice + 1}
-      total={palabras.length}
+      total={visibles.length}
     >
       <div className="flex flex-col items-center gap-4 sm:flex-row sm:gap-8">
-        <div className="aspect-square w-[min(42vw,180px)] overflow-hidden rounded-3xl border-4 border-neutral-200 bg-white">
-          <ImagenPalabra id={palabra.id} alt={textoPalabra(palabra)} />
-        </div>
+        {palabra.imagenKey && (
+          <div className="aspect-square w-[min(42vw,180px)] overflow-hidden rounded-3xl border-4 border-neutral-200 bg-white">
+            <ImagenPalabra id={palabra.id} alt={textoPalabra(palabra)} />
+          </div>
+        )}
         <div className="flex flex-col items-center gap-3">
           <p
             data-testid="palabra-lectura"

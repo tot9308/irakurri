@@ -8,7 +8,11 @@ import { construirSecuencia } from "@/lib/fonema/secuencia";
 import { PASOS, type PasoId } from "@/lib/leccion/pasos";
 import { marcarPasoCompletado, pasosDeFonema, registrarResultado } from "@/lib/progreso";
 import type { ResultadoEjercicio } from "@/lib/leccion/resultado";
-import { palabrasPresConAudio, palabrasIrakurriConAudioPermitidas } from "@/lib/palabras";
+import {
+  palabrasPresConAudio,
+  palabrasIrakurriConAudio,
+  palabrasIrakurriConAudioPermitidas,
+} from "@/lib/palabras";
 import { PasoAnclas } from "./PasoAnclas";
 import { PasoElegirImagen } from "./PasoElegirImagen";
 import { PasoElegirPalabra } from "./PasoElegirPalabra";
@@ -28,7 +32,7 @@ interface LeccionProps {
   pasoInicial?: PasoId;
 }
 
-/** Progresion completa de la letra en 10 pasos, con progreso persistente. */
+/** Progresion completa de la letra en 12 pasos, con progreso persistente. */
 export function Leccion({ fonema, onAtras, pasoInicial }: LeccionProps) {
   const silabas = useMemo(() => {
     const items = itemsByPhoneme(fonema).filter((item) => item.type === "syllable");
@@ -53,6 +57,14 @@ export function Leccion({ fonema, onAtras, pasoInicial }: LeccionProps) {
   const palabrasElegir = useMemo(
     () => palabrasIrakurri.filter((palabra) => palabra.imagenKey !== undefined),
     [palabrasIrakurri]
+  );
+  /**
+   * `Hitzak` es lectura, no discriminacion: usa todas las palabras con audio
+   * y no exige foto. Las palabras sin foto se muestran solo con texto.
+   */
+  const palabrasHitzak = useMemo(
+    () => palabrasIrakurriConAudio(fonema),
+    [fonema]
   );
 
   const [paso, setPaso] = useState<PasoId>("grafema");
@@ -231,9 +243,13 @@ export function Leccion({ fonema, onAtras, pasoInicial }: LeccionProps) {
             )}
             {paso === "hitzak" && (
               <PasoHitzak
-                palabras={palabrasElegir}
+                palabras={palabrasHitzak}
                 formato={formato}
+                esUltimo={esUltimo}
                 onSiguiente={completar}
+                onMenu={salir}
+                onRepetir={repetirLeccion}
+                onResultado={registrarResultadoPaso}
               />
             )}
             {paso === "irudia" && (

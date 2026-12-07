@@ -1,10 +1,11 @@
 import { textoPalabra, type Palabra } from "@/lib/palabras";
 import { VOCALES } from "@/lib/vocales";
+import PSEUDOPALABRAS_JSON from "./pseudopalabras.json";
 
 /**
- * Progresion didactica de la letra (10 pasos), en el orden acordado:
- * grafema -> sintesis de silaba -> palabra-ancla -> repetir silabas ->
- * discriminacion auditiva -> pseudopalabras -> lectura de palabras -> palabra-imagen.
+ * Progresion didactica de la letra (12 pasos), en el orden acordado:
+ * grafema -> silabas -> repeticion -> palabra-ancla -> silaba en palabras ->
+ * discriminacion -> pseudopalabras -> lectura -> imagen/palabra.
  */
 export const PASOS = [
   "grafema",
@@ -23,11 +24,15 @@ export const PASOS = [
 
 export type PasoId = (typeof PASOS)[number];
 
-/** Pasos con correccion automatica; solo estos pueden mostrar estrellas. */
+/**
+ * Pasos con resultado y estrellas.
+ * `hitzak` se puntua por completar la lectura de las seis palabras.
+ */
 export const PASOS_PUNTUABLES = [
   "entzun",
   "silabaInicial",
   "pseudoElegir",
+  "hitzak",
   "irudia",
   "irudiaHitza",
 ] as const satisfies readonly PasoId[];
@@ -151,17 +156,16 @@ function rondasDePalabrasBase(
   return rondas;
 }
 
-/** Pseudopalabras CV construidas solo con silabas de la letra (a validar). */
-export const PSEUDOPALABRAS = ["memi", "mimu", "mumo", "moma", "memu", "mume"];
+/**
+ * Pseudopalabras CV construidas uniendo silabas grabadas.
+ * La lista vive en JSON para que el generador de audio y el runtime usen
+ * exactamente la misma fuente. No se mezclan pseudopalabras entre letras.
+ */
+export const PSEUDOPALABRAS_POR_FONEMA: Readonly<Record<string, readonly string[]>> =
+  PSEUDOPALABRAS_JSON;
 
-/** Pseudopalabras con grabacion por fonema; no se mezclan entre letras. */
-export const PSEUDOPALABRAS_POR_FONEMA: Readonly<Record<string, readonly string[]>> = {
-  m: PSEUDOPALABRAS,
-  b: [],
-  k: ["kako", "keki", "keku", "kiku", "kuke", "kuko"],
-  l: ["leli"],
-  t: ["teti", "tetu", "titu", "tota", "tute", "tuto"],
-};
+/** Lista historica de la m; se mantiene para tests y compatibilidad. */
+export const PSEUDOPALABRAS = PSEUDOPALABRAS_POR_FONEMA.m ?? [];
 
 export function pseudopalabrasDeFonema(fonema: string): readonly string[] {
   return PSEUDOPALABRAS_POR_FONEMA[fonema] ?? [];

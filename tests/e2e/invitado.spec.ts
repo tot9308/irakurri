@@ -425,11 +425,13 @@ test("lectura y eleccion de imagen cierran la leccion", async ({ page }) => {
   await entrarEnLeccion(page, "10. Irakurri");
   await expect(page.getByText("10 · Irakurri hitzak")).toBeVisible();
 
-  for (let i = 0; i < 12; i += 1) {
-    if (await page.getByText("11 · Aukeratu irudia").isVisible()) break;
+  // Hitzak muestra seis palabras y cierra con resultado antes de Aukeratu irudia.
+  for (let i = 0; i < 6; i += 1) {
     await page.getByRole("button", { name: "Jarraitu" }).click();
     await page.waitForTimeout(60);
   }
+  await expect(page.getByLabel("3 izar")).toBeVisible();
+  await page.getByRole("button", { name: "Hurrengo ariketa" }).click();
 
   await expect(page.getByText("11 · Aukeratu irudia")).toBeVisible();
   for (let i = 0; i < 6; i += 1) {

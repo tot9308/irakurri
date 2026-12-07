@@ -1,7 +1,9 @@
 import { describe, it, expect } from "vitest";
 import {
   PASOS,
+  PASOS_PUNTUABLES,
   PSEUDOPALABRAS,
+  PSEUDOPALABRAS_POR_FONEMA,
   anclaDeSilaba,
   anclaDeSilabaEnCualquierPosicion,
   barajar,
@@ -15,6 +17,7 @@ import {
   silabaClavePalabra,
   silabasDePseudopalabra,
 } from "@/lib/leccion/pasos";
+import { DURACIONES_MS, claveSilaba } from "@/lib/audio-provider/manifest";
 import { palabrasConAudio, palabrasDeFonema, textoPalabra } from "@/lib/palabras";
 
 const SILABAS = ["ma", "me", "mi", "mo", "mu"];
@@ -95,7 +98,22 @@ describe("leccion de la letra", () => {
       "kuke",
       "kuko",
     ]);
-    expect(pseudopalabrasDeFonema("b")).toEqual([]);
+    expect(pseudopalabrasDeFonema("b")).toEqual([
+      "bebi",
+      "bibu",
+      "bubo",
+      "boba",
+      "bebu",
+      "bube",
+    ]);
+    expect(pseudopalabrasDeFonema("l")).toEqual([
+      "leli",
+      "lilu",
+      "lulo",
+      "lola",
+      "lelu",
+      "lule",
+    ]);
     const rondas = rondasDePseudopalabras(3, 5, 4, pseudopalabrasDeFonema("t"));
     rondas.forEach((ronda) => {
       expect(pseudopalabrasDeFonema("t")).toContain(ronda.objetivo);
@@ -103,6 +121,27 @@ describe("leccion de la letra", () => {
         true
       );
     });
+  });
+
+  it("genera todas las pseudopalabras uniendo silabas grabadas", () => {
+    Object.entries(PSEUDOPALABRAS_POR_FONEMA).forEach(([fonema, pseudopalabras]) => {
+      pseudopalabras.forEach((pseudopalabra) => {
+        expect(
+          DURACIONES_MS[`pseudohitzak/${pseudopalabra}`],
+          `falta el audio de ${pseudopalabra}`
+        ).toBeDefined();
+        silabasDePseudopalabra(pseudopalabra).forEach((silaba) => {
+          expect(
+            claveSilaba(fonema, silaba) in DURACIONES_MS,
+            `falta la silaba ${fonema}/${silaba} para ${pseudopalabra}`
+          ).toBe(true);
+        });
+      });
+    });
+  });
+
+  it("puntua Hitzak al completar la lectura", () => {
+    expect(PASOS_PUNTUABLES).toContain("hitzak");
   });
 
   it("encuentra la palabra-ancla por el inicio del texto", () => {

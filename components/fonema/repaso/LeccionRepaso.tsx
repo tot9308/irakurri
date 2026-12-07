@@ -16,7 +16,8 @@ type Vista = "menu" | "hitzak" | "irudia" | "irudiaHitza";
 
 /**
  * Repaso cada tres letras: usa las palabras de `irakurri` de sus fonemas.
- * Es una vista de lectura visual; no escribe progreso ni estrellas.
+ * Incluye `Irakurri hitzak` como primer ejercicio. Es una vista de lectura
+ * visual; puede mostrar el cierre con estrellas, pero no persiste progreso.
  */
 export function LeccionRepaso({ repasoId, onAtras }: LeccionRepasoProps) {
   const palabras = useMemo(
@@ -52,7 +53,7 @@ export function LeccionRepaso({ repasoId, onAtras }: LeccionRepasoProps) {
             <div className="text-center">
               <h2 className="text-2xl font-bold text-neutral-800">Aukeratu ariketa</h2>
               <p className="mt-1 max-w-sm text-sm text-neutral-600">
-                {palabras.length} hitz irakurtzeko eta irudiarekin lotzeko.
+                {Math.min(palabras.length, 6)} hitz irakurtzeko eta irudiarekin lotzeko.
               </p>
             </div>
 
@@ -94,7 +95,11 @@ export function LeccionRepaso({ repasoId, onAtras }: LeccionRepasoProps) {
           <PasoHitzak
             palabras={palabras}
             soloVisual
+            esUltimo={false}
             onSiguiente={() => setVista("irudia")}
+            onMenu={onAtras}
+            onRepetir={volver}
+            onResultado={() => {}}
           />
         )}
         {vista === "irudia" && (

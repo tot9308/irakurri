@@ -5,12 +5,12 @@
 
 ## 1. Estado actual
 
-- **Modo invitado**: letras `m, b, k, l, t` con audio y lección de 12 pasos + `Segida` + `Hitzak`. `b` y `l` aún tienen pseudopalabras incompletas.
+- **Modo invitado**: letras `m, b, k, l, t` con audio y lección de 12 pasos + `Segida` + `Hitzak`. Las pseudopalabras de `b` y `l` ya están completas y se generan uniendo sus sílabas grabadas.
 - **Vocales**: audio de `a, e, i, o, u` listo; sección `Bokalak`, con selector de formato de letra y **seis actividades**: letra/trazo, repetir letra + palabra, escuchar letra, vocal inicial, buscar la vocal y memoria de secuencia. Pendientes las grabaciones completas de las 20 palabras (ver `docs/AUDIO-VOCALES.md`); la cuarta de `i` es `ilargia`. La lista completa de grabación, con lo que ya existe y lo que falta, está en `docs/AUDIO-GRABACION.md`.
 - **Inbertsak**: módulo visual de sílabas inversas para `n`, `l`, `r` y `s`, con presentación, discriminación auditiva preparada e imagen + palabra. La discriminación queda pendiente de las grabaciones humanas; el ejercicio de imagen de `l` queda pendiente de vocabulario con imagen.
 - **Vista previa sin audio**: letras y grupos que todavía no tienen lección completa (`p, d, n, f, g, r, rr, j, sxz, tstxtz, ar, asaz, trabadak-r, trabadak-l`) con tres ejercicios visuales (`Irakurri hitzak`, `Aukeratu irudia` y `Aukeratu hitza`). **Todos** los ejercicios de palabras filtran el vocabulario por progresión. La presentación de la letra y los articulemas no pasan por ese filtro. No marca progreso de la lección completa.
 - **Modo Gela**: no implementado. El esquema SQL (`supabase/migrations/0001_initial_schema.sql`) y las políticas RLS existen, pero **Supabase no está conectado** y `/login` todavía no existe.
-- **Tests**: 126 unitarios (Vitest) y 31 e2e (Playwright).
+- **Tests**: 129 unitarios (Vitest) y 31 e2e (Playwright).
 
 ## 2. Decisiones cerradas
 
@@ -24,7 +24,7 @@
 | Progreso en invitado | Anónimo en `localStorage`, clave versionada `irakurri:invitado:v1`. |
 | Orden fonológico | `m, k, t, l, b, p, d, n, f, g, r, rr, j, s, x, z, ts, tx, tz`. |
 | Vocales | Sección propia antes de la `m`; palabras grabadas completas, nunca concatenadas (ver `docs/AUDIO-VOCALES.md`). |
-| Alcance actual | `m`, `b`, `k`, `l` y `t` tienen audio y lección de 12 pasos (con pseudopalabras incompletas en `b` y `l`). Las demás letras y grupos pueden tener **vista previa visual** (palabra + imagen) sin audio, pero no lección completa hasta que existan sus grabaciones. |
+| Alcance actual | `m`, `b`, `k`, `l` y `t` tienen audio y lección de 12 pasos, con pseudopalabras completas generadas desde sus sílabas. Las demás letras y grupos pueden tener **vista previa visual** (palabra + imagen) sin audio, pero no lección completa hasta que existan sus grabaciones. |
 
 ### Vocales
 
@@ -37,7 +37,7 @@
 
 - Los ejercicios evaluables guardan en el progreso local `resultados[actividad]` con la **mejor** estrella histórica, la última, los aciertos y el total. Repetir un ejercicio no baja la mejor marca.
 - La media de una letra se calcula solo con los ejercicios evaluables y **solo se muestra cuando están completados todos los puntuables disponibles de esa sección**. Se representa con estrellas (incluida media estrella), nunca con una nota numérica ni un ranking. Las estrellas individuales de cada ejercicio sí se ven en cuanto termina ese ejercicio.
-- `Errepikatu`, `Segida`, `Hitzak` y las presentaciones no generan estrellas: no tienen corrección automática.
+- `Errepikatu`, `Segida` y las presentaciones no generan estrellas: no tienen corrección automática. `Hitzak` sí cierra con estrellas al completar la lectura de sus seis palabras; no hay respuesta incorrecta que penalizar.
 - La vista previa visual sin audio no escribe resultados; cuando la letra tenga audio se activará su progreso completo.
 - La capa `registrarResultado` está separada del almacenamiento para poder sustituir `localStorage` por Supabase en Modo Gela.
 
@@ -54,7 +54,7 @@ Orden de la lección (12 pasos), con `Segida` como práctica tras las sílabas:
 7. **Aukeratu lehen silaba**: suena una palabra de `pres`, se ve su imagen y se elige su sílaba inicial entre las sílabas que se están trabajando.
 8. **Entzun pseudohitzak**: una pseudopalabra cada vez; se escucha, se lee y se repite; avanza sola.
 9. **Aukeratu pseudohitza**: suena una pseudopalabra y se elige cómo se escribe entre 4 opciones (6 rondas); avanza sola al acertar.
-10. **Irakurri hitzak**: palabras de `irakurri` con foto y audio; el niño lee en voz alta.
+10. **Irakurri hitzak**: hasta seis palabras de `irakurri` con audio; si hay foto se muestra y, si no, queda solo la palabra. El niño lee en voz alta y el ejercicio cierra con estrellas al completar las seis.
 11. **Aukeratu irudia**: palabra escrita + 3 fotos; elige la correcta; avanza sola al acertar.
 12. **Aukeratu hitza**: aparece una foto y se elige la palabra correcta entre 3 opciones; avanza sola al acertar.
 
@@ -67,11 +67,11 @@ Reglas:
 - El niño puede repetir audio tantas veces como quiera.
 - Los pasos completados se guardan y la lección **retoma en el primer paso pendiente**.
 - El menú permite **entrar a cualquier paso** para repetirlo suelto.
-- **Resultado con estrellas** en los pasos con corrección (6, 7, 9, 11 y 12): 3 estrellas si todo bien, 2 si se acierta la mitad o más, 1 si menos de la mitad. Nunca se muestran notas numéricas ni rankings.
+- **Resultado con estrellas** en los pasos con corrección (6, 7, 9, 11 y 12) y en `Hitzak` (10) al completar la lectura: 3 estrellas si todo bien, 2 si se acierta la mitad o más, 1 si menos de la mitad. Nunca se muestran notas numéricas ni rankings.
 - La pantalla de resultado ofrece `Hurrengo ariketa` y `Menua`; en el último paso, `Berriz hasi` y `Menua`.
 - Al terminar `Segida`, `Hurrengo ariketa` continúa en el paso 3 (`Errepikatu`).
 - En el constructor `Hitzak`, la palabra objetivo **suena sola al entrar y al cambiar de palabra** (1,5 s de margen), siempre con la **grabación real**; si el niño ya ha tocado una sílaba, no se pisa su audio.
-- **Vocabulario por progresión:** todos los ejercicios de palabras usan solo grafemas ya trabajados; la presentación de la letra y los articulemas son la excepción.
+- **Vocabulario por progresión:** los ejercicios de discriminación (`Aukeratu irudia`, `Aukeratu hitza`, sílaba inicial, etc.) usan solo grafemas ya trabajados. `Hitzak` y la vista previa visual de lectura usan la lista completa disponible para no quedarse con una sola palabra; la presentación de la letra y los articulemas tampoco pasan por ese filtro.
 - Los pasos **Errepikatu**, **Hitza** y **Entzun pseudohitzak** usan el reproductor de `Segida`: play/pausa, stop, repetir, saltar y velocidad (la velocidad solo cambia la pausa entre audios). El avance es **automático**; `Hurrengo ariketa` se habilita al completar la secuencia.
 - En esas prácticas, `Errepikatu` reinicia **toda la serie** desde el primer elemento, no solo el último; `Aurrekoa` retrocede un elemento de la serie.
 - En `Errepikatu` no hay cajas azules: la sílaba activa **crece** y se colorea; las demás quedan neutras. La fase 2 usa una mezcla determinista de las mismas 5 sílabas. Entre la fase ordenada y la desordenada **se detiene** y espera a que el adulto pulse `Jarraitu`; no encadena sola.
@@ -102,7 +102,7 @@ Estructura elegida (**opción C, por dificultad**), con todos los botones visibl
 | **3 · Erabili** | verde | Irakurri hitzak · Aukeratu irudia · **Aukeratu hitza** · **Hitzak** (constructor) |
 
 - Los pasos conservan su **numeración global 1..12** (Hasi 1-5, Finkatu 6-9, Erabili 10-12).
-- La cabecera muestra el total `n/10 ikasita`; cada etapa muestra su propio `n/m`.
+- La cabecera muestra el total `n/12 ikasita`; cada etapa muestra su propio `n/m`.
 - El paso `Hitza` (singular) no debe confundirse con el nivel `Hitzak` (plural).
 - La estructura vive en `lib/leccion/etapas.ts` (datos + helpers testeables).
 
@@ -110,7 +110,7 @@ Estructura elegida (**opción C, por dificultad**), con todos los botones visibl
 
 - **`pres`**: palabras reales para presentar la sílaba dentro de la palabra. Alimenta `Silaba hitzetan` y `Aukeratu lehen silaba`.
 - **`irakurri`**: palabras para el bloque `Erabili` (`Irakurri hitzak`, `Aukeratu irudia`, `Aukeratu hitza` y el constructor). Una palabra puede estar en las dos categorías.
-- Los repasos cada tres letras (`mtk`, `lbp`, `dnf`, `grj`) se construyen uniendo las listas `irakurri` de sus letras, sin duplicados. `sxz` y `tstxtz` funcionan además como grupos de lectura propios.
+- Los repasos cada tres letras (`mtk`, `lbp`, `dnf`, `grj`) se construyen uniendo las listas `irakurri` de sus letras, sin duplicados. `sxz` y `tstxtz` funcionan además como grupos de lectura propios. Cada repaso incluye `Irakurri hitzak` (hasta seis palabras), `Aukeratu irudia` y `Aukeratu hitza`; el cierre es local, sin persistir progreso.
 - Las listas editoriales viven en `PALABRAS_PRES` y `PALABRAS_IRAKURRI` (`lib/palabras.ts`); no se mezclan con la vista previa visual.
 
 
@@ -172,25 +172,26 @@ Mientras no existan las grabaciones, las letras y grupos sin audio tienen una vi
 | Manifest | `lib/audio-provider/manifest.ts` | duraciones reales medidas con `ffprobe` |
 | Verificación | `npm run audio:check` | claves ↔ archivos, duración, silencios, formato |
 | Lista de grabación | `docs/AUDIO-GRABACION.md` | inventario completo de fonemas, sílabas, pseudopalabras y palabras, con estado actual |
-| Generación | `npm run audio:generar` | solo pseudopalabras; las palabras nunca se generan, se graban |
+| Generación | `npm run audio:generar` | pseudopalabras de `m`, `b`, `k`, `l` y `t` uniendo sus sílabas; las palabras nunca se generan, se graban |
 | Normalización | `node scripts/normalizar-audio.mjs` | recorta y unifica todo el audio; guarda copia en `originales/` |
 
 - **Versión activa:** `VERSION_AUDIO = "v2"`. Las URLs son `/audio/v2/...`; la `v1` queda como histórica para no romper cachés antiguas.
-- **Todo el audio de producción está normalizado**: mono 44,1 kHz, sin silencio inicial ni cola (sílabas 261–387 ms, palabras 286–692 ms, vocales 129–201 ms, pseudopalabras 459–537 ms).
+- **Todo el audio de producción está normalizado**: mono 44,1 kHz, sin silencio inicial ni cola (sílabas 261–387 ms, palabras 286–692 ms, vocales 129–201 ms, pseudopalabras 367–763 ms).
 - La fuente **Edelfontmed** está en `public/fonts/edelfontmed.ttf` y se sirve por `@font-face`.
 - Las palabras se ofrecen en la lección si existe su audio completo; en el **constructor** solo si **todas sus sílabas** tienen audio (evita fichas mudas).
 
 - **Las 8 palabras son grabaciones reales** (`ama`, `amama`, `mamua`, `mimo`, `momia`, `umea`, `meloi`, `musu`), normalizadas a 44,1 kHz y sin silencios de cola. Las tomas nuevas del 1/12/2026 están normalizadas; las versiones anteriores quedan en `public/audio/v1/m/originales/`.
-- **Ninguna palabra se construye uniendo sílabas**. Si falta la grabación completa, la palabra no se ofrece; se pide la grabación al equipo. El runtime tampoco hace fallback a sílabas y el generador solo crea pseudopalabras.
+- **Ninguna palabra se construye uniendo sílabas**. Si falta la grabación completa, la palabra no se ofrece; se pide la grabación al equipo. El runtime tampoco hace fallback a sílabas para palabras.
+- Las **pseudopalabras** son la excepción: se generan offline uniendo las sílabas grabadas de la letra (`npm run audio:generar`) y quedan como audio estático en `public/audio/v2/pseudohitzak/`. La lista única está en `lib/leccion/pseudopalabras.json`; `m`, `b`, `k`, `l` y `t` tienen seis cada una. El runtime usa el archivo generado y solo recurre a la concatenación de sílabas como respaldo si faltara.
 - Las **pseudopalabras actuales** están normalizadas (mono 44,1 kHz). El lote anterior era TTS y queda como histórico; el orden de referencia era `memi, memu, mumo, mimu, moma, mume` + un séptimo `mume` duplicado descartado en `pruebas/pseudohitzak/extra-7-mume.mp3`.
 - Las **vocales actuales** son grabación humana entregada el 1/12/2026; sustituyen al TTS anterior y están normalizadas. Los recortes antiguos quedan en `vocales/originales/`.
 - **Contenido de las consonantes**: las listas normalizadas están en `docs/VOCABULARIO.md` (109 entradas, 106 palabras únicas). No se cargan en la UI hasta que existan audio e imagen.
 - La cuarta palabra de la `i` es **`ilargia`**.
 - Las palabras nuevas compartidas entre lecciones (`atea`, `arraina`, `ura`) usan **una sola grabación** `palabras/{id}.mp3` y una sola imagen.
 - En `r` y `rr` **no se salta** el paso `Hitza`: se buscará la sílaba en cualquier posición de la palabra, no solo al inicio.
-- Los grupos de repaso `mtk`, `lbp` y `dnf` están pendientes de concretar; `h` no tiene palabras por ahora.
-- **Imágenes de `t` y `k`**: ya están subidas las cinco palabras base de cada letra (`tarta, telefonoa, tirita, tomatea, tunela` y `kamioia, kea, kirola, komikia, kuadernoa`), pero **faltan todos los audios** (letra, sílabas, palabras y pseudopalabras). Por eso `t` y `k` todavía no aparecen en el selector de fonemas.
-- **Imágenes de `b` y `p`**: están subidas 9 palabras de `b` (`baloia, begia, bi, bota, burua, balea, bibotea, botika, botoia`) y las 5 base de `p` (`patata, pelikula, pilota, pozik, puxika`) más `lapikoa`. Ya están asociadas en `PALABRAS`, pero **faltan todos sus audios**, así que las lecciones siguen ocultas. `bikotea`, `tipula`, `potolo` y `polita` siguen pendientes de imagen.
+- Los grupos de repaso `mtk`, `lbp`, `dnf`, `grj`, `sxz` y `tstxtz` están concretados a partir de las listas `irakurri`; `h` no tiene palabras por ahora.
+- **Audio de `t`, `k`, `l` y `b`**: ya están integrados letra, sílabas, palabras y pseudopalabras; por eso las cinco letras aparecen en el selector de fonemas.
+- **Imágenes de `b` y `p`**: están subidas las palabras base y asociadas en `PALABRAS`; `p` sigue sin audio, así que solo tiene vista previa visual. `bikotea`, `jarabea`, `tipula`, `potolo` y `polita` siguen pendientes de imagen.
 
 #### Requisitos de una sílaba para concatenar
 
@@ -226,7 +227,7 @@ Mientras no existan las grabaciones, las letras y grupos sin audio tienen una vi
 |---|---|---|---|
 | 1 | Contenido | Audios de las sílabas `loi` y `su` para poder construir `meloi` y `musu` en `Hitzak` | Equipo |
 | 2 | Decisión | ¿`Hurrengo ariketa` de `Segida` al terminar debe ir al paso 3 o al menú? (ahora va al paso 3) | Equipo |
-| 3 | Calidad | Validar las nuevas grabaciones humanas y sustituir cualquier TTS que quede en las pseudopalabras | Equipo |
+| 3 | Calidad | Revisar de oído las pseudopalabras generadas desde sílabas y ajustar el crossfade si alguna unión suena artificial | Equipo |
 | 4 | Producto | Completar `Bokalak`: integrar las grabaciones de palabras y validar el trazo con niños | Equipo |
 | 5 | Producto | Extender el selector de formato a más ejercicios si se detecta necesidad; en `Bokalak` y en la `m` ya está integrado y persiste | Equipo |
 | 6 | Deuda | `/login` no existe (el botón de la landing da 404) | Dev |
@@ -236,7 +237,7 @@ Mientras no existan las grabaciones, las letras y grupos sin audio tienen una vi
 | 10 | Contenido | Grabaciones completas de las 20 palabras de vocales en `public/audio/v2/palabras/` (incluida `ilargia.mp3`) | Equipo |
 | 11 | Futuro | Kinestemas (gestos asociados a fonemas), después de cerrar las vocales | Equipo |
 | 12 | Contenido | Grabar una vez cada palabra de `docs/VOCABULARIO.md` en `public/audio/v2/palabras/{id}.mp3`. Faltan las fotos de `bikotea`, `jarabea` y `polita` | Equipo |
-| 13 | Contenido | Concretar los grupos de repaso `mtk`, `lbp` y `dnf`, y decidir qué palabras van al constructor | Equipo |
+| 13 | Contenido | Validar con docentes los grupos de repaso y decidir qué palabras nuevas entran al constructor | Equipo |
 | 14 | Producto | Sustituir la vista previa visual por la lección completa de 12 pasos cuando exista el audio de cada letra | Equipo |
 | 15 | Contenido | Grabar `public/audio/v2/inversas/{silaba}.mp3` para n, l, r y s; añadir palabras con imagen para `l` y completar el ejercicio de imagen | Equipo |
 | 16 | Producto | Validar el módulo Inbertsak con docente antes de ampliarlo a más letras o añadir trabadas | Equipo |

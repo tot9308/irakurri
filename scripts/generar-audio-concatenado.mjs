@@ -3,10 +3,11 @@
  * Genera audio concatenado (offline) uniendo silabas ya grabadas con un crossfade
  * corto y recortando el silencio inicial de cada una:
  *
- *  - Pseudopalabras -> public/audio/v1/pseudohitzak/{pseudo}.mp3
+ *  - Pseudopalabras de cualquier fonema -> public/audio/v2/pseudohitzak/{pseudo}.mp3
  *
  * Las palabras NUNCA se generan: se graban completas y se colocan a mano.
- * Este script solo une silabas para pseudopalabras.
+ * Este script solo une silabas para pseudopalabras. La lista de pseudopalabras
+ * se lee de lib/leccion/pseudopalabras.json, la misma que usa el runtime.
  *
  * Nunca sobrescribe una grabacion existente salvo con --forzar.
  * El resultado es audio estatico: no hay TTS ni sintesis en runtime.
@@ -14,14 +15,17 @@
  * Uso: npm run audio:generar [-- --forzar] [--solo=pseudohitzak]
  */
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdirSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const RAIZ = fileURLToPath(new URL("..", import.meta.url));
 const DIR_AUDIO = join(RAIZ, "public", "audio", "v2");
-const FONEMA = "m";
 const VOCALES = new Set(["a", "e", "i", "o", "u"]);
+/** Fuente unica compartida con el runtime. */
+const PSEUDOPALABRAS = JSON.parse(
+  readFileSync(join(RAIZ, "lib", "leccion", "pseudopalabras.json"), "utf8")
+);
 const FORZAR = process.argv.includes("--forzar");
 const SOLO = process.argv
   .find((arg) => arg.startsWith("--solo="))
@@ -36,20 +40,28 @@ const CRUCE_MS = Number(
   process.argv.find((arg) => arg.startsWith("--crossfade="))?.split("=")[1] ?? 150
 );
 
-const PSEUDOPALABRAS = ["memi", "mimu", "mumo", "moma", "memu", "mume"];
-
-const rutaSilaba = (silaba) =>
+const rutaSilaba = (fonema, silaba) =>
   VOCALES.has(silaba)
     ? join(DIR_AUDIO, "vocales", `${silaba}.mp3`)
-    : join(DIR_AUDIO, FONEMA, `${silaba}.mp3`);
+    : join(DIR_AUDIO, fonema, `${silaba}.mp3`);
+
+/** "bebi" -> ["be", "bi"] */
+const silabasDePseudopalabra = (pseudopalabra) =>
+  Array.from({ length: Math.ceil(pseudopalabra.length / 2) }, (_, indice) =>
+    pseudopalabra.slice(indice * 2, indice * 2 + 2)
+  );
 
 /** Recorta silencio al principio Y al final: la union solo debe aportar el crossfade. */
 const RECORTAR =
   "silenceremove=start_periods=1:start_threshold=-45dB," +
   "areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse";
 
-function generar(silabas, salida) {
-  const entradas = silabas.map(rutaSilaba);
+function generar(fonema, silabas, salida) {
+  if (silabas.length < 2) {
+    console.error(`  ! ${fonema}: pseudopalabra demasiado corta (${silabas.join("")})`);
+    return false;
+  }
+  const entradas = silabas.map((silaba) => rutaSilaba(fonema, silaba));
   const faltan = entradas.filter((ruta) => !existsSync(ruta));
   if (faltan.length > 0) {
     console.error(`  ! Faltan audios: ${faltan.map((r) => r.replace(RAIZ, "")).join(", ")}`);
@@ -107,12 +119,19 @@ function generar(silabas, salida) {
 
 if (GENERAR_PSEUDOS) {
   console.log("\nPseudohitzak:");
-  PSEUDOPALABRAS.forEach((pseudopalabra) =>
-    generar(
-      [pseudopalabra.slice(0, 2), pseudopalabra.slice(2, 4)],
-      join(DIR_AUDIO, "pseudohitzak", `${pseudopalabra}.mp3`)
-    )
-  );
+  Object.entries(PSEUDOPALABRAS).forEach(([fonema, pseudopalabras]) => {
+    if (!Array.isArray(pseudopalabras) || pseudopalabras.length === 0) {
+      console.log(`  - ${fonema}: sin lista de pseudohitzak`);
+      return;
+    }
+    pseudopalabras.forEach((pseudopalabra) =>
+      generar(
+        fonema,
+        silabasDePseudopalabra(pseudopalabra),
+        join(DIR_AUDIO, "pseudohitzak", `${pseudopalabra}.mp3`)
+      )
+    );
+  });
 }
 
 console.log("\nRecuerda actualizar DURACIONES_MS con las duraciones nuevas.\n");

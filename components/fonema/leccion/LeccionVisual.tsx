@@ -5,7 +5,7 @@ import { Articulema } from "@/components/fonema/Articulema";
 import { Button } from "@/components/ui/Button";
 import { IconoImagen } from "@/components/ui/Iconos";
 import { tieneInversas } from "@/lib/inversas";
-import { palabrasIrakurriConImagenPermitidas } from "@/lib/palabras";
+import { palabrasConImagen, palabrasIrakurriConImagenPermitidas } from "@/lib/palabras";
 import { PasoElegirImagen } from "./PasoElegirImagen";
 import { PasoElegirPalabra } from "./PasoElegirPalabra";
 import { PasoHitzak } from "./PasoHitzak";
@@ -25,6 +25,14 @@ type Vista = "menu" | "hitzak" | "irudia" | "irudiaHitza";
 export function LeccionVisual({ fonema, onAtras, onInversas }: LeccionVisualProps) {
   const palabras = useMemo(
     () => palabrasIrakurriConImagenPermitidas(fonema),
+    [fonema]
+  );
+  /**
+   * La lectura visual no compite con la progresion: mostramos hasta seis
+   * palabras con foto para que el ejercicio no se quede en una sola.
+   */
+  const palabrasHitzak = useMemo(
+    () => palabrasConImagen(fonema),
     [fonema]
   );
   const puedeElegirPalabra = palabras.length >= 3;
@@ -84,7 +92,7 @@ export function LeccionVisual({ fonema, onAtras, onInversas }: LeccionVisualProp
                   Irakurri hitzak
                 </span>
                 <span className="text-[11px] font-semibold text-neutral-500">
-                  {palabras.length} hitz
+                  {Math.min(palabrasHitzak.length, 6)} hitz
                 </span>
               </button>
 
@@ -144,7 +152,7 @@ export function LeccionVisual({ fonema, onAtras, onInversas }: LeccionVisualProp
 
         {vista === "hitzak" && (
           <PasoHitzak
-            palabras={palabras}
+            palabras={palabrasHitzak}
             soloVisual
             onSiguiente={() => setVista("irudia")}
           />
